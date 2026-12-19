@@ -8,7 +8,7 @@
 window.SB_SEED = {
   // Bump this when starter content changes. Devices update starter records
   // that haven't been edited, and never touch anything you changed.
-  version: 2,
+  version: 3,
   topics: [
     { id: "literacy", name: "Word Garden", label: "Reading, writing & spelling", icon: "🌱", color: "#6FA35B" },
     { id: "math", name: "Number Lab", label: "Math & numbers", icon: "🔢", color: "#E8913A" },
@@ -246,9 +246,9 @@ window.SB_SEED = {
       why: "Early consent practice teaches respect for self and others.", source: "National Sex Education Standards (FoSE)" },
 
     // ---------- Home Crew ----------
-    { id: "a-home-1", topicId: "home", title: "Cleanup race", ages: [2, 8], format: "Screen play", waysIn: ["Moving", "Music"], play: "cleanup",
-      description: "Start the timer on the TV and race to tidy before it ends. Stars for everyone.",
-      why: "Short, playful chores build competence and belonging.", source: "AAP chore guidance; Montessori practical life" },
+    { id: "a-home-1", topicId: "home", title: "Cleanup missions", ages: [2, 8], format: "Screen play", waysIn: ["Moving", "Music"], play: "cleanup",
+      description: "Six ways to tidy: beat the clock, color hunt, count ten things, silly animal moves, freeze cleanup, or let Sprout surprise you. Rotate them so it stays fresh, and clean alongside them.",
+      why: "Little kids want to help; they keep at it when they can choose, when it is short, when a grown-up works beside them, and when they are called helpers. Stickers stay small so the fun of helping is the main reward.", source: "Warneken & Tomasello 2006; Bryan et al. 2014; Deci, Koestner & Ryan 1999; AAP chore guidance" },
     { id: "a-home-2", topicId: "home", title: "Little chef", ages: [2, 10], format: "Hands-on", waysIn: ["Building", "Moving"],
       description: "Wash veggies, stir, pour, tear lettuce. Five-year-olds can spread, measure and crack eggs.",
       why: "Cooking builds fine motor, math and willingness to try foods.", source: "AAP HealthyChildren.org" },

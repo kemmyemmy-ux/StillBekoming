@@ -313,12 +313,42 @@
     })();
   };
 
+  // Cleanup missions: several ways to tidy so the novelty doesn't wear off.
+  // Kids are called "helpers" on purpose: young children help more when
+  // helping is framed as who they are, not just a task (Bryan et al., 2014).
+  const MISSIONS = [
+    { id: "timer", icon: "⏱️", name: "Beat the clock" },
+    { id: "color", icon: "🌈", name: "Color hunt" },
+    { id: "count", icon: "🔟", name: "Count 10 things" },
+    { id: "silly", icon: "🦀", name: "Silly moves" },
+    { id: "freeze", icon: "🧊", name: "Freeze cleanup" },
+    { id: "surprise", icon: "🎁", name: "Surprise me!" },
+  ];
   Games.cleanup = function (stage, kid, done) {
-    render(stage, `<div class="play-title">Cleanup race! How long?</div>
-      <div class="choices nums">${[2, 5, 10].map((m, i) => `<button class="choice num" data-m="${m}"><span class="kbd">${i + 1}</span>${m}<small>min</small></button>`).join("")}</div>`);
-    say("Cleanup race! Pick how many minutes.");
-    bindChoices(stage, (b) => run(+b.dataset.m));
-    function run(min) {
+    const name = kid && kid.name ? kid.name : "helper";
+    render(stage, `<div class="play-title">Cleanup mission! Pick one</div>
+      <div class="choices">${MISSIONS.map((m, i) => `<button class="choice" data-m="${m.id}"><span class="kbd">${i + 1}</span><span class="emoji">${m.icon}</span><span class="cap show">${m.name}</span></button>`).join("")}</div>`);
+    say(`${name}, are you ready to be a helper? Pick a cleanup mission.`);
+    bindChoices(stage, (b) => {
+      let id = b.dataset.m;
+      if (id === "surprise") {
+        const last = window.Store.meta().lastCleanup;
+        const pool = MISSIONS.filter((m) => m.id !== "surprise" && m.id !== last);
+        id = pool[Math.floor(Math.random() * pool.length)].id;
+      }
+      window.Store.setMeta({ lastCleanup: id });
+      ({ timer: pickTime, color: colorHunt, count: countTen, silly: sillyMoves, freeze: freezeClean })[id]();
+    });
+    const finish = async (msg) => { SND.music.stop(); await say(msg || "Look at that! You are such a good helper!"); done(1, 1); };
+    const doneBtn = (label) => `<button class="pbtn" data-act="next">${label}</button>`;
+
+    function pickTime() {
+      render(stage, `<div class="play-title">How long?</div>
+        <div class="choices nums">${[2, 5, 10].map((m, i) => `<button class="choice num" data-m="${m}"><span class="kbd">${i + 1}</span>${m}<small>min</small></button>`).join("")}</div>`);
+      say("Pick how many minutes.");
+      bindChoices(stage, (b) => timer(+b.dataset.m));
+    }
+    function timer(min) {
       const total = min * 60;
       let left = total, half = false, stopped = false;
       render(stage, `<div class="timer-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar"/></svg>
@@ -340,7 +370,73 @@
         if (left <= 0) { clearInterval(t); finish(); }
       }, 1000);
       $('[data-act="fin"]', stage).onclick = () => { stopped = true; clearInterval(t); finish(); };
-      async function finish() { await say("You did it! Look how tidy!"); done(1, 1); }
+    }
+
+    function colorHunt() {
+      const colors = shuffle([["red", "#E63946"], ["blue", "#2D7DD2"], ["yellow", "#F7C548"], ["green", "#3FA34D"], ["pink", "#F28AB2"], ["orange", "#F48C06"], ["purple", "#8E5BD0"]]).slice(0, 4);
+      let i = 0;
+      (function step() {
+        if (i >= colors.length) return finish("Every color is put away. Rainbow helper!");
+        const [c, hex] = colors[i];
+        render(stage, `<div class="choice swatch" style="--sw:${hex};width:clamp(160px,26vw,260px);pointer-events:none"></div>
+          <div class="play-title">Put away everything <span style="color:${hex}">${c}</span>!</div>
+          <div class="play-row">${doneBtn("Done! Next color ➜")}</div>`);
+        sfx.whoosh(); say(`Find everything ${c} on the floor and put it away!`);
+        $('[data-act="next"]', stage).onclick = () => { sfx.right(); i++; step(); };
+      })();
+    }
+
+    function countTen() {
+      let n = 0;
+      render(stage, `<div class="timer-text" style="position:static;font-size:clamp(6rem,20vw,11rem)">0</div>
+        <div class="play-title small">Put one thing away, then press the button!</div>
+        <div class="play-row"><button class="pbtn" data-act="plus" style="font-size:2rem;padding:1.2rem 2.6rem">I put one away! ➕</button></div>`);
+      say("Let's count ten things. Put one thing away, then press the button.");
+      const num = $(".timer-text", stage), btn = $('[data-act="plus"]', stage);
+      btn.focus();
+      btn.onclick = () => {
+        n++; num.textContent = n; sfx.count(n); say(String(n));
+        num.classList.remove("wobble"); void num.offsetWidth; num.classList.add("wobble");
+        if (n >= 10) { btn.disabled = true; setTimeout(() => finish("Ten things! You counted and cleaned at the same time!"), 700); }
+      };
+    }
+
+    function sillyMoves() {
+      const moves = shuffle([
+        ["🐰", "Hop like a bunny and put away one toy."], ["🦀", "Walk sideways like a crab and put away a book."],
+        ["🐘", "Stomp like an elephant and put clothes in the basket."], ["🤖", "Move like a robot and put away two things."],
+        ["🐸", "Jump like a frog to something on the floor and put it away."], ["🐢", "Go slow like a turtle and put away the smallest thing you see."],
+        ["🦩", "Stand on one foot like a flamingo, then put away one toy."], ["🚀", "Zoom like a rocket and put away three things."],
+        ["🐧", "Waddle like a penguin and put away something soft."], ["🙈", "Tiptoe like a sneaky mouse and put away a shoe."],
+      ]).slice(0, 6);
+      let i = 0;
+      (function step() {
+        if (i >= moves.length) return finish("Silliest helpers ever! The room looks great!");
+        const [e, t] = moves[i];
+        render(stage, `<div class="feel-card"><div class="feel-face">${e}</div><div class="feel-prompt" style="font-size:clamp(1.4rem,3.5vw,2.2rem)">${t}</div></div>
+          <div class="play-row">${doneBtn("Done! Next ➜")}</div>`);
+        sfx.pop(); say(t);
+        $('[data-act="next"]', stage).onclick = () => { sfx.right(); i++; step(); };
+      })();
+    }
+
+    function freezeClean() {
+      let rounds = 0, stopped = false;
+      render(stage, `<div class="feel-card"><div class="feel-face">🎶</div><div class="feel-name" style="text-transform:none">Clean while the music plays!</div><div class="feel-prompt">When it stops… FREEZE!</div></div>
+        <div class="play-row"><button class="pbtn" data-act="fin">We finished! ⭐</button></div>`);
+      const face = $(".feel-face", stage), title = $(".feel-name", stage);
+      $('[data-act="fin"]', stage).onclick = () => { stopped = true; finish(); };
+      (async function loop() {
+        await say("Clean up while the music plays. When it stops, freeze like a statue!");
+        while (!stopped && face.isConnected && rounds < 8) {
+          SND.music.start(); face.textContent = "🎶"; title.textContent = "Clean, clean, clean!";
+          await wait(6000 + Math.random() * 9000); if (stopped || !face.isConnected) return;
+          SND.music.stop(); sfx.whoosh(); face.textContent = "🧊"; title.textContent = "FREEZE!"; say("Freeze!");
+          await wait(3500); if (stopped || !face.isConnected) return;
+          sfx.sparkle(); rounds++;
+        }
+        if (!stopped && face.isConnected) finish("Great freezing and great cleaning!");
+      })();
     }
   };
 
