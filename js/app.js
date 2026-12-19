@@ -52,8 +52,8 @@
 
   // ---------- layout ----------
   const NAV = [
-    ["#/", "🏡", "Home"], ["#/topics", "🧭", "Topics"], ["#/kids", "👧🏾", "Kids"],
-    ["#/library", "📚", "Library"], ["#/review", "📈", "Review"], ["#/settings", "⚙️", "Settings"]
+    ["#/", "🏡", "Home"], ["#/topics", "🧭", "Topics"], ["#/kids", "👧🏾", "Kids"], ["#/printables", "🖨️", "Printables"],
+    ["#/library", "📚", "Library"], ["#/review", "📈", "Review", "desk"], ["#/settings", "⚙️", "Settings"]
   ];
   function shell(active, body, opts) {
     opts = opts || {};
@@ -68,7 +68,7 @@
         </div>
       </header>
       <main class="page ${opts.wide ? "wide" : ""}">${body}</main>
-      <nav class="bottomnav">${NAV.map((n) => `<a href="${n[0]}" class="${active === n[0] ? "on" : ""}"><span>${n[1]}</span>${n[2]}</a>`).join("")}</nav>`;
+      <nav class="bottomnav">${NAV.filter((n) => !n[3]).map((n) => `<a href="${n[0]}" class="${active === n[0] ? "on" : ""}"><span>${n[1]}</span>${n[2]}</a>`).join("")}</nav>`;
   }
 
   function kidChip(k, extra) {
@@ -119,6 +119,13 @@
           <div class="card-head"><h2>Ideas for ${esc(k.name)}</h2><span class="muted small">${esc(S.bandFor(kidAge(k)).label)}</span></div>
           <div class="act-list">${suggestions(k, 4).map((a) => activityCard(a, k)).join("") || '<p class="muted">No activities fit this age yet. Add some in the Library.</p>'}</div>
         </div>`).join("")}
+      </section>
+
+      <section class="quick-row">
+        <a class="quick" href="#/printables"><span>🖨️</span>Printables</a>
+        <a class="quick" href="#/voice"><span>🎙️</span>Record my voice</a>
+        <a class="quick" href="#/words"><span>🌍</span>World Words</a>
+        <a class="quick" href="#/review"><span>📈</span>Year review</a>
       </section>
 
       <section class="card">
@@ -232,6 +239,8 @@
           <a class="btn ghost" href="#/edit/${a.id}">✎ Edit</a>
         </div>
       </section>
+      ${(() => { const ps = window.SBPrint.forActivity(a.id); return ps.length ? `<section class="card"><div class="card-head"><h2>Ready to print</h2><a class="btn ghost small" href="#/printables">All printables</a></div>
+        <div class="print-grid small">${ps.map(printCard).join("")}</div></section>` : ""; })()}
       <section class="grid-2">
         <div class="card"><h2>How</h2><p class="lead">${esc(a.description || "")}</p>
           ${a.why ? `<h3>Why it works</h3><p>${esc(a.why)}</p>` : ""}
@@ -481,9 +490,19 @@
             <input name="color" type="color" value="#5b8def"><span></span><button class="btn small" type="submit">Add</button></form>
         </div>
       </section>
-      <section class="card">
-        <h2>Play mode</h2>
-        <label class="check"><input type="checkbox" id="voice" ${m.voice ? "checked" : ""}> Read things out loud in games</label>
+      <section class="card" id="sound">
+        <h2>Voice & sound</h2>
+        <div class="form">
+          <div class="row">
+            <label>Talking voice<select id="voicepick"><option value="">Best available (automatic)</option>${window.SBSound.voices().map((v) => `<option value="${esc(v.name)}" ${m.voiceName === v.name ? "selected" : ""}>${esc(v.name)}${window.SBSound.rank(v) >= 40 ? " ★" : ""}</option>`).join("")}</select></label>
+            <label>Speed<input type="range" id="voicerate" min="0.6" max="1.2" step="0.05" value="${m.voiceRate || 0.92}"></label>
+          </div>
+          <div class="form-actions"><button class="btn ghost" type="button" id="testvoice">🔊 Test voice</button><a class="btn ghost" href="#/voice">🎙️ Record my own voice</a></div>
+          <p class="muted small">★ marks the most natural-sounding voices. For the best voice: on Windows, open the app in Microsoft Edge (try "Ana" or "Jenny … Natural"). On iPhone or iPad, go to Settings → Accessibility → Spoken Content → Voices → English and download "Ava (Premium)" or "Samantha (Enhanced)". On Android, install Google's speech voices in Settings → Text-to-speech.</p>
+          <label class="check"><input type="checkbox" id="voice" ${m.voice !== false ? "checked" : ""}> Read things out loud in games</label>
+          <label class="check"><input type="checkbox" id="sounds" ${m.sounds !== false ? "checked" : ""}> Sound effects (chimes, pops, fanfares)</label>
+          <label class="check"><input type="checkbox" id="music" ${m.music !== false ? "checked" : ""}> Soft background music in play mode</label>
+        </div>
       </section>
       <section class="card">
         <h2>Backup & your data</h2>
@@ -499,7 +518,107 @@
           <button class="btn danger ghost" id="resetall">Erase this device and start over</button></div>
         </details>
       </section>
-      <p class="muted small center">StillBekoming · version 1 · works offline · no AI needed</p>`);
+      <p class="muted small center">StillBekoming · version 2 · works offline · no AI needed</p>`);
+  };
+
+  // ---------- printables ----------
+  function printCard(p) {
+    const t = topic(p.topicId);
+    const firstKid = kids().find((k) => S.fits({ ages: p.ages }, kidAge(k)));
+    const svg = window.SBPrint.render(p.id, window.SBPrint.defaults(p, firstKid && firstKid.name), { color: t.color });
+    return `<a class="print-card" href="#/printable/${p.id}" style="--tc:${esc(t.color)}">
+      <div class="thumb">${svg}</div>
+      <div class="print-info"><span class="act-topic">${t.icon} ${esc(t.name)}</span><b>${esc(p.title)}</b><small>ages ${p.ages[0]}–${p.ages[1]}${p.fresh ? " · new every print" : ""}</small></div></a>`;
+  }
+  R.printables = function (q) {
+    const params = new URLSearchParams(q || "");
+    const tf = params.get("topic") || "", kf = params.get("kid") || "";
+    let list = window.SBPrint.all.slice();
+    if (tf) list = list.filter((p) => p.topicId === tf);
+    if (kf) { const k = S.get("kids", kf); if (k) list = list.filter((p) => S.fits({ ages: p.ages }, kidAge(k))); }
+    const chips = [`<a class="pill ${!tf ? "on" : ""}" href="#/printables${kf ? "?kid=" + kf : ""}">All</a>`].concat(topics().filter((t) => window.SBPrint.all.some((p) => p.topicId === t.id)).map((t) => `<a class="pill ${tf === t.id ? "on" : ""}" href="#/printables?topic=${t.id}${kf ? "&kid=" + kf : ""}">${t.icon} ${esc(t.name)}</a>`));
+    return shell("#/printables", `
+      <div class="page-head"><h1>Printables</h1><div class="kid-filter">${kids().map((k) => `<a class="pill ${kf === k.id ? "on" : ""}" href="#/printables?kid=${kf === k.id ? "" : k.id}${tf ? "&topic=" + tf : ""}">${esc(k.emoji)} For ${esc(k.name)}</a>`).join("")}</div></div>
+      <p class="muted">${window.SBPrint.all.length} ready-made worksheets, charts and cut-out cards. Tap one to pick options and print. Sheets marked "new every print" come out different each time.</p>
+      <div class="chips">${chips.join("")}</div>
+      <div class="print-grid">${list.map(printCard).join("")}</div>`, { wide: true });
+  };
+  R.printable = function (id, q) {
+    const p = window.SBPrint.get(id);
+    if (!p) return shell("#/printables", "<p>Not found.</p>");
+    const t = topic(p.topicId);
+    const params = new URLSearchParams(q || "");
+    const ks = kids();
+    const o = window.SBPrint.defaults(p, (ks.find((k) => S.fits({ ages: p.ages }, kidAge(k))) || ks[0] || {}).name);
+    (p.options || []).forEach((op) => { if (params.has(op.k)) o[op.k] = params.get(op.k); });
+    const all = params.get("all") === "1";
+    const control = (op) => {
+      const v = esc(o[op.k] || "");
+      if (op.type === "letter") return `<label>Letter<select name="${op.k}">${Object.keys(window.SBPrint.ALPHA).map((L) => `<option ${o[op.k] === L ? "selected" : ""}>${L}</option>`).join("")}</select></label>`;
+      if (op.type === "number") return `<label>Number<input name="${op.k}" type="number" min="${op.min}" max="${op.max}" value="${v}"></label>`;
+      if (op.type === "kidname") return `<label>Name<input name="${op.k}" value="${v}" list="kidnames"><datalist id="kidnames">${ks.map((k) => `<option>${esc(k.name)}</option>`).join("")}</datalist></label>`;
+      if (op.type === "lang") return `<label>Language<select name="${op.k}">${window.SB_WORDS.languages.map((l) => `<option value="${l.id}" ${o[op.k] === l.id ? "selected" : ""}>${esc(l.name)}</option>`).join("")}</select></label>`;
+      if (op.type === "select") return `<label>Choose<select name="${op.k}">${op.choices.map((c) => `<option value="${c[0]}" ${o[op.k] === c[0] ? "selected" : ""}>${esc(c[1])}</option>`).join("")}</select></label>`;
+      return "";
+    };
+    const sheets = all && (p.options || []).some((op) => op.type === "letter")
+      ? Object.keys(window.SBPrint.ALPHA).map((L) => window.SBPrint.render(p.id, Object.assign({}, o, { letter: L }), { color: t.color }))
+      : [window.SBPrint.render(p.id, o, { color: t.color })];
+    const related = S.all("activities").find((a) => window.SBPrint.forActivity(a.id).some((x) => x.id === p.id));
+    return `<div class="print-bar no-print">
+        <a class="btn ghost" href="#/printables?topic=${p.topicId}">← Printables</a>
+        <form id="printopts" class="print-opts">${(p.options || []).map(control).join("")}</form>
+        ${p.fresh ? '<button class="btn ghost" id="regen">🔄 Make a new one</button>' : ""}
+        ${(p.options || []).some((op) => op.type === "letter") ? `<a class="btn ghost" href="#/printable/${p.id}?${all ? "" : "all=1"}">${all ? "Just one letter" : "All 26 letters"}</a>` : ""}
+        ${related ? `<a class="btn ghost" href="#/log?activity=${related.id}">✓ We did this</a>` : ""}
+        <button class="btn" onclick="window.print()">🖨 Print${sheets.length > 1 ? " " + sheets.length + " pages" : ""}</button>
+      </div>
+      <div class="sheets">${sheets.map((s) => `<div class="sheet-page">${s}</div>`).join("")}</div>`;
+  };
+
+  // ---------- World Words (grown-up view) ----------
+  R.words = function (lang) {
+    const WD = window.SB_WORDS;
+    const l = WD.languages.find((x) => x.id === lang) || WD.languages.find((x) => x.id === S.meta().lastLang) || WD.languages[0];
+    const hasVoice = !!window.SBSound.voiceFor(l.voice);
+    return shell("#/topics", `
+      <div class="page-head"><h1>🌍 World Words</h1><a class="btn" href="#/play?go=a-lang-3">▶ Play with the kids</a></div>
+      <div class="chips">${WD.languages.map((x) => `<a class="pill ${x.id === l.id ? "on" : ""}" href="#/words/${x.id}" style="--lc:${x.color}">${esc(x.name)}</a>`).join("")}</div>
+      <section class="card">
+        <div class="card-head"><h2 style="color:${l.color}">${esc(l.name)} · ${esc(l.native)}</h2>
+          <a class="btn ghost small" href="#/printable/word-cards?lang=${l.id}">🖨 Print word cards</a></div>
+        <p class="muted small">${hasVoice ? "This device has a voice for " + esc(l.name) + ", so words are spoken in " + esc(l.name) + "." : "This device has no " + esc(l.name) + " voice, so the app reads the sound-it-out spelling. Record yourself for the real thing."} Your recordings always play first.</p>
+        <table class="word-table"><thead><tr><th></th><th>English</th><th>${esc(l.name)}</th><th>Say it like</th><th>Hear</th><th>Your voice</th></tr></thead>
+        <tbody>${WD.concepts.filter((c) => l.words[c.id]).map((c) => { const w = l.words[c.id], key = l.id + ":" + c.id, rec = S.get("recordings", key); return `<tr>
+          <td class="word-icon-sm">${c.icon}</td><td>${esc(c.en)}</td><td><b>${esc(w[0])}</b></td><td class="muted">${esc(w[1])}</td>
+          <td><button class="icon-btn" data-hear="${l.id}|${c.id}" title="Hear it">🔊</button></td>
+          <td>${recorderButtons(key, `${l.name}: ${w[0]} (${c.en})`, rec)}</td></tr>`; }).join("")}</tbody></table>
+      </section>`);
+  };
+  function recorderButtons(key, labelText, rec) {
+    return `<span class="rec-wrap" data-key="${esc(key)}" data-label="${esc(labelText)}">
+      <button class="icon-btn rec" data-rec title="${rec ? "Record again" : "Record"}">${rec ? "🔁" : "🎙️"}</button>
+      ${rec ? `<button class="icon-btn" data-playrec title="Play my recording">▶</button><button class="icon-btn" data-delrec title="Delete recording">🗑</button><span class="tag ok">Mom's voice</span>` : ""}</span>`;
+  }
+
+  R.voice = function () {
+    const WD = window.SB_WORDS;
+    const L = window.SBPlay.LETTERS;
+    const nRec = S.all("recordings").length;
+    return shell("#/settings", `
+      <div class="page-head"><h1>🎙️ Record my voice</h1></div>
+      <section class="card">
+        <p>Kids learn sounds best from a familiar voice, and your recordings are more accurate than any computer voice, especially for letter sounds and for tones in Yoruba, Igbo and Hausa. Tap 🎙️, say the sound or word clearly, and it saves by itself after a few seconds (or tap ⏹ to stop). The games use your voice wherever there's a recording.</p>
+        <p class="muted small">${nRec} recording${nRec === 1 ? "" : "s"} saved. They sync to your other devices along with everything else.</p>
+      </section>
+      <section class="card"><h2>Letter sounds (Letter Sound Safari)</h2>
+        <p class="muted small">Say just the sound, short and crisp: "b" not "buh", "mmm" for M.</p>
+        <div class="letter-rec-grid">${Object.keys(L).map((k) => `<div class="letter-rec"><b>${k}${k.toLowerCase()}</b><small>${esc(L[k].s)}</small>${recorderButtons("letter:" + k, "Letter " + k, S.get("recordings", "letter:" + k))}</div>`).join("")}</div>
+      </section>
+      <section class="card"><h2>World Words</h2>
+        <p>Pick a language to record its words:</p>
+        <div class="chips">${WD.languages.map((l) => { const n = WD.concepts.filter((c) => S.get("recordings", l.id + ":" + c.id)).length; return `<a class="pill" href="#/words/${l.id}">${esc(l.name)} <small>${n}/${WD.concepts.length}</small></a>`; }).join("")}</div>
+      </section>`);
   };
 
   // ---------- print ----------
@@ -528,17 +647,25 @@
   };
 
   // ---------- play mode ----------
+  const BG = `<div class="play-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>`;
+  function playTop(backHref, backText, title) {
+    const musicOn = S.meta().music !== false;
+    return `<div class="play-top"><a href="${backHref}" class="play-exit">${backText}</a><span class="play-brand">${title}</span>
+      <span class="play-tools"><button class="tool-btn" id="musicbtn" aria-label="Music">${musicOn ? "🎵" : "🔇"}</button><button class="tool-btn" id="fs" aria-label="Full screen">⛶</button></span></div>`;
+  }
+  const keysHint = `<div class="keys-hint">⬅️➡️ move · <b>Enter</b> pick · <b>Esc</b> back · works with a game controller too</div>`;
+
   R.play = function (q) {
     const params = new URLSearchParams(q || "");
     const go = params.get("go");
     const ks = kids();
-    if (go && ks.length === 1) return R.playkid(ks[0].id, "go=" + go);
-    return `<div class="play-shell">
-      <div class="play-top"><a href="#/" class="play-exit">✕ Grown-ups</a><span class="play-brand">🌱 StillBekoming</span><button class="play-exit" id="fs">⛶ Full screen</button></div>
+    if (go && ks.length === 1) { setTimeout(() => (location.hash = `#/game/${ks[0].id}/${go}`), 0); return ""; }
+    return `<div class="play-shell">${BG}
+      ${playTop("#/", "✕ Grown-ups", "🌱 StillBekoming")}
       <h1 class="play-h">Who's playing?</h1>
       <div class="who-grid">${ks.map((k) => `<a class="who" href="#/playkid/${k.id}${go ? "?go=" + go : ""}" style="--kc:${esc(k.color)}"><span>${esc(k.emoji || "🙂")}</span>${esc(k.name)}</a>`).join("")}
         ${ks.length > 1 ? `<a class="who" href="#/playkid/together${go ? "?go=" + go : ""}" style="--kc:#F4A259"><span class="duo">${ks.map((k) => esc(k.emoji)).join("")}</span>Together</a>` : ""}</div>
-      ${ks.length ? "" : '<p class="play-h small">Add the kids in grown-up mode first.</p>'}
+      ${ks.length ? keysHint : '<p class="play-h small">Add the kids in grown-up mode first.</p>'}
     </div>`;
   };
 
@@ -547,64 +674,71 @@
   R.playkid = function (id, q) {
     const params = new URLSearchParams(q || "");
     const pk = playKids(id);
-    if (!pk.length) { location.hash = "#/play"; return ""; }
+    if (!pk.length) { setTimeout(() => (location.hash = "#/play"), 0); return ""; }
     if (params.get("go")) { setTimeout(() => (location.hash = `#/game/${id}/${params.get("go")}`), 0); return ""; }
-    const youngest = pk.reduce((a, b) => (kidAge(a) < kidAge(b) ? a : b));
-    const age = kidAge(youngest);
     const list = S.all("activities").filter((a) => (a.play || (a.kidsee && a.link)) && pk.some((k) => S.fits(a, kidAge(k))) && !topic(a.topicId).archived);
-    return `<div class="play-shell" style="--kc:${esc(pk[0].color)}">
-      <div class="play-top"><a href="#/play" class="play-exit">← Back</a><span class="play-brand">${pk.map((k) => esc(k.emoji)).join("")} ${pk.map((k) => esc(k.name)).join(" & ")}</span><button class="play-exit" id="fs">⛶ Full screen</button></div>
+    const nStickers = S.all("stickers").filter((s) => pk.some((k) => k.id === s.kidId)).length;
+    return `<div class="play-shell" style="--kc:${esc(pk[0].color)}">${BG}
+      ${playTop("#/play", "← Back", pk.map((k) => esc(k.emoji)).join("") + " " + pk.map((k) => esc(k.name)).join(" & "))}
       <h1 class="play-h">What do you want to do?</h1>
       <div class="tile-grid">${list.map((a) => { const t = topic(a.topicId); return a.play
         ? `<a class="tile" href="#/game/${id}/${a.id}" style="--tc:${esc(t.color)}"><span class="tile-icon">${playIcon(a)}</span><span>${esc(a.title)}</span></a>`
         : `<a class="tile" href="${esc(a.link)}" target="_blank" rel="noopener" data-media="${a.id}" data-kid="${id}" style="--tc:${esc(t.color)}"><span class="tile-icon">${mediaIcon(a)}</span><span>${esc(a.title)}</span></a>`; }).join("")}
-      </div></div>`;
+        <a class="tile" href="#/stickers/${id}" style="--tc:#E5A823"><span class="tile-icon">📒</span><span>My stickers${nStickers ? " (" + nStickers + ")" : ""}</span></a>
+      </div>${keysHint}</div>`;
   };
-  function playIcon(a) { return { letters: "🔤", count: "🔢", colors: "🎨", feelings: "😊", breathe: "🌸", cleanup: "🧹" }[a.play] || "⭐"; }
+  function playIcon(a) { return { letters: "🔤", count: "🔢", colors: "🎨", feelings: "😊", breathe: "🌸", cleanup: "🧹", words: "🌍" }[a.play] || "⭐"; }
   function mediaIcon(a) { return /show|video/i.test(a.format || "") ? "📺" : /book/i.test(a.format || "") ? "📖" : /song|music/i.test(a.format || "") ? "🎵" : "⭐"; }
+
+  R.stickers = function (id) {
+    const pk = playKids(id);
+    if (!pk.length) { setTimeout(() => (location.hash = "#/play"), 0); return ""; }
+    return `<div class="play-shell" style="--kc:${esc(pk[0].color)}">${BG}
+      ${playTop("#/playkid/" + id, "← Back", "📒 Sticker book")}
+      ${pk.map((k) => { const st = S.all("stickers").filter((s) => s.kidId === k.id).sort((a, b) => (a.date || "").localeCompare(b.date || "")); return `
+        <h1 class="play-h small-h">${esc(k.emoji)} ${esc(k.name)}'s stickers <small>${st.length}</small></h1>
+        <div class="sticker-book">${st.map((s) => `<button class="sticker choice-lite" title="${esc(s.date)}">${esc(s.emoji)}</button>`).join("") || '<p class="play-h small">Play a game to earn your first sticker!</p>'}</div>`; }).join("")}
+    </div>`;
+  };
 
   R.game = function (kidId, actId) {
     const a = S.get("activities", actId);
     const pk = playKids(kidId);
-    if (!a || !a.play || !pk.length) { setTimeout(() => (location.hash = "#/play"), 0); return ""; }
+    if (!a || !a.play || !pk.length || !window.SBPlay.Games[a.play]) { setTimeout(() => (location.hash = "#/play"), 0); return ""; }
     const youngest = pk.reduce((x, y) => (kidAge(x) < kidAge(y) ? x : y));
     setTimeout(() => {
       const stage = $(".play-stage");
-      window.SBPlay.Games[a.play](stage, youngest, (score, total) => finishGame(stage, a, pk, kidId, score, total));
+      if (!stage) return;
+      if (S.meta().music !== false && a.play !== "breathe") window.SBSound.music.start();
+      window.SBPlay.Games[a.play](stage, youngest, (score, total) => {
+        window.SBPlay.reward(stage, pk, score, total, (r) => {
+          S.save("logs", { activityId: a.id, kidIds: pk.map((k) => k.id), date: today(), kidRating: r, note: total > 1 ? `Play mode: ${score}/${total} right first try` : "Play mode" });
+          setTimeout(() => (location.hash = `#/playkid/${kidId}`), 900);
+        });
+      });
     }, 30);
-    return `<div class="play-shell game" style="--tc:${esc(topic(a.topicId).color)}">
-      <div class="play-top"><a href="#/playkid/${kidId}" class="play-exit">← Back</a><span class="play-brand">${esc(a.title)}</span><button class="play-exit" id="fs">⛶ Full screen</button></div>
-      <div class="play-stage"></div></div>`;
+    return `<div class="play-shell game" style="--tc:${esc(topic(a.topicId).color)}">${BG}
+      ${playTop("#/playkid/" + kidId, "← Back", esc(a.title))}
+      <div class="play-stage"></div>${window.SBPlay.mascotHTML()}</div>`;
   };
-
-  function finishGame(stage, a, pk, kidId, score, total) {
-    window.SBPlay.say("All done! How was that?");
-    stage.innerHTML = `<div class="play-title">All done! 🎉</div>
-      ${total > 1 ? `<div class="score-stars">${"⭐".repeat(Math.max(1, Math.round(score / total * 5)))}</div>` : ""}
-      <div class="play-title small">How was that?</div>
-      <div class="choices faces">${[[3, "😀"], [2, "🙂"], [1, "😕"]].map((f) => `<button class="choice face-btn" data-r="${f[0]}">${f[1]}</button>`).join("")}</div>`;
-    window.SBPlay.burst(stage);
-    $$(".face-btn", stage).forEach((b) => b.onclick = () => {
-      S.save("logs", { activityId: a.id, kidIds: pk.map((k) => k.id), date: today(), kidRating: +b.dataset.r, note: total > 1 ? `Play mode: ${score}/${total} right first try` : "Play mode" });
-      window.SBPlay.say(+b.dataset.r === 3 ? "Yay! Let's play again soon." : "Thanks for telling me!");
-      location.hash = `#/playkid/${kidId}`;
-    });
-  }
 
   // ---------- router ----------
   function route() {
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    window.SBSound.stopTalking();
     const raw = location.hash.replace(/^#\/?/, "");
     const [pathPart, query] = raw.split("?");
     const parts = pathPart.split("/").filter(Boolean);
     const name = parts[0] || "home";
     const fn = R[name] || R.home;
-    document.body.classList.toggle("is-play", ["play", "playkid", "game"].includes(name));
-    document.body.classList.toggle("is-print", ["print", "print-all"].includes(name));
+    const isPlay = ["play", "playkid", "game", "stickers"].includes(name);
+    if (!isPlay || name !== "game") window.SBSound.music.stop();
+    document.body.classList.toggle("is-play", isPlay);
+    document.body.classList.toggle("is-print", ["print", "print-all", "printable"].includes(name));
     const args = parts.slice(1);
     app.innerHTML = fn.apply(null, args.length ? args.concat([query]) : [query]);
     window.scrollTo(0, 0);
     bind(name);
+    if (isPlay) { window.SBPlay.focusFirst(); if (name !== "game") window.SBSound.sfx.whoosh(); }
   }
 
   function formData(form) {
@@ -617,6 +751,13 @@
   function bind(name) {
     const fs = $("#fs");
     if (fs) fs.onclick = () => { const d = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); };
+    const mb = $("#musicbtn");
+    if (mb) mb.onclick = () => {
+      const nowOn = window.SBSound.music.toggle();
+      mb.textContent = nowOn ? "🎵" : "🔇";
+      if (nowOn && name !== "game") setTimeout(() => window.SBSound.music.stop(), 2500); // only plays during games
+    };
+    $$(".sticker.choice-lite").forEach((b) => b.onclick = () => { window.SBSound.sfx.sparkle(); b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin"); });
 
     $$(".ms-btn").forEach((b) => b.onclick = (e) => {
       e.preventDefault();
@@ -735,6 +876,43 @@
     });
 
     const v = $("#voice"); if (v) v.onchange = () => S.setMeta({ voice: v.checked });
+    const sn = $("#sounds"); if (sn) sn.onchange = () => { S.setMeta({ sounds: sn.checked }); if (sn.checked) window.SBSound.sfx.right(); };
+    const mu = $("#music"); if (mu) mu.onchange = () => S.setMeta({ music: mu.checked });
+    const vp = $("#voicepick"); if (vp) vp.onchange = () => { S.setMeta({ voiceName: vp.value }); window.SBSound.say("Hi! I'm Sprout. Let's learn together!"); };
+    const vr = $("#voicerate"); if (vr) vr.onchange = () => { S.setMeta({ voiceRate: +vr.value }); window.SBSound.say("This is how fast I talk."); };
+    const tv = $("#testvoice"); if (tv) tv.onclick = () => window.SBSound.say("Hi! I'm Sprout. B says b. Which one starts with b?");
+    if (vp && !window.SBSound.voices().length) document.addEventListener("sb-voices", () => { if ($("#voicepick") && location.hash.startsWith("#/settings")) { const y = scrollY; route(); scrollTo(0, y); } }, { once: true });
+
+    // printables
+    const po = $("#printopts");
+    if (po) po.onchange = po.oninput = (e) => {
+      if (e.type === "input" && e.target.type !== "text" && e.target.type !== "number") return;
+      clearTimeout(po._t);
+      po._t = setTimeout(() => {
+        const p = new URLSearchParams(formData(po));
+        const id = location.hash.split("/")[2].split("?")[0];
+        const all = new URLSearchParams(location.hash.split("?")[1] || "").get("all");
+        if (all) p.set("all", all);
+        const focused = document.activeElement && document.activeElement.name;
+        history.replaceState(null, "", "#/printable/" + id + "?" + p);
+        route();
+        if (focused) { const el = $(`#printopts [name="${focused}"]`); if (el) { el.focus(); if (el.setSelectionRange && el.type === "text") el.setSelectionRange(el.value.length, el.value.length); } }
+      }, e.type === "input" ? 350 : 0);
+    };
+    const rg = $("#regen"); if (rg) rg.onclick = () => { const y = scrollY; route(); scrollTo(0, y); };
+
+    // hearing and recording words
+    $$("[data-hear]").forEach((b) => b.onclick = () => {
+      const [lid, cid] = b.dataset.hear.split("|");
+      window.SBPlay.speakWord(window.SB_WORDS.languages.find((l) => l.id === lid), cid);
+    });
+    $$(".rec-wrap").forEach((w) => {
+      const key = w.dataset.key;
+      const rb = $("[data-rec]", w), pb = $("[data-playrec]", w), db = $("[data-delrec]", w);
+      if (pb) pb.onclick = () => { const r = S.get("recordings", key); if (r) window.SBSound.playClip(r.data); };
+      if (db) db.onclick = () => { if (confirm("Delete this recording?")) { S.save("recordings", { id: key, deleted: true, data: "" }); const y = scrollY; route(); scrollTo(0, y); } };
+      rb.onclick = () => recordClip(rb, key, w.dataset.label);
+    });
     const ej = $("#exportjson"); if (ej) ej.onclick = () => download("stillbekoming-backup-" + today() + ".json", S.exportJSON(), "application/json");
     const ec = $("#exportcsv"); if (ec) ec.onclick = () => {
       const rows = [["date", "activity", "topic", "kids", "your rating", "kids rating", "note"]];
@@ -754,6 +932,37 @@
     $$("[data-media]").forEach((el) => el.addEventListener("click", () => {
       S.save("logs", { activityId: el.dataset.media, kidIds: playKids(el.dataset.kid).map((k) => k.id), date: today(), note: "Opened from play mode" });
     }));
+  }
+
+  // Record a short clip with the microphone and save it as a recording.
+  let activeRec = null;
+  async function recordClip(btn, key, labelText) {
+    if (activeRec) { activeRec.stop(); return; }
+    if (!navigator.mediaDevices || !window.MediaRecorder) { alert("This browser can't record audio. Try Chrome, Edge or Safari."); return; }
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { alert("The microphone isn't available. Allow microphone access for this site and try again."); return; }
+    const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+    const rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined);
+    const chunks = [];
+    activeRec = rec;
+    btn.textContent = "⏹"; btn.classList.add("recording");
+    rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    rec.onstop = () => {
+      stream.getTracks().forEach((t) => t.stop());
+      activeRec = null;
+      const blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+      const fr = new FileReader();
+      fr.onload = () => {
+        S.save("recordings", { id: key, label: labelText, data: fr.result, mime: blob.type, deleted: false });
+        toast("Saved your voice");
+        window.SBSound.playClip(fr.result);
+        const y = scrollY; route(); scrollTo(0, y);
+      };
+      fr.readAsDataURL(blob);
+    };
+    rec.start();
+    setTimeout(() => { if (rec.state === "recording") rec.stop(); }, 4000);
   }
 
   function download(name, text, type) {

@@ -1,56 +1,116 @@
 /*
   StillBekoming play mode: big, simple, TV-friendly games.
-  No internet or sound files needed; the voice uses the device's built-in speech.
+  - Sprout (the mascot) talks with a speech bubble.
+  - Works with touch, mouse, keyboard (arrows + Enter/Space, Esc to go back,
+    number keys to pick) and game controllers (D-pad/stick + A, B to go back).
+  - Plays Mom's recordings when there are any, otherwise the device voice.
 */
 (function () {
   const $ = (s, el) => (el || document).querySelector(s);
+  const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const SND = window.SBSound;
+  const sfx = SND.sfx;
 
-  // ---------- voice ----------
-  let voice = null;
-  function chooseVoice() {
-    if (!("speechSynthesis" in window)) return;
-    const vs = speechSynthesis.getVoices();
-    voice = vs.find((v) => /en[-_]US/i.test(v.lang) && /female|samantha|aria|jenny|zira|google us/i.test(v.name)) ||
-            vs.find((v) => /^en/i.test(v.lang)) || null;
-  }
-  if ("speechSynthesis" in window) { chooseVoice(); speechSynthesis.onvoiceschanged = chooseVoice; }
-  function say(text, opts) {
-    if (!Store.meta().voice || !("speechSynthesis" in window)) return Promise.resolve();
-    return new Promise((resolve) => {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      if (voice) u.voice = voice;
-      u.rate = (opts && opts.rate) || 0.9;
-      u.pitch = 1.1;
-      u.onend = resolve; u.onerror = resolve;
-      speechSynthesis.speak(u);
-      setTimeout(resolve, 6000);
-    });
+  // ---------- Sprout the mascot ----------
+  const MASCOT_SVG = `
+  <svg viewBox="0 0 140 150" class="mascot-svg" aria-hidden="true">
+    <defs>
+      <radialGradient id="mBody" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#C8F59E"/><stop offset=".55" stop-color="#6CCB5F"/><stop offset="1" stop-color="#2F8A45"/></radialGradient>
+      <radialGradient id="mLeaf" cx="30%" cy="30%" r="80%"><stop offset="0" stop-color="#D9FFB8"/><stop offset="1" stop-color="#3FAE55"/></radialGradient>
+      <radialGradient id="mShadow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="70" cy="142" rx="44" ry="7" fill="url(#mShadow)" class="m-shadow"/>
+    <g class="m-bod">
+      <path d="M70 46 C70 36 70 30 72 22" stroke="#3B9A4C" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <g class="m-leaves">
+        <path d="M72 24 C58 6 34 8 28 16 C38 30 60 32 72 24 Z" fill="url(#mLeaf)"/>
+        <path d="M72 24 C84 4 110 4 116 14 C104 30 82 32 72 24 Z" fill="url(#mLeaf)"/>
+      </g>
+      <ellipse cx="70" cy="92" rx="50" ry="46" fill="url(#mBody)"/>
+      <ellipse cx="52" cy="68" rx="16" ry="10" fill="#fff" opacity=".45" transform="rotate(-20 52 68)"/>
+      <g class="m-eyes">
+        <ellipse cx="52" cy="88" rx="10" ry="12" fill="#fff"/><ellipse cx="88" cy="88" rx="10" ry="12" fill="#fff"/>
+        <circle cx="54" cy="90" r="6" fill="#23202E"/><circle cx="90" cy="90" r="6" fill="#23202E"/>
+        <circle cx="56" cy="87" r="2.2" fill="#fff"/><circle cx="92" cy="87" r="2.2" fill="#fff"/>
+      </g>
+      <ellipse cx="40" cy="106" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/><ellipse cx="100" cy="106" rx="8" ry="5" fill="#FF8FA3" opacity=".55"/>
+      <path class="m-smile" d="M58 110 Q70 122 82 110" stroke="#23202E" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <ellipse class="m-mouth" cx="70" cy="114" rx="9" ry="7" fill="#7A2236"/>
+    </g>
+  </svg>`;
+  function mascotHTML() { return `<div class="mascot-wrap"><div class="mascot">${MASCOT_SVG}</div><div class="bubble" hidden></div></div>`; }
+  function mascot() { return $(".mascot"); }
+  function react(kind) { const m = mascot(); if (!m) return; m.classList.remove("happy", "sad"); void m.offsetWidth; m.classList.add(kind); setTimeout(() => m.classList.remove(kind), 900); }
+  SND.setSpeakHooks({
+    start(text) {
+      const m = mascot(), b = $(".bubble");
+      if (m) m.classList.add("talking");
+      if (b && text) { b.textContent = text; b.hidden = false; }
+    },
+    end() {
+      const m = mascot(), b = $(".bubble");
+      if (m) m.classList.remove("talking");
+      if (b) { clearTimeout(b._t); b._t = setTimeout(() => { if (!mascot() || !mascot().classList.contains("talking")) b.hidden = true; }, 1600); }
+    }
+  });
+  const say = (t, o) => SND.say(t, o);
+
+  // Recordings made by a grown-up, keyed like "yo:thanks" or "letter:B".
+  function recording(key) { const r = window.Store.get("recordings", key); return r && r.data ? r : null; }
+  function playRecordingOr(key, fallback, bubble) {
+    const r = recording(key);
+    return r ? SND.playClip(r.data, bubble) : fallback();
   }
 
-  function cheer(stage) {
-    const words = ["Yes!", "You got it!", "Great job!", "Amazing!", "That's right!", "Woo hoo!"];
-    stage.classList.remove("pop"); void stage.offsetWidth; stage.classList.add("pop");
-    burst(stage);
-    return say(pick(words));
+  // ---------- celebrations ----------
+  function confetti(amount) {
+    const c = document.createElement("canvas");
+    c.className = "confetti";
+    c.width = innerWidth; c.height = innerHeight;
+    document.body.appendChild(c);
+    const g = c.getContext("2d");
+    const colors = ["#FFD166", "#EF476F", "#06D6A0", "#118AB2", "#9D4EDD", "#F4A259"];
+    const parts = Array.from({ length: amount || 140 }, () => ({
+      x: innerWidth / 2 + (Math.random() - .5) * 200, y: innerHeight * .45,
+      vx: (Math.random() - .5) * 18, vy: -Math.random() * 18 - 6, s: 6 + Math.random() * 8,
+      r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: pick(colors), shape: Math.random() < .3
+    }));
+    const t0 = performance.now();
+    (function frame(t) {
+      g.clearRect(0, 0, c.width, c.height);
+      parts.forEach((p) => {
+        p.vy += .45; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c;
+        if (p.shape) { g.beginPath(); g.arc(0, 0, p.s / 2, 0, 6.3); g.fill(); } else g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);
+        g.restore();
+      });
+      if (t - t0 < 2600) requestAnimationFrame(frame); else c.remove();
+    })(t0);
   }
-  function burst(el) {
-    const host = el.closest(".play-stage") || el;
-    for (let i = 0; i < 14; i++) {
+  function sparkle(el) {
+    const host = (el && el.closest(".play-stage")) || $(".play-stage") || document.body;
+    for (let i = 0; i < 12; i++) {
       const s = document.createElement("span");
-      s.className = "spark";
-      s.textContent = pick(["⭐", "✨", "🌟", "💛", "🎉"]);
-      s.style.left = 50 + (Math.random() * 60 - 30) + "%";
-      s.style.top = 45 + (Math.random() * 30 - 15) + "%";
-      s.style.setProperty("--dx", (Math.random() * 400 - 200) + "px");
-      s.style.setProperty("--dy", (Math.random() * -300 - 50) + "px");
-      host.appendChild(s);
-      setTimeout(() => s.remove(), 1200);
+      s.className = "spark"; s.textContent = pick(["⭐", "✨", "🌟", "💛"]);
+      s.style.left = 50 + (Math.random() * 50 - 25) + "%"; s.style.top = 45 + (Math.random() * 30 - 15) + "%";
+      s.style.setProperty("--dx", (Math.random() * 400 - 200) + "px"); s.style.setProperty("--dy", (Math.random() * -300 - 50) + "px");
+      host.appendChild(s); setTimeout(() => s.remove(), 1200);
     }
   }
-  function wobble(btn) { btn.classList.remove("wobble"); void btn.offsetWidth; btn.classList.add("wobble"); }
+  async function cheer(stage, btn) {
+    sfx.right(); react("happy"); sparkle(btn || stage);
+    await say(pick(["Yes!", "You got it!", "Great job!", "Amazing!", "That's right!", "Woo hoo!", "Super!"]));
+  }
+  function oops(btn) { sfx.wrong(); react("sad"); btn.classList.remove("wobble"); void btn.offsetWidth; btn.classList.add("wobble"); }
+  function dots(total, done) { return `<div class="dots">${Array.from({ length: total }, (_, i) => `<i class="${i < done ? "on" : ""}"></i>`).join("")}</div>`; }
+  function render(stage, html) { stage.innerHTML = html; stage.classList.remove("enter"); void stage.offsetWidth; stage.classList.add("enter"); focusFirst(); }
+  function bindChoices(stage, onPick) {
+    $$(".choice", stage).forEach((b) => b.addEventListener("click", () => { if (stage._busy) return; sfx.tap(); onPick(b); }));
+  }
+  async function busy(stage, fn) { stage._busy = true; try { await fn(); } finally { stage._busy = false; } }
 
   // ---------- game data ----------
   const LETTERS = {
@@ -64,6 +124,7 @@
     K: { s: "kuh", w: [["kite", "🪁"], ["key", "🔑"], ["kangaroo", "🦘"]] },
     L: { s: "lll", w: [["lion", "🦁"], ["lemon", "🍋"], ["leaf", "🍃"]] },
     M: { s: "mmm", w: [["moon", "🌙"], ["mouse", "🐭"], ["monkey", "🐵"]] },
+    N: { s: "nnn", w: [["nest", "🪺"], ["nose", "👃"], ["nut", "🥜"]] },
     P: { s: "puh", w: [["pig", "🐷"], ["pizza", "🍕"], ["penguin", "🐧"]] },
     R: { s: "rrr", w: [["rabbit", "🐰"], ["rainbow", "🌈"], ["rocket", "🚀"]] },
     S: { s: "sss", w: [["sun", "☀️"], ["snake", "🐍"], ["star", "⭐"]] },
@@ -72,7 +133,7 @@
     Z: { s: "zzz", w: [["zebra", "🦓"], ["zipper", "🤐"], ["zero", "0️⃣"]] }
   };
   const COUNT_THINGS = ["🍎", "🐶", "⭐", "🚗", "🦆", "🍓", "🐟", "🎈", "🌸", "🐞", "🍪", "🦋"];
-  const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
   const FEELINGS = [
     { f: "😊", n: "happy", p: "What makes you feel happy?", little: true },
     { f: "😢", n: "sad", p: "Sad is okay. What helps when you feel sad?", little: true },
@@ -93,6 +154,11 @@
     ["red", "#E53935"], ["blue", "#1E88E5"], ["yellow", "#FDD835"], ["green", "#43A047"], ["orange", "#FB8C00"],
     ["purple", "#8E24AA"], ["pink", "#F06292"], ["brown", "#8D6E63"], ["black", "#212121"], ["white", "#FFFFFF"]
   ];
+  const STICKERS = ["🦄", "🐳", "🚀", "🦖", "🌈", "🐙", "🦁", "🐼", "🦋", "🍦", "🎈", "🐢", "🌻", "🦒", "🐬", "🍩", "⚽", "🎸", "🦜", "🐝", "🌟", "🍉", "🦊", "🐧", "🚂", "🏰", "🎨", "🧁", "🐸", "🪐"];
+
+  function letterSound(L) {
+    return playRecordingOr("letter:" + L, () => say(`${LETTERS[L] ? LETTERS[L].s : L}`, { rate: .85, bubble: L + " says " + (LETTERS[L] ? LETTERS[L].s : "") }), L + "…");
+  }
 
   // ---------- games ----------
   const Games = {};
@@ -100,36 +166,36 @@
   Games.letters = function (stage, kid, done) {
     const keys = shuffle(Object.keys(LETTERS)).slice(0, 6);
     let round = 0, score = 0;
-    function next() {
+    async function next() {
       if (round >= keys.length) return done(score, keys.length);
       const L = keys[round];
       const target = pick(LETTERS[L].w);
       const others = shuffle(Object.keys(LETTERS).filter((k) => k !== L && LETTERS[k].s !== LETTERS[L].s)).slice(0, 2).map((k) => pick(LETTERS[k].w));
       const options = shuffle([target].concat(others));
-      stage.innerHTML = `
+      render(stage, `
         <div class="play-q"><div class="big-letter">${L}<small>${L.toLowerCase()}</small></div>
         <button class="hear" aria-label="Hear again">🔊</button></div>
-        <div class="choices">${options.map((o) => `<button class="choice" data-w="${o[0]}"><span class="emoji">${o[1]}</span><span class="cap">${o[0]}</span></button>`).join("")}</div>
-        <div class="dots">${keys.map((_, i) => `<i class="${i < round ? "on" : ""}"></i>`).join("")}</div>`;
-      const prompt = () => say(`${L} says ${LETTERS[L].s}. Which one starts with ${LETTERS[L].s}?`);
-      prompt();
-      $(".hear", stage).onclick = prompt;
+        <div class="choices">${options.map((o, i) => `<button class="choice" data-w="${o[0]}"><span class="kbd">${i + 1}</span><span class="emoji">${o[1]}</span><span class="cap">${o[0]}</span></button>`).join("")}</div>
+        ${dots(keys.length, round)}`);
+      const prompt = async () => { await say(`This is ${L}.`); await letterSound(L); await say(`Which one starts with that sound?`); };
+      busy(stage, prompt);
+      $(".hear", stage).onclick = () => busy(stage, prompt);
       let tries = 0;
-      stage.querySelectorAll(".choice").forEach((b) => b.onclick = async () => {
+      bindChoices(stage, (b) => busy(stage, async () => {
         if (b.dataset.w === target[0]) {
           if (tries === 0) score++;
           b.classList.add("right");
-          await cheer(stage);
+          await cheer(stage, b);
           await say(`${target[0]} starts with ${L}!`);
           round++; next();
-        } else { tries++; wobble(b); say(`That's ${b.dataset.w}. Try again!`); }
-      });
+        } else { tries++; oops(b); await say(`That's ${b.dataset.w}. Try again!`); }
+      }));
     }
     next();
   };
 
   Games.count = function (stage, kid, done) {
-    const age = Store.ageYears(kid.birthdate) || 4;
+    const age = window.Store.ageYears(kid.birthdate) || 4;
     const little = age < 3.5;
     const rounds = 6;
     let round = 0, score = 0;
@@ -137,42 +203,44 @@
       if (round >= rounds) return done(score, rounds);
       const n = little ? 1 + Math.floor(Math.random() * 5) : 2 + Math.floor(Math.random() * (age >= 5 ? 9 : 6));
       const thing = pick(COUNT_THINGS);
-      const dots = `<div class="dots">${Array.from({ length: rounds }, (_, i) => `<i class="${i < round ? "on" : ""}"></i>`).join("")}</div>`;
       if (little) {
-        stage.innerHTML = `<div class="play-title">Tap each one to count!</div>
-          <div class="count-field">${Array.from({ length: n }, (_, i) => `<button class="count-item" data-i="${i}">${thing}</button>`).join("")}</div>${dots}`;
+        render(stage, `<div class="play-title">Tap each one to count!</div>
+          <div class="count-field">${Array.from({ length: n }, (_, i) => `<button class="count-item" data-i="${i}">${thing}</button>`).join("")}</div>${dots(rounds, round)}`);
         say("Tap each one and let's count together!");
         let c = 0;
-        stage.querySelectorAll(".count-item").forEach((b) => b.onclick = async () => {
+        $$(".count-item", stage).forEach((b) => b.onclick = () => busy(stage, async () => {
           if (b.classList.contains("counted")) return;
-          c++; b.classList.add("counted"); b.dataset.num = c;
+          c++; b.classList.add("counted"); b.dataset.num = c; sfx.count(c);
           say(NUMBER_WORDS[c]);
+          const nextBtn = $$(".count-item:not(.counted)", stage)[0]; if (nextBtn) nextBtn.focus();
           if (c === n) {
             score++;
-            await new Promise((r) => setTimeout(r, 700));
+            await wait(700);
             await cheer(stage);
             await say(`${NUMBER_WORDS[n]}! There are ${NUMBER_WORDS[n]}.`);
             round++; next();
           }
-        });
+        }));
       } else {
         let opts = new Set([n]);
         while (opts.size < 3) { const d = n + pick([-2, -1, 1, 2, 3]); if (d > 0 && d <= 12) opts.add(d); }
         opts = shuffle([...opts]);
-        stage.innerHTML = `<div class="play-title">How many? <button class="hear" aria-label="Hear again">🔊</button></div>
+        render(stage, `<div class="play-title">How many? <button class="hear" aria-label="Hear again">🔊</button></div>
           <div class="count-field static">${Array.from({ length: n }, () => `<span class="count-item">${thing}</span>`).join("")}</div>
-          <div class="choices nums">${opts.map((o) => `<button class="choice num" data-n="${o}">${o}</button>`).join("")}</div>${dots}`;
-        const prompt = () => say("How many do you see? Count them, then tap the number.");
+          <div class="choices nums">${opts.map((o, i) => `<button class="choice num" data-n="${o}"><span class="kbd">${i + 1}</span>${o}</button>`).join("")}</div>${dots(rounds, round)}`);
+        const prompt = () => say("How many do you see? Count them, then pick the number.");
         prompt(); $(".hear", stage).onclick = prompt;
         let tries = 0;
-        stage.querySelectorAll(".choice").forEach((b) => b.onclick = async () => {
+        bindChoices(stage, (b) => busy(stage, async () => {
           if (+b.dataset.n === n) {
             if (!tries) score++;
             b.classList.add("right");
-            await cheer(stage);
+            const items = $$(".count-item", stage);
+            for (let i = 0; i < items.length; i++) { items[i].classList.add("counted"); items[i].dataset.num = i + 1; sfx.count(i + 1); await wait(140); }
+            await cheer(stage, b);
             round++; next();
-          } else { tries++; wobble(b); say("Let's count again together."); }
-        });
+          } else { tries++; oops(b); await say("Let's count again together."); }
+        }));
       }
     }
     next();
@@ -184,41 +252,41 @@
     const basic = COLORS.slice(0, 6);
     function next() {
       if (round >= rounds) return done(score, rounds);
-      const set = shuffle(Store.ageYears(kid.birthdate) < 3 ? basic : COLORS).slice(0, 3);
+      const set = shuffle(window.Store.ageYears(kid.birthdate) < 3 ? basic : COLORS).slice(0, 3);
       const target = pick(set);
-      stage.innerHTML = `<div class="play-title">Find <b style="color:${target[1] === "#FFFFFF" ? "#888" : target[1]}">${target[0]}</b> <button class="hear" aria-label="Hear again">🔊</button></div>
-        <div class="choices">${set.map((c) => `<button class="choice swatch" data-c="${c[0]}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join("")}</div>
-        <div class="dots">${Array.from({ length: rounds }, (_, i) => `<i class="${i < round ? "on" : ""}"></i>`).join("")}</div>`;
+      render(stage, `<div class="play-title">Find <b style="color:${target[1] === "#FFFFFF" ? "#ddd" : target[1]}">${target[0]}</b> <button class="hear" aria-label="Hear again">🔊</button></div>
+        <div class="choices">${set.map((c, i) => `<button class="choice swatch" data-c="${c[0]}" style="--sw:${c[1]}" aria-label="${c[0]}"><span class="kbd">${i + 1}</span></button>`).join("")}</div>
+        ${dots(rounds, round)}`);
       const prompt = () => say(`Can you find ${target[0]}?`);
       prompt(); $(".hear", stage).onclick = prompt;
       let tries = 0;
-      stage.querySelectorAll(".choice").forEach((b) => b.onclick = async () => {
+      bindChoices(stage, (b) => busy(stage, async () => {
         if (b.dataset.c === target[0]) {
           if (!tries) score++;
           b.classList.add("right");
-          await cheer(stage);
+          await cheer(stage, b);
           await say(`That's ${target[0]}!`);
           round++; next();
-        } else { tries++; wobble(b); say(`That one is ${b.dataset.c}. Try again!`); }
-      });
+        } else { tries++; oops(b); await say(`That one is ${b.dataset.c}. Try again!`); }
+      }));
     }
     next();
   };
 
   Games.feelings = function (stage, kid, done) {
-    const age = Store.ageYears(kid.birthdate) || 4;
+    const age = window.Store.ageYears(kid.birthdate) || 4;
     const deck = shuffle(FEELINGS.filter((f) => age >= 3.5 || f.little)).slice(0, 6);
     let i = 0;
     function show() {
       if (i >= deck.length) return done(deck.length, deck.length);
       const f = deck[i];
-      stage.innerHTML = `<div class="feel-card"><div class="feel-face">${f.f}</div><div class="feel-name">${f.n}</div>
+      render(stage, `<div class="feel-card"><div class="feel-face">${f.f}</div><div class="feel-name">${f.n}</div>
         <div class="feel-prompt">${f.p}</div></div>
         <div class="play-row"><button class="pbtn soft" data-act="face">Make the face! 🪞</button><button class="pbtn" data-act="next">Next ➜</button></div>
-        <div class="dots">${deck.map((_, k) => `<i class="${k < i ? "on" : ""}"></i>`).join("")}</div>`;
+        ${dots(deck.length, i)}`);
       say(`This is ${f.n}. ${f.p}`);
-      $('[data-act="face"]', stage).onclick = () => { say(`Show me your ${f.n} face!`); burst(stage); };
-      $('[data-act="next"]', stage).onclick = () => { i++; show(); };
+      $('[data-act="face"]', stage).onclick = () => { sfx.sparkle(); react("happy"); say(`Show me your ${f.n} face!`); sparkle(stage); };
+      $('[data-act="next"]', stage).onclick = () => { sfx.whoosh(); i++; show(); };
     }
     show();
   };
@@ -226,20 +294,19 @@
   Games.breathe = function (stage, kid, done) {
     const cycles = 5;
     let c = 0, stopped = false;
-    stage.innerHTML = `<div class="breathe-wrap"><div class="breathe-circle"><span class="breathe-icon">🌸</span></div>
+    render(stage, `<div class="breathe-wrap"><div class="breathe-circle"><span class="breathe-icon">🌸</span></div>
       <div class="breathe-word">Get ready…</div></div>
-      <div class="play-row"><button class="pbtn soft" data-act="stop">All done</button></div>`;
+      <div class="play-row"><button class="pbtn soft" data-act="stop">All done</button></div>`);
     const circle = $(".breathe-circle", stage), word = $(".breathe-word", stage), icon = $(".breathe-icon", stage);
     $('[data-act="stop"]', stage).onclick = () => { stopped = true; done(c, cycles); };
-    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
     (async function loop() {
       await say("Let's breathe together. Smell the flower, then blow out the candle.");
       while (c < cycles && !stopped && circle.isConnected) {
         icon.textContent = "🌸"; word.textContent = "Smell the flower…"; circle.className = "breathe-circle in";
-        say("Smell the flower", { rate: 0.75 });
-        await wait(4000); if (stopped) return;
+        sfx.breatheIn(); say("Smell the flower", { rate: 0.8 });
+        await wait(4000); if (stopped || !circle.isConnected) return;
         icon.textContent = "🕯️"; word.textContent = "Blow out the candle…"; circle.className = "breathe-circle out";
-        say("Blow out the candle", { rate: 0.75 });
+        sfx.breatheOut(); say("Blow out the candle", { rate: 0.8 });
         await wait(4500); c++;
       }
       if (!stopped && circle.isConnected) { word.textContent = "So calm!"; await say("You did it. How does your body feel now?"); done(c, cycles); }
@@ -247,33 +314,181 @@
   };
 
   Games.cleanup = function (stage, kid, done) {
-    stage.innerHTML = `<div class="play-title">Cleanup race! How long?</div>
-      <div class="choices nums">${[2, 5, 10].map((m) => `<button class="choice num" data-m="${m}">${m}<small>min</small></button>`).join("")}</div>`;
+    render(stage, `<div class="play-title">Cleanup race! How long?</div>
+      <div class="choices nums">${[2, 5, 10].map((m, i) => `<button class="choice num" data-m="${m}"><span class="kbd">${i + 1}</span>${m}<small>min</small></button>`).join("")}</div>`);
     say("Cleanup race! Pick how many minutes.");
-    stage.querySelectorAll(".choice").forEach((b) => b.onclick = () => run(+b.dataset.m));
+    bindChoices(stage, (b) => run(+b.dataset.m));
     function run(min) {
       const total = min * 60;
       let left = total, half = false, stopped = false;
-      stage.innerHTML = `<div class="timer-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar"/></svg>
+      render(stage, `<div class="timer-ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar"/></svg>
         <div class="timer-text">${min}:00</div></div>
         <div class="play-title small">Toys away, books on the shelf, clothes in the basket!</div>
-        <div class="play-row"><button class="pbtn" data-act="fin">We finished! ⭐</button></div>`;
+        <div class="play-row"><button class="pbtn" data-act="fin">We finished! ⭐</button></div>`);
       const bar = $(".bar", stage), txt = $(".timer-text", stage);
       const C = 2 * Math.PI * 52; bar.style.strokeDasharray = C;
       say("Ready, set, clean!");
+      if (window.Store.meta().music !== false) SND.music.start();
       const t = setInterval(() => {
         if (stopped || !bar.isConnected) return clearInterval(t);
         left--;
         txt.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
         bar.style.strokeDashoffset = C * (1 - left / total);
-        if (!half && left <= total / 2) { half = true; say("Halfway! Keep going!"); }
+        if (!half && left <= total / 2) { half = true; sfx.sparkle(); say("Halfway! Keep going!"); }
+        if (left <= 10 && left > 0) sfx.tick();
         if (left === 10) say("Ten seconds!");
         if (left <= 0) { clearInterval(t); finish(); }
       }, 1000);
       $('[data-act="fin"]', stage).onclick = () => { stopped = true; clearInterval(t); finish(); };
-      async function finish() { burst(stage); burst(stage); await say("You did it! Look how tidy!"); done(1, 1); }
+      async function finish() { await say("You did it! Look how tidy!"); done(1, 1); }
     }
   };
 
-  window.SBPlay = { Games, say, burst };
+  // World Words: learn and hear everyday words in another language.
+  function speakWord(lang, conceptId) {
+    const w = lang.words[conceptId]; if (!w) return Promise.resolve();
+    const shown = w[0];
+    return playRecordingOr(lang.id + ":" + conceptId, () => {
+      const v = SND.voiceFor(lang.voice);
+      if (v) return say(shown.replace(/\s*\(.*\)$/, ""), { voice: v, rate: .8, bubble: shown });
+      return say(w[1].toLowerCase(), { rate: .75, bubble: shown + "  (" + w[1] + ")" });
+    }, shown);
+  }
+  Games.words = function (stage, kid, done) {
+    const W = window.SB_WORDS;
+    const concept = (id) => W.concepts.find((c) => c.id === id);
+    function chooseLanguage() {
+      render(stage, `<div class="play-title">Which language today?</div>
+        <div class="choices langs">${W.languages.map((l, i) => `<button class="choice lang-btn" data-l="${l.id}" style="--lc:${l.color}"><span class="kbd">${i + 1}</span><span class="lang-hi">${l.words.hello[0].replace(/\s*\(.*\)$/, "")}</span><span class="cap">${l.name}</span></button>`).join("")}</div>`);
+      say("Which language do you want to learn today?");
+      bindChoices(stage, (b) => learn(W.languages.find((l) => l.id === b.dataset.l)));
+    }
+    function learn(lang) {
+      window.Store.setMeta({ lastLang: lang.id });
+      const list = shuffle(W.concepts.filter((c) => lang.words[c.id])).slice(0, 5);
+      let i = 0;
+      async function card() {
+        if (i >= list.length) return quiz(lang, list);
+        const c = list[i], w = lang.words[c.id];
+        render(stage, `<div class="word-card" style="--lc:${lang.color}">
+            <div class="word-lang">${lang.name}</div>
+            <div class="word-icon">${c.icon}</div>
+            <div class="word-en">${c.en}</div>
+            <div class="word-target">${w[0]}</div>
+            <div class="word-say">say it like: <b>${w[1]}</b></div>
+          </div>
+          <div class="play-row">
+            <button class="pbtn soft" data-act="hear">🔊 Hear it</button>
+            <button class="pbtn soft" data-act="turn">🗣️ Your turn</button>
+            <button class="pbtn" data-act="next">Next ➜</button>
+          </div>${dots(list.length, i)}`);
+        busy(stage, async () => { await say(`In ${lang.name}, ${c.en} is`); await speakWord(lang, c.id); });
+        $('[data-act="hear"]', stage).onclick = () => busy(stage, () => speakWord(lang, c.id));
+        $('[data-act="turn"]', stage).onclick = () => busy(stage, async () => { await say("Your turn! Say it with me."); await speakWord(lang, c.id); await wait(2200); sfx.sparkle(); react("happy"); await say("Wonderful!"); });
+        $('[data-act="next"]', stage).onclick = () => { sfx.whoosh(); i++; card(); };
+      }
+      card();
+    }
+    function quiz(lang, list) {
+      const rounds = Math.min(3, list.length);
+      let r = 0, score = 0;
+      const order = shuffle(list).slice(0, rounds);
+      async function q() {
+        if (r >= rounds) return done(score, rounds);
+        const c = order[r];
+        const opts = shuffle([c].concat(shuffle(W.concepts.filter((x) => x.id !== c.id && lang.words[x.id])).slice(0, 2)));
+        render(stage, `<div class="play-title">Listen! What does it mean? <button class="hear" aria-label="Hear again">🔊</button></div>
+          <div class="choices">${opts.map((o, i) => `<button class="choice" data-c="${o.id}"><span class="kbd">${i + 1}</span><span class="emoji">${o.icon}</span><span class="cap show">${o.en}</span></button>`).join("")}</div>${dots(rounds, r)}`);
+        const prompt = () => speakWord(lang, c.id);
+        busy(stage, async () => { await say("Listen carefully!"); await prompt(); });
+        $(".hear", stage).onclick = () => busy(stage, prompt);
+        let tries = 0;
+        bindChoices(stage, (b) => busy(stage, async () => {
+          if (b.dataset.c === c.id) { if (!tries) score++; b.classList.add("right"); await cheer(stage, b); r++; q(); }
+          else { tries++; oops(b); await say("Try again!"); }
+        }));
+      }
+      q();
+    }
+    chooseLanguage();
+  };
+
+  // ---------- end of game: sticker + rating ----------
+  async function reward(stage, kids, score, total, onRated) {
+    sfx.win(); confetti(); react("happy");
+    const earned = kids.map((k) => ({ kid: k, emoji: pick(STICKERS) }));
+    earned.forEach((e) => window.Store.save("stickers", { kidId: e.kid.id, emoji: e.emoji, date: new Date().toISOString().slice(0, 10) }));
+    render(stage, `<div class="play-title">All done! 🎉</div>
+      ${total > 1 ? `<div class="score-stars">${"⭐".repeat(Math.max(1, Math.round(score / total * 5)))}</div>` : ""}
+      <div class="sticker-row">${earned.map((e) => `<div class="sticker-earn"><div class="sticker big">${e.emoji}</div><span>${e.kid.name}</span></div>`).join("")}</div>
+      <div class="play-title small">You earned a sticker! How was that?</div>
+      <div class="choices faces">${[[3, "😀"], [2, "🙂"], [1, "😕"]].map((f, i) => `<button class="choice face-btn" data-r="${f[0]}"><span class="kbd">${i + 1}</span>${f[1]}</button>`).join("")}</div>`);
+    setTimeout(() => sfx.sticker(), 300);
+    say("All done! You earned a sticker! How was that?");
+    bindChoices(stage, (b) => { const r = +b.dataset.r; say(r === 3 ? "Yay! Let's play again soon." : "Thanks for telling me!"); onRated(r); });
+  }
+
+  // ---------- keyboard and game controller navigation ----------
+  const NAV_SEL = ".play-shell a.who, .play-shell a.tile, .play-shell .choice, .play-shell .pbtn, .play-shell .hear, .play-shell button.count-item, .play-shell .play-exit, .play-shell .tool-btn";
+  function navItems() { return $$(NAV_SEL).filter((el) => el.offsetParent !== null && !el.disabled); }
+  function focusFirst() {
+    if (!document.body.classList.contains("is-play")) return;
+    setTimeout(() => {
+      const a = document.activeElement;
+      if (a && a !== document.body && a.isConnected && a.matches(NAV_SEL) && !a.matches(".play-exit")) return;
+      const first = $(".play-shell .choice, .play-shell button.count-item, .play-shell a.who, .play-shell a.tile, .play-stage .pbtn");
+      if (first) first.focus({ preventScroll: true });
+    }, 60);
+  }
+  function move(dir) {
+    const items = navItems(); if (!items.length) return;
+    const cur = document.activeElement;
+    if (!items.includes(cur)) { (items.find((i) => !i.matches(".play-exit")) || items[0]).focus(); return; }
+    const r = cur.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+    let best = null, bestScore = Infinity;
+    items.forEach((el) => {
+      if (el === cur) return;
+      const b = el.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2;
+      const dx = x - cx, dy = y - cy;
+      const along = dir === "left" ? -dx : dir === "right" ? dx : dir === "up" ? -dy : dy;
+      const across = dir === "left" || dir === "right" ? Math.abs(dy) : Math.abs(dx);
+      if (along <= 4) return;
+      const s = along + across * 2.2;
+      if (s < bestScore) { bestScore = s; best = el; }
+    });
+    if (best) { best.focus(); sfx.pop(); best.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+  }
+  function activate() { const a = document.activeElement; if (a && a !== document.body && a.matches(NAV_SEL)) a.click(); else focusFirst(); }
+  function back() { const b = $(".play-shell .play-exit"); if (b) b.click(); }
+  document.addEventListener("keydown", (e) => {
+    if (!document.body.classList.contains("is-play")) return;
+    if (e.target.matches && e.target.matches("input, textarea, select")) return;
+    const k = e.key;
+    if (k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown") { e.preventDefault(); move(k.replace("Arrow", "").toLowerCase()); }
+    else if (k === " " || k === "Enter") { if (k === " " || !document.activeElement.matches("a, button")) { e.preventDefault(); activate(); } }
+    else if (k === "Escape" || k === "Backspace") { e.preventDefault(); back(); }
+    else if (/^[1-9]$/.test(k)) { const c = $$(".play-stage .choice, .play-shell .tile-grid .tile, .play-shell .who-grid .who")[+k - 1]; if (c) { e.preventDefault(); c.focus(); c.click(); } }
+  });
+  // Game controllers (Xbox, PlayStation, Switch and most USB/Bluetooth pads).
+  let padLoop = null, lastPad = 0, prev = {};
+  function pollPads() {
+    const pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : [];
+    if (!pads.length) { padLoop = null; return; }
+    const now = performance.now();
+    pads.forEach((p) => {
+      const bt = (i) => p.buttons[i] && p.buttons[i].pressed;
+      const ax = p.axes || [];
+      const dir = bt(12) || ax[1] < -.6 ? "up" : bt(13) || ax[1] > .6 ? "down" : bt(14) || ax[0] < -.6 ? "left" : bt(15) || ax[0] > .6 ? "right" : null;
+      if (document.body.classList.contains("is-play")) {
+        if (dir && now - lastPad > 230) { lastPad = now; move(dir); }
+        if (bt(0) && !prev[p.index + "a"]) activate();
+        if ((bt(1) || bt(8)) && !prev[p.index + "b"]) back();
+      }
+      prev[p.index + "a"] = bt(0); prev[p.index + "b"] = bt(1) || bt(8);
+    });
+    padLoop = requestAnimationFrame(pollPads);
+  }
+  window.addEventListener("gamepadconnected", () => { if (!padLoop) padLoop = requestAnimationFrame(pollPads); });
+
+  window.SBPlay = { Games, say, reward, mascotHTML, focusFirst, confetti, speakWord, letterSound, LETTERS, STICKERS };
 })();

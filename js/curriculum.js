@@ -6,6 +6,9 @@
   they can be looked up and re-checked as guidance changes.
 */
 window.SB_SEED = {
+  // Bump this when starter content changes. Devices update starter records
+  // that haven't been edited, and never touch anything you changed.
+  version: 2,
   topics: [
     { id: "literacy", name: "Word Garden", label: "Reading, writing & spelling", icon: "🌱", color: "#6FA35B" },
     { id: "math", name: "Number Lab", label: "Math & numbers", icon: "🔢", color: "#E8913A" },
@@ -282,6 +285,20 @@ window.SB_SEED = {
     { id: "a-val-2", topicId: "values", title: "Kindness spotting", ages: [2, 10], format: "Routine", waysIn: ["Talking", "Seeing"],
       description: "Notice out loud when someone is kind. Add a sticker to the kindness jar.",
       why: "Specific praise for effort and kindness builds lasting habits.", source: "Dweck growth mindset; positive parenting research" },
+
+    // ---------- added in version 2 ----------
+    { id: "a-lang-3", topicId: "languages", title: "World Words game", ages: [2.5, 12], format: "Screen play", waysIn: ["Hearing", "Seeing", "Talking"], play: "words",
+      description: "Pick a language and learn five everyday words with pictures. Hear each word, say it together, then play a quick listening game. Record your own voice in Settings so the kids hear you.",
+      why: "Children learn new language sounds best from repeated listening with a real person nearby, and a parent's voice carries the right tones.", source: "Kuhl et al. (social interaction in language learning)" },
+    { id: "a-soc-4", topicId: "social", title: "All about me page", ages: [3, 8], format: "Binder page", waysIn: ["Drawing", "Talking"], binder: true,
+      description: "Fill in favorites and draw a self-portrait. Do one every birthday and keep them in the binder to see how they grow.",
+      why: "Talking about themselves builds self-concept and language, and yearly pages make a lovely record.", source: "Head Start ELOF (sense of identity)" },
+    { id: "a-make-4", topicId: "make", title: "Mazes, dot-to-dots and mandalas", ages: [3, 12], format: "Coloring", waysIn: ["Drawing", "Seeing"],
+      description: "Print a fresh maze, a connect-the-dots or a mandala any time. Mazes get harder as they grow.",
+      why: "Pencil puzzles build fine motor control, planning and patience.", source: "Fine motor & visual-motor research (e.g., Cameron et al.)" },
+    { id: "a-feel-5", topicId: "feelings", title: "Daily feelings check-in", ages: [3, 12], format: "Binder page", waysIn: ["Seeing", "Talking"], binder: true,
+      description: "Circle how you feel, what your body feels like, and what could help. Great after school or at bedtime.",
+      why: "Regularly naming feelings and body signals builds emotional awareness and self-regulation.", source: "CASEL; interoception research in children" },
 
     // ---------- shared play extras ----------
     { id: "a-color-1", topicId: "math", title: "Find the color", ages: [2, 4], format: "Screen play", waysIn: ["Seeing", "Hearing"], play: "colors",

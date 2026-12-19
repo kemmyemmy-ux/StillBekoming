@@ -35,6 +35,16 @@ If you ever change `Code.gs`, use **Deploy → Manage deployments → edit (penc
 - **Updating the app.** If you or anyone (a person or a future tool) edits the code, upload the changed files to the GitHub repository. Bump `VERSION` in `sw.js` (for example `sb-v1` to `sb-v2`) so devices pick up the new version.
 - **Leaving GitHub or Google.** The app is just files, so any static host works (Netlify, Cloudflare Pages, a USB stick opened in a browser). The data downloads from the sheet as Excel or CSV, or from Settings as JSON.
 
+## What came in version 2
+
+Printables live under their own tab. There are 46 ready-made sheets across all fourteen topics, drawn by the app itself as letter-size pages, so nothing has to be downloaded and they print the same on any printer. Some take options like a letter, a number, a child's name or a language, and the ones marked "new every print" (mazes, mandalas, matching sheets) come out different each time.
+
+Play mode now has Sprout, a little sprout friend who talks in a speech bubble, plus sound effects, confetti, a sticker book for each child and soft music-box background music. All the sounds are made in the browser, so there are no audio files to lose. Kids can play without a mouse: arrow keys move, Enter picks, number keys choose an answer directly and Esc goes back. A game controller plugged into the computer or paired to it works the same way.
+
+The World Words game and the word lists cover Yoruba, Igbo, Hausa, Spanish, French, Swahili and Mandarin, with a "say it like" spelling under every word. The computer voice reads each word when the device has a voice for that language. Yoruba, Igbo and Hausa usually don't have one, which is why the app lets a grown-up record words on the Record my voice page. Any recording you make plays in place of the computer voice, both in the word list and inside the games, and recordings sync to the other devices like everything else (they are small, about 15 KB each).
+
+Two new tables sync with the sheet: stickers (kidId, emoji, date) and recordings (label plus the audio stored as text). If you set up sync before version 2, paste the newest sync/Code.gs into Apps Script again and choose Deploy, then Manage deployments, then edit and pick a new version.
+
 ## Files
 
 | File | What it does |

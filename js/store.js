@@ -9,7 +9,7 @@
 (function () {
   const KEY = "stillbekoming-data";
   const SCHEMA = 1;
-  const TABLES = ["kids", "topics", "activities", "milestones", "logs", "mstatus", "plans", "reviews"];
+  const TABLES = ["kids", "topics", "activities", "milestones", "logs", "mstatus", "plans", "reviews", "stickers", "recordings"];
 
   const uid = (p) => (p || "r") + "-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 7);
   const now = () => Date.now();
@@ -23,12 +23,17 @@
   function seedInto(s) {
     const seed = window.SB_SEED;
     const stamp = (r) => Object.assign({ updatedAt: 1 }, JSON.parse(JSON.stringify(r)));
-    const have = (t) => new Set(s[t].map((r) => r.id));
+    const newer = (seed.version || 1) > (s.meta.seedVersion || 1);
     ["topics", "activities", "milestones"].forEach((t) => {
-      const ids = have(t);
-      seed[t].forEach((r) => { if (!ids.has(r.id)) s[t].push(stamp(r)); });
+      seed[t].forEach((r) => {
+        const i = s[t].findIndex((x) => x.id === r.id);
+        if (i < 0) s[t].push(stamp(r));
+        // Refresh starter records nobody has edited (updatedAt is still 1).
+        else if (newer && s[t][i].updatedAt === 1) s[t][i] = stamp(r);
+      });
     });
     s.meta.seeded = true;
+    s.meta.seedVersion = seed.version || 1;
   }
 
   function load() {
@@ -36,7 +41,7 @@
     try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) { s = null; }
     if (!s || !s.meta) s = blank();
     TABLES.forEach((t) => { if (!Array.isArray(s[t])) s[t] = []; });
-    if (!s.meta.seeded) seedInto(s);
+    if (!s.meta.seeded || (window.SB_SEED.version || 1) > (s.meta.seedVersion || 1)) seedInto(s);
     return s;
   }
 
@@ -44,7 +49,8 @@
   const listeners = [];
 
   function persist() {
-    localStorage.setItem(KEY, JSON.stringify(state));
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { alert("This device is out of space for StillBekoming. Download a backup in Settings, then delete a few voice recordings."); }
     scheduleSync();
   }
 

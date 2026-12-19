@@ -18,7 +18,7 @@
 
 var SECRET = "change-me-to-your-own-passphrase";
 
-var TABLES = ["kids", "topics", "activities", "milestones", "logs", "mstatus", "plans", "reviews"];
+var TABLES = ["kids", "topics", "activities", "milestones", "logs", "mstatus", "plans", "reviews", "stickers", "recordings"];
 
 // Human-readable columns per tab (the app reads only id, updatedAt, deleted and json).
 var READABLE = {
@@ -29,7 +29,9 @@ var READABLE = {
   logs: ["date", "activityId", "kidIds", "rating", "kidRating", "note"],
   mstatus: ["kidId", "milestoneId", "status", "date"],
   plans: ["date", "activityId", "kidIds", "done"],
-  reviews: ["year", "kidId", "keep", "drop", "tryNext"]
+  reviews: ["year", "kidId", "keep", "drop", "tryNext"],
+  stickers: ["kidId", "emoji", "date"],
+  recordings: ["label"] // the audio itself is inside the json column
 };
 
 function doGet() {
