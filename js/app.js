@@ -461,6 +461,31 @@
       </section>`);
   };
 
+  // ---------- connect another device ----------
+  function connectLink(syncUrl) { return location.origin + location.pathname + "#/connect?u=" + encodeURIComponent(syncUrl); }
+  R.connect = function (q) {
+    const u = new URLSearchParams(q || "").get("u") || "";
+    const m = S.meta();
+    if (!/^https:\/\/script\.google(usercontent)?\.com\//.test(u)) return shell("#/settings", `<section class="card"><h1>That link didn't work</h1><p>Scan the code in Settings → Sync on the device that's already connected and try again.</p></section>`);
+    const already = m.syncUrl === u && m.lastSync;
+    const nKids = kids().length;
+    return shell("#/settings", `
+      <section class="card connect-card">
+        <h1>📱 Connect this device</h1>
+        ${already ? `<p>This device is already connected. <a href="#/">Go home</a></p>` : `
+        <p>The sync link came through from the QR code. Type your passphrase to finish.</p>
+        ${nKids ? `<p class="warn">This device already has ${nKids} ${nKids === 1 ? "child" : "children"} added. If you added the same kids on the other device, delete them here first (Kids → edit → delete), or they'll show up twice.</p>` : ""}
+        <form class="form" id="connectform">
+          <label>Passphrase<input name="syncToken" type="password" autocomplete="off" required autofocus></label>
+          <div class="form-actions"><button class="btn" type="submit">Connect</button><span class="sync-msg muted"></span></div>
+        </form>
+        <details class="muted small"><summary>Using StillBekoming from a home screen icon on iPhone or iPad?</summary>
+          <p>The camera opens the link in Safari, which keeps its own copy of the app. Tap the button below, open StillBekoming from your home screen, go to Settings → Sync, paste the link into the sync link box, type the passphrase and tap Save & sync now.</p>
+          <button class="btn ghost small" type="button" id="copysync">📋 Copy the sync link</button>
+        </details>`}
+      </section>`);
+  };
+
   R.settings = function () {
     const m = S.meta();
     return shell("#/settings", `
@@ -473,6 +498,12 @@
           <label>Passphrase<input name="syncToken" type="password" value="${esc(m.syncToken || "")}" autocomplete="off"></label>
           <div class="form-actions"><button class="btn" type="submit">Save & sync now</button><span class="sync-msg muted">${esc(S.syncStatus.message || (m.lastSync ? "Last synced " + new Date(m.lastSync).toLocaleString() : "Not synced yet"))}</span></div>
         </form>
+        ${m.syncUrl ? `<div class="form-actions"><button class="btn ghost" type="button" id="showqr">📱 Connect another device</button></div>
+        <div id="qrpanel" class="qr-panel" hidden>
+          <div class="qr-box">${window.SBQR.svg(connectLink(m.syncUrl), 240)}</div>
+          <div><p><b>On the tablet or phone:</b> open the camera, point it at this code and tap the link that pops up. It opens StillBekoming with the sync link already filled in. Type the passphrase, tap Connect, and that's it.</p>
+          <p class="muted small">The code holds the sync link but not the passphrase, so a photo of it alone can't open your data.</p></div>
+        </div>` : ""}
       </section>
       <section class="card" id="topics">
         <h2>Topics</h2>
@@ -862,6 +893,23 @@
       toast("Notes saved");
     });
 
+    const sq = $("#showqr"); if (sq) sq.onclick = () => { const p = $("#qrpanel"); p.hidden = !p.hidden; sq.textContent = p.hidden ? "📱 Connect another device" : "Hide the code"; };
+    const cf = $("#connectform");
+    if (cf) cf.onsubmit = async (e) => {
+      e.preventDefault();
+      const u = new URLSearchParams(location.hash.split("?")[1] || "").get("u");
+      S.setMeta({ syncUrl: u, syncToken: formData(cf).syncToken, lastSync: 0 });
+      $(".sync-msg", cf).textContent = "Connecting…";
+      await S.sync();
+      const msg = S.syncStatus.message || "";
+      if (S.syncStatus.state !== "ok") { $(".sync-msg", cf).textContent = msg; S.setMeta({ syncToken: "", syncUrl: "" }); return; }
+      toast("Connected! Everything is syncing.");
+      location.hash = "#/";
+    };
+    const cs = $("#copysync"); if (cs) cs.onclick = async () => {
+      const u = new URLSearchParams(location.hash.split("?")[1] || "").get("u");
+      try { await navigator.clipboard.writeText(u); toast("Copied"); } catch (err) { prompt("Copy this link:", u); }
+    };
     const sf = $("#syncform");
     if (sf) sf.onsubmit = async (e) => {
       e.preventDefault();

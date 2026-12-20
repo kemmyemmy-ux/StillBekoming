@@ -1,9 +1,9 @@
 /* Offline support: keeps a copy of the app on the device so it opens without internet.
    Bump VERSION whenever app files change so devices pick up the new version. */
-const VERSION = "sb-202612201105";
+const VERSION = "sb-v6-qr";
 const FILES = [
   "./", "index.html", "css/app.css",
-  "js/curriculum.js", "js/words.js", "js/store.js", "js/sound.js", "js/printables.js", "js/play.js", "js/app.js",
+  "js/curriculum.js", "js/words.js", "js/store.js", "js/sound.js", "js/printables.js", "js/qr.js", "js/play.js", "js/app.js",
   "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png"
 ];
 
