@@ -1,6 +1,6 @@
 /* Offline support: keeps a copy of the app on the device so it opens without internet.
    Bump VERSION whenever app files change so devices pick up the new version. */
-const VERSION = "sb-v9-korean";
+const VERSION = "sb-202612201426";
 const FILES = [
   "./", "index.html", "css/app.css",
   "js/curriculum.js", "js/words.js", "js/store.js", "js/sound.js", "js/printables.js", "js/qr.js", "js/play.js", "js/app.js",
