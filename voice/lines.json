@@ -1371,16 +1371,14 @@
   "text": "Listen carefully!"
  },
  {
+  "id": "6b9a1ecf",
+  "key": "Let's ask Mommy how to say this one!",
+  "text": "Let's ask Mommy how to say this one!"
+ },
+ {
   "id": "843c317e",
   "key": "In Yoruba, hello is",
   "text": "In Yoruba, hello is"
- },
- {
-  "id": "2dbd67af",
-  "key": "word:yo:hello",
-  "text": "BAH-woh nee",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Báwo ni\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "7396609d",
@@ -1388,23 +1386,9 @@
   "text": "In Yoruba, good morning is"
  },
  {
-  "id": "e195492b",
-  "key": "word:yo:morning",
-  "text": "eh kah-AH-raw",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Ẹ káàárọ̀\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "f4f9d917",
   "key": "In Yoruba, thank you is",
   "text": "In Yoruba, thank you is"
- },
- {
-  "id": "bfceaa2c",
-  "key": "word:yo:thanks",
-  "text": "eh SHEH",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Ẹ ṣé\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "cfc7e5f3",
@@ -1412,23 +1396,9 @@
   "text": "In Yoruba, goodbye is"
  },
  {
-  "id": "1437b23f",
-  "key": "word:yo:bye",
-  "text": "oh dah-BAW",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Ó dàbọ̀\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "f03ed3df",
   "key": "In Yoruba, yes is",
   "text": "In Yoruba, yes is"
- },
- {
-  "id": "18cfffac",
-  "key": "word:yo:yes",
-  "text": "BEH-eh-nee",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Bẹ́ẹ̀ni\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "7c2feffb",
@@ -1436,23 +1406,9 @@
   "text": "In Yoruba, no is"
  },
  {
-  "id": "c893dff6",
-  "key": "word:yo:no",
-  "text": "rah-RAH",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Rárá\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "23ebe2db",
   "key": "In Yoruba, mom is",
   "text": "In Yoruba, mom is"
- },
- {
-  "id": "0f6621f4",
-  "key": "word:yo:mom",
-  "text": "mah-MAH",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Màmá\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "6fb70a1f",
@@ -1460,23 +1416,9 @@
   "text": "In Yoruba, water is"
  },
  {
-  "id": "df37882c",
-  "key": "word:yo:water",
-  "text": "oh-MEE",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Omi\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "a2c6d396",
   "key": "In Yoruba, one is",
   "text": "In Yoruba, one is"
- },
- {
-  "id": "d2eea52b",
-  "key": "word:yo:one",
-  "text": "aw-KAHN",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Ọ̀kan\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "1170f03c",
@@ -1484,23 +1426,9 @@
   "text": "In Yoruba, two is"
  },
  {
-  "id": "c762bb85",
-  "key": "word:yo:two",
-  "text": "eh-JEE",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Èjì\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "7a60769e",
   "key": "In Yoruba, three is",
   "text": "In Yoruba, three is"
- },
- {
-  "id": "fb74fe4f",
-  "key": "word:yo:three",
-  "text": "eh-TAH",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Ẹ̀ta\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "b5cde4a8",
@@ -1508,23 +1436,9 @@
   "text": "In Yoruba, I love you is"
  },
  {
-  "id": "0fa75fed",
-  "key": "word:yo:love",
-  "text": "moh nee-FEH-eh reh",
-  "lang": "yo",
-  "style": "This is a sound-it-out spelling of the Yoruba word \"Mo nífẹ̀ẹ́ rẹ\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "f47361dd",
   "key": "In Igbo, hello is",
   "text": "In Igbo, hello is"
- },
- {
-  "id": "9c4b5bf7",
-  "key": "word:ig:hello",
-  "text": "n-DEH-woh",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Ndewo\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "3d9dbc74",
@@ -1532,23 +1446,9 @@
   "text": "In Igbo, good morning is"
  },
  {
-  "id": "66d9b683",
-  "key": "word:ig:morning",
-  "text": "oo-too-too aw-MAH",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Ụtụtụ ọma\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "721e854c",
   "key": "In Igbo, thank you is",
   "text": "In Igbo, thank you is"
- },
- {
-  "id": "5479ccf4",
-  "key": "word:ig:thanks",
-  "text": "DAH-ah-loo",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Daalụ\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "f95e83ec",
@@ -1556,23 +1456,9 @@
   "text": "In Igbo, goodbye is"
  },
  {
-  "id": "88a24797",
-  "key": "word:ig:bye",
-  "text": "kah aw DEE",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Ka ọ dị\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "1e8162ec",
   "key": "In Igbo, yes is",
   "text": "In Igbo, yes is"
- },
- {
-  "id": "22209d84",
-  "key": "word:ig:yes",
-  "text": "eh-EH",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Ee\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "af142e26",
@@ -1580,23 +1466,9 @@
   "text": "In Igbo, no is"
  },
  {
-  "id": "ce3f094e",
-  "key": "word:ig:no",
-  "text": "m-BAH",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Mba\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "3907b214",
   "key": "In Igbo, mom is",
   "text": "In Igbo, mom is"
- },
- {
-  "id": "86a29dec",
-  "key": "word:ig:mom",
-  "text": "n-NEH",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Nne\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "324b9a6c",
@@ -1604,23 +1476,9 @@
   "text": "In Igbo, water is"
  },
  {
-  "id": "61428e14",
-  "key": "word:ig:water",
-  "text": "m-MEE-ree",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Mmiri\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "89ab6be1",
   "key": "In Igbo, one is",
   "text": "In Igbo, one is"
- },
- {
-  "id": "57611f73",
-  "key": "word:ig:one",
-  "text": "OH-too",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Otu\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "16f5ca63",
@@ -1628,23 +1486,9 @@
   "text": "In Igbo, two is"
  },
  {
-  "id": "8e30bfdd",
-  "key": "word:ig:two",
-  "text": "ah-BWAW",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Abụọ\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "d84a53fd",
   "key": "In Igbo, three is",
   "text": "In Igbo, three is"
- },
- {
-  "id": "0081daa7",
-  "key": "word:ig:three",
-  "text": "ah-TAW",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"Atọ\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "9981a889",
@@ -1652,23 +1496,9 @@
   "text": "In Igbo, I love you is"
  },
  {
-  "id": "611c26a5",
-  "key": "word:ig:love",
-  "text": "ah HOO-roo m gee n-AHN-yah",
-  "lang": "ig",
-  "style": "This is a sound-it-out spelling of the Igbo word \"A hụrụ m gị n'anya\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "c9f74a84",
   "key": "In Hausa, hello is",
   "text": "In Hausa, hello is"
- },
- {
-  "id": "8dc38750",
-  "key": "word:ha:hello",
-  "text": "SAHN-noo",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Sannu\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "c9f3b373",
@@ -1676,23 +1506,9 @@
   "text": "In Hausa, good morning is"
  },
  {
-  "id": "c4c6cf50",
-  "key": "word:ha:morning",
-  "text": "ee-nah KWAH-nah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Ina kwana\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "3b3a3e05",
   "key": "In Hausa, thank you is",
   "text": "In Hausa, thank you is"
- },
- {
-  "id": "138821a1",
-  "key": "word:ha:thanks",
-  "text": "nah GOH-deh",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Na gode\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "d19789c5",
@@ -1700,23 +1516,9 @@
   "text": "In Hausa, goodbye is"
  },
  {
-  "id": "b33700a0",
-  "key": "word:ha:bye",
-  "text": "sigh ahn JEE-mah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Sai an jima\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "1d83f9ad",
   "key": "In Hausa, yes is",
   "text": "In Hausa, yes is"
- },
- {
-  "id": "bda21233",
-  "key": "word:ha:yes",
-  "text": "EH",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Ee\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "646f5f09",
@@ -1724,23 +1526,9 @@
   "text": "In Hausa, no is"
  },
  {
-  "id": "a9eef5e7",
-  "key": "word:ha:no",
-  "text": "AH-ah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"A'a\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "286fe359",
   "key": "In Hausa, mom is",
   "text": "In Hausa, mom is"
- },
- {
-  "id": "bca47507",
-  "key": "word:ha:mom",
-  "text": "OO-wah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Uwa\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "de702e99",
@@ -1748,23 +1536,9 @@
   "text": "In Hausa, water is"
  },
  {
-  "id": "22df9aa7",
-  "key": "word:ha:water",
-  "text": "ROO-wah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Ruwa\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "1a2627b0",
   "key": "In Hausa, one is",
   "text": "In Hausa, one is"
- },
- {
-  "id": "8d6906bc",
-  "key": "word:ha:one",
-  "text": "DAH-yah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Ɗaya\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "b265065e",
@@ -1772,35 +1546,14 @@
   "text": "In Hausa, two is"
  },
  {
-  "id": "861d17c2",
-  "key": "word:ha:two",
-  "text": "BEE-yoo",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Biyu\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "a06730ac",
   "key": "In Hausa, three is",
   "text": "In Hausa, three is"
  },
  {
-  "id": "6645d5f0",
-  "key": "word:ha:three",
-  "text": "OO-koo",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Uku\". Read it slowly and clearly, stressing the capital-letter part."
- },
- {
   "id": "6a7d043a",
   "key": "In Hausa, I love you is",
   "text": "In Hausa, I love you is"
- },
- {
-  "id": "57e69048",
-  "key": "word:ha:love",
-  "text": "ee-nah SOHN kah",
-  "lang": "ha",
-  "style": "This is a sound-it-out spelling of the Hausa word \"Ina son ka\". Read it slowly and clearly, stressing the capital-letter part."
  },
  {
   "id": "e4affd4e",
@@ -2233,6 +1986,150 @@
   "text": "nah-koo-PEN-dah",
   "lang": "sw",
   "style": "This is a sound-it-out spelling of the Swahili word \"Nakupenda\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "6cd96efa",
+  "key": "In Korean, hello is",
+  "text": "In Korean, hello is"
+ },
+ {
+  "id": "bb03a005",
+  "key": "word:ko:hello",
+  "text": "안녕하세요",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "e281da79",
+  "key": "In Korean, good morning is",
+  "text": "In Korean, good morning is"
+ },
+ {
+  "id": "dbee2759",
+  "key": "word:ko:morning",
+  "text": "좋은 아침",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "9c5e0b03",
+  "key": "In Korean, thank you is",
+  "text": "In Korean, thank you is"
+ },
+ {
+  "id": "bc1154e6",
+  "key": "word:ko:thanks",
+  "text": "감사합니다",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "ec20f587",
+  "key": "In Korean, goodbye is",
+  "text": "In Korean, goodbye is"
+ },
+ {
+  "id": "938bb7cd",
+  "key": "word:ko:bye",
+  "text": "안녕히 계세요",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "3ef9faa3",
+  "key": "In Korean, yes is",
+  "text": "In Korean, yes is"
+ },
+ {
+  "id": "ab687632",
+  "key": "word:ko:yes",
+  "text": "네",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "0e2d474f",
+  "key": "In Korean, no is",
+  "text": "In Korean, no is"
+ },
+ {
+  "id": "ce3885c4",
+  "key": "word:ko:no",
+  "text": "아니요",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "ce6794df",
+  "key": "In Korean, mom is",
+  "text": "In Korean, mom is"
+ },
+ {
+  "id": "dcd292e2",
+  "key": "word:ko:mom",
+  "text": "엄마",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "131abb53",
+  "key": "In Korean, water is",
+  "text": "In Korean, water is"
+ },
+ {
+  "id": "5a98ab6e",
+  "key": "word:ko:water",
+  "text": "물",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "8fe0b32a",
+  "key": "In Korean, one is",
+  "text": "In Korean, one is"
+ },
+ {
+  "id": "0bbe4f4d",
+  "key": "word:ko:one",
+  "text": "하나",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "f762a640",
+  "key": "In Korean, two is",
+  "text": "In Korean, two is"
+ },
+ {
+  "id": "e060ae87",
+  "key": "word:ko:two",
+  "text": "둘",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "6df2ad02",
+  "key": "In Korean, three is",
+  "text": "In Korean, three is"
+ },
+ {
+  "id": "a4cf43bd",
+  "key": "word:ko:three",
+  "text": "셋",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
+ },
+ {
+  "id": "2adff4fc",
+  "key": "In Korean, I love you is",
+  "text": "In Korean, I love you is"
+ },
+ {
+  "id": "2440b90b",
+  "key": "word:ko:love",
+  "text": "사랑해",
+  "lang": "ko",
+  "style": "Say this one Korean word slowly and clearly with a native Korean accent, so a child can copy it."
  },
  {
   "id": "1d823232",

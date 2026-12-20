@@ -612,6 +612,18 @@
       <div class="sheets">${sheets.map((s) => `<div class="sheet-page">${s}</div>`).join("")}</div>`;
   };
 
+  // Yoruba tone marks spell out the tones: á is high, à is low, plain is mid.
+  function yorubaTones(word) {
+    const out = [], s = word.normalize("NFD");
+    for (let i = 0; i < s.length; i++) {
+      const ch = s[i].toLowerCase();
+      if (!/[aeiou]/.test(ch) && !(/[nm]/.test(ch) && /[\u0300\u0301]/.test(s[i + 1] || ""))) continue;
+      let j = i + 1, t = "mid";
+      while (j < s.length && /[\u0300-\u036f]/.test(s[j])) { if (s[j] === "\u0301") t = "high"; if (s[j] === "\u0300") t = "low"; j++; }
+      out.push(t);
+    }
+    return out.map((t) => `<span class="tone ${t}">${t}</span>`).join("");
+  }
   // ---------- World Words (grown-up view) ----------
   R.words = function (lang) {
     const WD = window.SB_WORDS;
@@ -623,10 +635,10 @@
       <section class="card">
         <div class="card-head"><h2 style="color:${l.color}">${esc(l.name)} · ${esc(l.native)}</h2>
           <a class="btn ghost small" href="#/printable/word-cards?lang=${l.id}">🖨 Print word cards</a></div>
-        <p class="muted small">${hasVoice ? "This device has a voice for " + esc(l.name) + ", so words are spoken in " + esc(l.name) + "." : "This device has no " + esc(l.name) + " voice, so the app reads the sound-it-out spelling. Record yourself for the real thing."} Your recordings always play first.</p>
-        <table class="word-table"><thead><tr><th></th><th>English</th><th>${esc(l.name)}</th><th>Say it like</th><th>Hear</th><th>Your voice</th></tr></thead>
+        <p class="muted small">${hasVoice ? "This device has a voice for " + esc(l.name) + ", so words are spoken in " + esc(l.name) + "." : l.realVoiceOnly ? esc(l.name) + " is a tonal language, and the pitch of each syllable changes the meaning. A computer voice reading English letters gets it wrong, so the app plays only your own recordings for " + esc(l.name) + ". Until a word is recorded, Sprout tells the kids to ask you." : "This device has no " + esc(l.name) + " voice, so the app reads the sound-it-out spelling. Record yourself for the real thing."} Your recordings always play first.</p>
+        <table class="word-table"><thead><tr><th></th><th>English</th><th>${esc(l.name)}</th><th>${l.realVoiceOnly ? (l.id === "yo" ? "Tones" : "Say it like") : "Say it like"}</th><th>Hear</th><th>Your voice</th></tr></thead>
         <tbody>${WD.concepts.filter((c) => l.words[c.id]).map((c) => { const w = l.words[c.id], key = l.id + ":" + c.id, rec = S.get("recordings", key); return `<tr>
-          <td class="word-icon-sm">${c.icon}</td><td>${esc(c.en)}</td><td><b>${esc(w[0])}</b></td><td class="muted">${esc(w[1])}</td>
+          <td class="word-icon-sm">${c.icon}</td><td>${esc(c.en)}</td><td><b>${esc(w[0])}</b></td><td class="muted">${l.realVoiceOnly ? (l.id === "yo" ? `<span class="tones">${yorubaTones(w[0])}</span>` : "Ask a speaker") : esc(w[1])}</td>
           <td><button class="icon-btn" data-hear="${l.id}|${c.id}" title="Hear it">🔊</button></td>
           <td>${recorderButtons(key, `${l.name}: ${w[0]} (${c.en})`, rec)}</td></tr>`; }).join("")}</tbody></table>
       </section>`);

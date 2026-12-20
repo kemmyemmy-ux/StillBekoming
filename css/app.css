@@ -481,3 +481,7 @@ body.is-print .print-opts label { color: #555; }
   .binder-page { box-shadow: none; margin: 0; page-break-after: always; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+.tones { display: inline-flex; gap: .25rem; flex-wrap: wrap; }
+.tone { font-size: .72rem; font-weight: 800; padding: .1rem .4rem; border-radius: 999px; background: #EEF; color: #445; }
+.tone.high { background: #FFE3EC; color: #B0305A; transform: translateY(-4px); }
+.tone.low { background: #E1F2EA; color: #2C6B4D; transform: translateY(4px); }

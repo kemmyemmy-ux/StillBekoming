@@ -635,12 +635,20 @@
   };
 
   // World Words: learn and hear everyday words in another language.
+  // Tonal languages (Yoruba, Igbo, Hausa) can't be faked with an English voice
+  // reading a respelling: the tones carry the meaning and an English voice
+  // flattens them into English stress. These languages play only Mom's
+  // recording or a real device voice for that language, never a respelling.
   function speakWord(lang, conceptId) {
     const w = lang.words[conceptId]; if (!w) return Promise.resolve();
     const shown = w[0], key = "word:" + lang.id + ":" + conceptId;
     return playRecordingOr(lang.id + ":" + conceptId, () => {
-      if (SND.clipFor(key)) return say(shown, { clip: key, bubble: shown + "  (" + w[1] + ")" });
       const v = SND.voiceFor(lang.voice);
+      if (lang.realVoiceOnly) {
+        if (v) return say(shown, { voice: v, rate: .8, bubble: shown });
+        return say("Let's ask Mommy how to say this one!", { bubble: shown + " — ask Mommy to say it!" });
+      }
+      if (SND.clipFor(key)) return say(shown, { clip: key, bubble: shown + "  (" + w[1] + ")" });
       if (v) return say(shown.replace(/\s*\(.*\)$/, ""), { voice: v, rate: .8, bubble: shown });
       return say(w[1].toLowerCase(), { rate: .75, bubble: shown + "  (" + w[1] + ")" });
     }, shown);
@@ -681,11 +689,12 @@
     SILLY_MOVES.forEach(([, t]) => add(t, { style: "Extra silly and playful, with a giggle in your voice." }));
     // world words
     const W = window.SB_WORDS;
-    ["Which language do you want to learn today?", "Your turn! Say it with me.", "Listen carefully!"].forEach((t) => add(t));
+    ["Which language do you want to learn today?", "Your turn! Say it with me.", "Listen carefully!", "Let's ask Mommy how to say this one!"].forEach((t) => add(t));
     W.languages.forEach((lang) => W.concepts.forEach((c) => {
       const w = lang.words[c.id]; if (!w) return;
       add(`In ${lang.name}, ${c.en} is`);
-      const native = { es: "Spanish", fr: "French", zh: "Mandarin Chinese" }[lang.id];
+      if (lang.realVoiceOnly) return;
+      const native = { es: "Spanish", fr: "French", zh: "Mandarin Chinese", ko: "Korean" }[lang.id];
       if (native) add(w[0].replace(/\s*\(.*\)$/, ""), { key: "word:" + lang.id + ":" + c.id, lang: lang.id, style: `Say this one ${native} word slowly and clearly with a native ${native} accent, so a child can copy it.` });
       else add(w[1], { key: "word:" + lang.id + ":" + c.id, lang: lang.id, style: `This is a sound-it-out spelling of the ${lang.name} word "${w[0]}". Read it slowly and clearly, stressing the capital-letter part.` });
     }));

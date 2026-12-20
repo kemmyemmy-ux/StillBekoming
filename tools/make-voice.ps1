@@ -25,7 +25,7 @@ $ProviderName = $(if ($Provider -eq "grok") { "Grok" } else { "OpenAI" })
 
 # Grok languages for the World Words clips (Yoruba, Igbo, Hausa and Swahili
 # aren't offered, so those are read from the sound-it-out spelling in English).
-$GrokLang = @{ es = "es-ES"; fr = "fr"; zh = "zh" }
+$GrokLang = @{ es = "es-ES"; fr = "fr"; zh = "zh"; ko = "ko" }
 
 $OpenAIStyle = "Voice: a bright, bubbly, warm young woman who hosts a show for toddlers and preschoolers. " +
   "Tone: joyful, playful and encouraging, genuinely delighted, smiling as she speaks. " +
