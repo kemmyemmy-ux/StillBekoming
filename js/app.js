@@ -498,11 +498,11 @@
           <label>Passphrase<input name="syncToken" type="password" value="${esc(m.syncToken || "")}" autocomplete="off"></label>
           <div class="form-actions"><button class="btn" type="submit">Save & sync now</button><span class="sync-msg muted">${esc(S.syncStatus.message || (m.lastSync ? "Last synced " + new Date(m.lastSync).toLocaleString() : "Not synced yet"))}</span></div>
         </form>
-        ${m.syncUrl ? `<div class="form-actions"><button class="btn ghost" type="button" id="showqr">📱 Connect another device</button></div>
+        ${m.syncUrl ? `<div class="form-actions"><button class="btn ghost" type="button" id="showqr">📱 Connect another device</button><a class="btn ghost" href="mailto:?subject=${encodeURIComponent("Connect StillBekoming")}&body=${encodeURIComponent("Open this on the device you want to connect, then type your passphrase:\n\n" + connectLink(m.syncUrl))}">✉️ Email the link instead</a></div>
         <div id="qrpanel" class="qr-panel" hidden>
           <div class="qr-box">${window.SBQR.svg(connectLink(m.syncUrl), 240)}</div>
           <div><p><b>On the tablet or phone:</b> open the camera, point it at this code and tap the link that pops up. It opens StillBekoming with the sync link already filled in. Type the passphrase, tap Connect, and that's it.</p>
-          <p class="muted small">The code holds the sync link but not the passphrase, so a photo of it alone can't open your data.</p></div>
+          <p class="muted small">No camera scanner (like on Fire tablets)? Use ✉️ Email the link instead, then open the email on that device and tap the link. The code and the email hold the sync link but not the passphrase, so neither alone can't open your data.</p></div>
         </div>` : ""}
       </section>
       <section class="card" id="topics">
