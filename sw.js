@@ -1,6 +1,6 @@
 /* Offline support: keeps a copy of the app on the device so it opens without internet.
    Bump VERSION whenever app files change so devices pick up the new version. */
-const VERSION = "sb-v4";
+const VERSION = "sb-v5";
 const FILES = [
   "./", "index.html", "css/app.css",
   "js/curriculum.js", "js/words.js", "js/store.js", "js/sound.js", "js/printables.js", "js/play.js", "js/app.js",
@@ -8,7 +8,10 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES).then(() =>
+    // Sprout's voice clips too, so they play offline. Missing clips are fine.
+    fetch("voice/index.json").then((r) => (r.ok ? r.json() : [])).then((ids) => Promise.all(ids.map((id) => c.add("voice/" + id + ".mp3").catch(() => {})))).catch(() => {})
+  )).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -21,8 +24,7 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
   e.respondWith(
     fetch(e.request).then((res) => {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(e.request, copy));
+      if (res.status === 200) { const copy = res.clone(); caches.open(VERSION).then((c) => c.put(e.request, copy)).catch(() => {}); }
       return res;
     }).catch(() => caches.match(e.request).then((r) => r || caches.match("index.html")))
   );

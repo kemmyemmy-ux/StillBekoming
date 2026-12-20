@@ -502,6 +502,11 @@
           <label class="check"><input type="checkbox" id="voice" ${m.voice !== false ? "checked" : ""}> Read things out loud in games</label>
           <label class="check"><input type="checkbox" id="sounds" ${m.sounds !== false ? "checked" : ""}> Sound effects (chimes, pops, fanfares)</label>
           <label class="check"><input type="checkbox" id="music" ${m.music !== false ? "checked" : ""}> Soft background music in play mode</label>
+          <label class="check"><input type="checkbox" id="naturalvoice" ${m.naturalVoice !== false ? "checked" : ""}> Use Sprout's natural recorded voice ${window.SBSound.hasClips() ? "" : "(not made yet)"}</label>
+          <details class="muted small"><summary>How Sprout's natural voice is made</summary>
+            <p>Sprout's bright, natural voice is a set of audio clips made once with OpenAI's voices and saved inside the app, so it plays offline with no AI running. When we add new games, tap the button below to save the list of lines, put that file in the app's <code>voice</code> folder, and run <code>tools\make-voice.ps1</code> again. It only makes clips for new lines.</p>
+            <button class="btn ghost small" type="button" id="voicelines">⬇ Save the voice line list</button>
+          </details>
         </div>
       </section>
       <section class="card">
@@ -880,6 +885,8 @@
     const v = $("#voice"); if (v) v.onchange = () => S.setMeta({ voice: v.checked });
     const sn = $("#sounds"); if (sn) sn.onchange = () => { S.setMeta({ sounds: sn.checked }); if (sn.checked) window.SBSound.sfx.right(); };
     const mu = $("#music"); if (mu) mu.onchange = () => S.setMeta({ music: mu.checked });
+    const nv = $("#naturalvoice"); if (nv) nv.onchange = () => S.setMeta({ naturalVoice: nv.checked });
+    const vl = $("#voicelines"); if (vl) vl.onclick = () => download("lines.json", JSON.stringify(window.SBPlay.allLines(), null, 1), "application/json");
     const vp = $("#voicepick"); if (vp) vp.onchange = () => { S.setMeta({ voiceName: vp.value }); window.SBSound.say("Hi! I'm Sprout. Let's learn together!"); };
     const vr = $("#voicerate"); if (vr) vr.onchange = () => { S.setMeta({ voiceRate: +vr.value }); window.SBSound.say("This is how fast I talk."); };
     const tv = $("#testvoice"); if (tv) tv.onclick = () => window.SBSound.say("Hi! I'm Sprout. B says b. Which one starts with b?");

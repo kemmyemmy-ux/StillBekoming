@@ -58,10 +58,32 @@
     });
   }
 
+  // ---------- natural voice clips ----------
+  // tools/make-voice.ps1 turns every line in voice/lines.json into an mp3
+  // once, using OpenAI's voices. The app then plays those files, offline,
+  // with no AI involved. Anything without a clip falls back to the device voice.
+  const norm = (t) => String(t).toLowerCase().replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/\s+/g, " ").trim();
+  function lineId(key) { let h = 0x811c9dc5; const s = norm(key); for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
+  let clipIndex = new Set();
+  fetch("voice/index.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : [])).then((ids) => { clipIndex = new Set(ids); }).catch(() => {});
+  function clipFor(key) { if (meta().naturalVoice === false) return null; const id = lineId(key); return clipIndex.has(id) ? "voice/" + id + ".mp3" : null; }
+  function noteMissing(key, text) {
+    try {
+      const m = JSON.parse(localStorage.getItem("sb-voice-missing") || "{}");
+      const k = norm(key); if (m[k]) return;
+      m[k] = text; localStorage.setItem("sb-voice-missing", JSON.stringify(m));
+    } catch (e) {}
+  }
+
   let speakHooks = { start: () => {}, end: () => {} };
   function say(text, opts) {
     opts = opts || {};
     if (!text) return Promise.resolve();
+    if (meta().voice !== false && !opts.voice) {
+      const clip = clipFor(opts.clip || text);
+      if (clip) return playClip(clip, opts.bubble || text);
+      noteMissing(opts.clip || text, text);
+    }
     speakHooks.start(opts.bubble || text);
     if (meta().voice === false || !("speechSynthesis" in window)) {
       return new Promise((r) => setTimeout(() => { speakHooks.end(); r(); }, Math.min(2500, 400 + text.length * 45)));
@@ -190,5 +212,5 @@
     musicBus.gain.linearRampToValueAtTime(down ? 0.05 : 0.16, ctx.currentTime + 0.25);
   }
 
-  window.SBSound = { say, playClip, stopTalking, sfx, music, voices, currentVoice, voiceFor, rank, setSpeakHooks: (h) => (speakHooks = h) };
+  window.SBSound = { say, playClip, stopTalking, sfx, music, voices, currentVoice, voiceFor, rank, lineId, norm, clipFor, hasClips: () => clipIndex.size > 0, setSpeakHooks: (h) => (speakHooks = h) };
 })();

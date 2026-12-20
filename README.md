@@ -45,6 +45,10 @@ The World Words game and the word lists cover Yoruba, Igbo, Hausa, Spanish, Fren
 
 Two new tables sync with the sheet: stickers (kidId, emoji, date) and recordings (label plus the audio stored as text). If you set up sync before version 2, paste the newest sync/Code.gs into Apps Script again and choose Deploy, then Manage deployments, then edit and pick a new version.
 
+## Sprout's natural voice
+
+The voices built into phones and computers sound flat, so Sprout can use a set of real audio clips instead. They're made once with OpenAI's text-to-speech and kept in the `voice` folder, so after that the app plays them offline with no AI involved. `voice/lines.json` lists every line the app says (442 at the moment). `tools/make-voice.ps1` turns each new line into an mp3, writes `voice/index.json` so the app knows which clips exist, and can publish the result. Run it with `-Try` first to hear five sample voices, then with `-Voice name` to make the full set. It asks for your OpenAI API key each time and never saves it. Lines with no clip yet fall back to the device voice, and the app keeps a note of them, so when new games are added you can save a fresh list from Settings, Voice & sound and run the script again. Your own recordings always play before any of this.
+
 ## Files
 
 | File | What it does |

@@ -157,7 +157,7 @@
   const STICKERS = ["🦄", "🐳", "🚀", "🦖", "🌈", "🐙", "🦁", "🐼", "🦋", "🍦", "🎈", "🐢", "🌻", "🦒", "🐬", "🍩", "⚽", "🎸", "🦜", "🐝", "🌟", "🍉", "🦊", "🐧", "🚂", "🏰", "🎨", "🧁", "🐸", "🪐"];
 
   function letterSound(L) {
-    return playRecordingOr("letter:" + L, () => say(`${LETTERS[L] ? LETTERS[L].s : L}`, { rate: .85, bubble: L + " says " + (LETTERS[L] ? LETTERS[L].s : "") }), L + "…");
+    return playRecordingOr("letter:" + L, () => say(`${LETTERS[L] ? LETTERS[L].s : L}`, { rate: .85, clip: "lettersound:" + L, bubble: L + " says " + (LETTERS[L] ? LETTERS[L].s : "") }), L + "…");
   }
 
   // ---------- games ----------
@@ -313,6 +313,14 @@
     })();
   };
 
+  const HUNT_COLORS = [["red", "#E63946"], ["blue", "#2D7DD2"], ["yellow", "#F7C548"], ["green", "#3FA34D"], ["pink", "#F28AB2"], ["orange", "#F48C06"], ["purple", "#8E5BD0"]];
+  const SILLY_MOVES = [
+        ["🐰", "Hop like a bunny and put away one toy."], ["🦀", "Walk sideways like a crab and put away a book."],
+        ["🐘", "Stomp like an elephant and put clothes in the basket."], ["🤖", "Move like a robot and put away two things."],
+        ["🐸", "Jump like a frog to something on the floor and put it away."], ["🐢", "Go slow like a turtle and put away the smallest thing you see."],
+        ["🦩", "Stand on one foot like a flamingo, then put away one toy."], ["🚀", "Zoom like a rocket and put away three things."],
+        ["🐧", "Waddle like a penguin and put away something soft."], ["🙈", "Tiptoe like a sneaky mouse and put away a shoe."],
+  ];
   // Cleanup missions: several ways to tidy so the novelty doesn't wear off.
   // Kids are called "helpers" on purpose: young children help more when
   // helping is framed as who they are, not just a task (Bryan et al., 2014).
@@ -328,7 +336,7 @@
     const name = kid && kid.name ? kid.name : "helper";
     render(stage, `<div class="play-title">Cleanup mission! Pick one</div>
       <div class="choices">${MISSIONS.map((m, i) => `<button class="choice" data-m="${m.id}"><span class="kbd">${i + 1}</span><span class="emoji">${m.icon}</span><span class="cap show">${m.name}</span></button>`).join("")}</div>`);
-    say(`${name}, are you ready to be a helper? Pick a cleanup mission.`);
+    say(`${name}, are you ready to be a helper? Pick a cleanup mission.`, { clip: "Are you ready to be a helper? Pick a cleanup mission." });
     bindChoices(stage, (b) => {
       let id = b.dataset.m;
       if (id === "surprise") {
@@ -373,7 +381,7 @@
     }
 
     function colorHunt() {
-      const colors = shuffle([["red", "#E63946"], ["blue", "#2D7DD2"], ["yellow", "#F7C548"], ["green", "#3FA34D"], ["pink", "#F28AB2"], ["orange", "#F48C06"], ["purple", "#8E5BD0"]]).slice(0, 4);
+      const colors = shuffle(HUNT_COLORS).slice(0, 4);
       let i = 0;
       (function step() {
         if (i >= colors.length) return finish("Every color is put away. Rainbow helper!");
@@ -395,20 +403,14 @@
       const num = $(".timer-text", stage), btn = $('[data-act="plus"]', stage);
       btn.focus();
       btn.onclick = () => {
-        n++; num.textContent = n; sfx.count(n); say(String(n));
+        n++; num.textContent = n; sfx.count(n); say(NUMBER_WORDS[n]);
         num.classList.remove("wobble"); void num.offsetWidth; num.classList.add("wobble");
         if (n >= 10) { btn.disabled = true; setTimeout(() => finish("Ten things! You counted and cleaned at the same time!"), 700); }
       };
     }
 
     function sillyMoves() {
-      const moves = shuffle([
-        ["🐰", "Hop like a bunny and put away one toy."], ["🦀", "Walk sideways like a crab and put away a book."],
-        ["🐘", "Stomp like an elephant and put clothes in the basket."], ["🤖", "Move like a robot and put away two things."],
-        ["🐸", "Jump like a frog to something on the floor and put it away."], ["🐢", "Go slow like a turtle and put away the smallest thing you see."],
-        ["🦩", "Stand on one foot like a flamingo, then put away one toy."], ["🚀", "Zoom like a rocket and put away three things."],
-        ["🐧", "Waddle like a penguin and put away something soft."], ["🙈", "Tiptoe like a sneaky mouse and put away a shoe."],
-      ]).slice(0, 6);
+      const moves = shuffle(SILLY_MOVES).slice(0, 6);
       let i = 0;
       (function step() {
         if (i >= moves.length) return finish("Silliest helpers ever! The room looks great!");
@@ -443,12 +445,63 @@
   // World Words: learn and hear everyday words in another language.
   function speakWord(lang, conceptId) {
     const w = lang.words[conceptId]; if (!w) return Promise.resolve();
-    const shown = w[0];
+    const shown = w[0], key = "word:" + lang.id + ":" + conceptId;
     return playRecordingOr(lang.id + ":" + conceptId, () => {
+      if (SND.clipFor(key)) return say(shown, { clip: key, bubble: shown + "  (" + w[1] + ")" });
       const v = SND.voiceFor(lang.voice);
       if (v) return say(shown.replace(/\s*\(.*\)$/, ""), { voice: v, rate: .8, bubble: shown });
       return say(w[1].toLowerCase(), { rate: .75, bubble: shown + "  (" + w[1] + ")" });
     }, shown);
+  }
+
+  // Every line the app can say, for tools/make-voice.ps1 (via Settings).
+  // style is extra direction for the voice; lang marks a non-English word.
+  function allLines() {
+    const out = [], seen = new Set();
+    const add = (text, extra) => { const key = (extra && extra.key) || text; const k = SND.norm(key); if (seen.has(k)) return; seen.add(k); out.push(Object.assign({ id: SND.lineId(key), key, text }, extra || {})); };
+    ["Yes!", "You got it!", "Great job!", "Amazing!", "That's right!", "Woo hoo!", "Super!", "Try again!", "Wonderful!"].forEach((t) => add(t));
+    // letters
+    const allWords = [];
+    Object.keys(LETTERS).forEach((L) => {
+      add(`This is ${L}.`);
+      add(LETTERS[L].s, { key: "lettersound:" + L, style: `This is a phonics letter sound for the letter ${L}. Say only the short, crisp sound "${LETTERS[L].s}" the way a preschool teacher models it, not the letter name.` });
+      LETTERS[L].w.forEach(([w]) => { add(`${w[0].toUpperCase() + w.slice(1)} starts with ${L}!`); allWords.push(w); });
+    });
+    add("Which one starts with that sound?");
+    Object.keys(LETTERS).forEach((L) => LETTERS[L].w.forEach(([w]) => add(`${w} starts with ${L}!`)));
+    allWords.forEach((w) => add(`That's ${w}. Try again!`));
+    // counting
+    add("Tap each one and let's count together!");
+    add("How many do you see? Count them, then pick the number.");
+    add("Let's count again together.");
+    NUMBER_WORDS.slice(1).forEach((n) => { add(n); add(`${n}! There are ${n}.`); });
+    // colors
+    COLORS.forEach(([c]) => { add(`Can you find ${c}?`); add(`That's ${c}!`); add(`That one is ${c}. Try again!`); });
+    // feelings
+    FEELINGS.forEach((f) => { add(`This is ${f.n}. ${f.p}`); add(`Show me your ${f.n} face!`); });
+    // breathing
+    ["Let's breathe together. Smell the flower, then blow out the candle.", "Smell the flower", "Blow out the candle", "You did it. How does your body feel now?"].forEach((t) => add(t, { style: "Slow, soft and soothing, like a calm bedtime voice." }));
+    // cleanup missions
+    ["Are you ready to be a helper? Pick a cleanup mission.", "Look at that! You are such a good helper!", "Pick how many minutes.", "Ready, set, clean!", "Halfway! Keep going!", "Ten seconds!",
+      "Every color is put away. Rainbow helper!", "Let's count ten things. Put one thing away, then press the button.", "Ten things! You counted and cleaned at the same time!",
+      "Silliest helpers ever! The room looks great!", "Clean up while the music plays. When it stops, freeze like a statue!", "Freeze!", "Great freezing and great cleaning!"].forEach((t) => add(t));
+    HUNT_COLORS.forEach(([c]) => add(`Find everything ${c} on the floor and put it away!`));
+    SILLY_MOVES.forEach(([, t]) => add(t, { style: "Extra silly and playful, with a giggle in your voice." }));
+    // world words
+    const W = window.SB_WORDS;
+    ["Which language do you want to learn today?", "Your turn! Say it with me.", "Listen carefully!"].forEach((t) => add(t));
+    W.languages.forEach((lang) => W.concepts.forEach((c) => {
+      const w = lang.words[c.id]; if (!w) return;
+      add(`In ${lang.name}, ${c.en} is`);
+      const native = { es: "Spanish", fr: "French", zh: "Mandarin Chinese" }[lang.id];
+      if (native) add(w[0].replace(/\s*\(.*\)$/, ""), { key: "word:" + lang.id + ":" + c.id, lang: lang.id, style: `Say this one ${native} word slowly and clearly with a native ${native} accent, so a child can copy it.` });
+      else add(w[1], { key: "word:" + lang.id + ":" + c.id, lang: lang.id, style: `This is a sound-it-out spelling of the ${lang.name} word "${w[0]}". Read it slowly and clearly, stressing the capital-letter part.` });
+    }));
+    // end of game and settings
+    ["All done! You earned a sticker! How was that?", "Yay! Let's play again soon.", "Thanks for telling me!", "Hi! I'm Sprout. Let's learn together!", "This is how fast I talk.", "Hi! I'm Sprout. B says b. Which one starts with b?"].forEach((t) => add(t));
+    // lines the app tried to say that have no clip yet
+    try { const m = JSON.parse(localStorage.getItem("sb-voice-missing") || "{}"); Object.keys(m).forEach((k) => { if (!/^(word|lettersound):/.test(k)) add(m[k], { key: k }); }); } catch (e) {}
+    return out;
   }
   Games.words = function (stage, kid, done) {
     const W = window.SB_WORDS;
@@ -586,5 +639,5 @@
   }
   window.addEventListener("gamepadconnected", () => { if (!padLoop) padLoop = requestAnimationFrame(pollPads); });
 
-  window.SBPlay = { Games, say, reward, mascotHTML, focusFirst, confetti, speakWord, letterSound, LETTERS, STICKERS };
+  window.SBPlay = { Games, say, reward, mascotHTML, focusFirst, confetti, speakWord, letterSound, allLines, LETTERS, STICKERS };
 })();

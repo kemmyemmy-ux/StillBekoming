@@ -1,0 +1,2411 @@
+[
+ {
+  "id": "75a185a3",
+  "key": "Yes!",
+  "text": "Yes!"
+ },
+ {
+  "id": "95a2f38e",
+  "key": "You got it!",
+  "text": "You got it!"
+ },
+ {
+  "id": "479a12a4",
+  "key": "Great job!",
+  "text": "Great job!"
+ },
+ {
+  "id": "e24a1d0f",
+  "key": "Amazing!",
+  "text": "Amazing!"
+ },
+ {
+  "id": "61ad0803",
+  "key": "That's right!",
+  "text": "That's right!"
+ },
+ {
+  "id": "f32b73f1",
+  "key": "Woo hoo!",
+  "text": "Woo hoo!"
+ },
+ {
+  "id": "905d14af",
+  "key": "Super!",
+  "text": "Super!"
+ },
+ {
+  "id": "f008a9a1",
+  "key": "Try again!",
+  "text": "Try again!"
+ },
+ {
+  "id": "9c09b514",
+  "key": "Wonderful!",
+  "text": "Wonderful!"
+ },
+ {
+  "id": "0e3b0fe6",
+  "key": "This is A.",
+  "text": "This is A."
+ },
+ {
+  "id": "b8285089",
+  "key": "lettersound:A",
+  "text": "a, like apple",
+  "style": "This is a phonics letter sound for the letter A. Say only the short, crisp sound \"a, like apple\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "b056bb6a",
+  "key": "Apple starts with A!",
+  "text": "Apple starts with A!"
+ },
+ {
+  "id": "213aea41",
+  "key": "Ant starts with A!",
+  "text": "Ant starts with A!"
+ },
+ {
+  "id": "336de34b",
+  "key": "Alligator starts with A!",
+  "text": "Alligator starts with A!"
+ },
+ {
+  "id": "90429851",
+  "key": "This is B.",
+  "text": "This is B."
+ },
+ {
+  "id": "b5284bd0",
+  "key": "lettersound:B",
+  "text": "buh",
+  "style": "This is a phonics letter sound for the letter B. Say only the short, crisp sound \"buh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "01098db0",
+  "key": "Ball starts with B!",
+  "text": "Ball starts with B!"
+ },
+ {
+  "id": "6c2b5435",
+  "key": "Bear starts with B!",
+  "text": "Bear starts with B!"
+ },
+ {
+  "id": "c0334254",
+  "key": "Banana starts with B!",
+  "text": "Banana starts with B!"
+ },
+ {
+  "id": "ae4088f4",
+  "key": "This is C.",
+  "text": "This is C."
+ },
+ {
+  "id": "b6284d63",
+  "key": "lettersound:C",
+  "text": "kuh",
+  "style": "This is a phonics letter sound for the letter C. Say only the short, crisp sound \"kuh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "97e7f474",
+  "key": "Cat starts with C!",
+  "text": "Cat starts with C!"
+ },
+ {
+  "id": "2551e71e",
+  "key": "Car starts with C!",
+  "text": "Car starts with C!"
+ },
+ {
+  "id": "f71d42a6",
+  "key": "Cake starts with C!",
+  "text": "Cake starts with C!"
+ },
+ {
+  "id": "b033c027",
+  "key": "This is D.",
+  "text": "This is D."
+ },
+ {
+  "id": "bb285542",
+  "key": "lettersound:D",
+  "text": "duh",
+  "style": "This is a phonics letter sound for the letter D. Say only the short, crisp sound \"duh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "986e2709",
+  "key": "Dog starts with D!",
+  "text": "Dog starts with D!"
+ },
+ {
+  "id": "88387bd6",
+  "key": "Duck starts with D!",
+  "text": "Duck starts with D!"
+ },
+ {
+  "id": "03f2980d",
+  "key": "Drum starts with D!",
+  "text": "Drum starts with D!"
+ },
+ {
+  "id": "303906d5",
+  "key": "This is F.",
+  "text": "This is F."
+ },
+ {
+  "id": "b928521c",
+  "key": "lettersound:F",
+  "text": "fff",
+  "style": "This is a phonics letter sound for the letter F. Say only the short, crisp sound \"fff\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "9df2e329",
+  "key": "Fish starts with F!",
+  "text": "Fish starts with F!"
+ },
+ {
+  "id": "33ec8e2d",
+  "key": "Frog starts with F!",
+  "text": "Frog starts with F!"
+ },
+ {
+  "id": "45f478fe",
+  "key": "Flower starts with F!",
+  "text": "Flower starts with F!"
+ },
+ {
+  "id": "0e3692b8",
+  "key": "This is G.",
+  "text": "This is G."
+ },
+ {
+  "id": "ba2853af",
+  "key": "lettersound:G",
+  "text": "guh",
+  "style": "This is a phonics letter sound for the letter G. Say only the short, crisp sound \"guh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "5e9712a3",
+  "key": "Goat starts with G!",
+  "text": "Goat starts with G!"
+ },
+ {
+  "id": "9c3db48a",
+  "key": "Grapes starts with G!",
+  "text": "Grapes starts with G!"
+ },
+ {
+  "id": "c5515048",
+  "key": "Gift starts with G!",
+  "text": "Gift starts with G!"
+ },
+ {
+  "id": "b051d53b",
+  "key": "This is H.",
+  "text": "This is H."
+ },
+ {
+  "id": "bf285b8e",
+  "key": "lettersound:H",
+  "text": "hhh",
+  "style": "This is a phonics letter sound for the letter H. Say only the short, crisp sound \"hhh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "4fd57660",
+  "key": "Hat starts with H!",
+  "text": "Hat starts with H!"
+ },
+ {
+  "id": "b8fc0693",
+  "key": "House starts with H!",
+  "text": "House starts with H!"
+ },
+ {
+  "id": "5397638c",
+  "key": "Horse starts with H!",
+  "text": "Horse starts with H!"
+ },
+ {
+  "id": "8e53de4c",
+  "key": "This is K.",
+  "text": "This is K."
+ },
+ {
+  "id": "be2859fb",
+  "key": "lettersound:K",
+  "text": "kuh",
+  "style": "This is a phonics letter sound for the letter K. Say only the short, crisp sound \"kuh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "6d46f467",
+  "key": "Kite starts with K!",
+  "text": "Kite starts with K!"
+ },
+ {
+  "id": "06fbf3ed",
+  "key": "Key starts with K!",
+  "text": "Key starts with K!"
+ },
+ {
+  "id": "1e5031f8",
+  "key": "Kangaroo starts with K!",
+  "text": "Kangaroo starts with K!"
+ },
+ {
+  "id": "1047deff",
+  "key": "This is L.",
+  "text": "This is L."
+ },
+ {
+  "id": "c32861da",
+  "key": "lettersound:L",
+  "text": "lll",
+  "style": "This is a phonics letter sound for the letter L. Say only the short, crisp sound \"lll\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "0f50f78b",
+  "key": "Lion starts with L!",
+  "text": "Lion starts with L!"
+ },
+ {
+  "id": "aaa4d416",
+  "key": "Lemon starts with L!",
+  "text": "Lemon starts with L!"
+ },
+ {
+  "id": "55b0378d",
+  "key": "Leaf starts with L!",
+  "text": "Leaf starts with L!"
+ },
+ {
+  "id": "ae450622",
+  "key": "This is M.",
+  "text": "This is M."
+ },
+ {
+  "id": "c428636d",
+  "key": "lettersound:M",
+  "text": "mmm",
+  "style": "This is a phonics letter sound for the letter M. Say only the short, crisp sound \"mmm\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "461daa43",
+  "key": "Moon starts with M!",
+  "text": "Moon starts with M!"
+ },
+ {
+  "id": "a3bc4bd7",
+  "key": "Mouse starts with M!",
+  "text": "Mouse starts with M!"
+ },
+ {
+  "id": "0ca46cab",
+  "key": "Monkey starts with M!",
+  "text": "Monkey starts with M!"
+ },
+ {
+  "id": "304c8e8d",
+  "key": "This is N.",
+  "text": "This is N."
+ },
+ {
+  "id": "c1285eb4",
+  "key": "lettersound:N",
+  "text": "nnn",
+  "style": "This is a phonics letter sound for the letter N. Say only the short, crisp sound \"nnn\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "0eeb8339",
+  "key": "Nest starts with N!",
+  "text": "Nest starts with N!"
+ },
+ {
+  "id": "0c59019a",
+  "key": "Nose starts with N!",
+  "text": "Nose starts with N!"
+ },
+ {
+  "id": "12697da0",
+  "key": "Nut starts with N!",
+  "text": "Nut starts with N!"
+ },
+ {
+  "id": "90652a93",
+  "key": "This is P.",
+  "text": "This is P."
+ },
+ {
+  "id": "a72835c6",
+  "key": "lettersound:P",
+  "text": "puh",
+  "style": "This is a phonics letter sound for the letter P. Say only the short, crisp sound \"puh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "24febe07",
+  "key": "Pig starts with P!",
+  "text": "Pig starts with P!"
+ },
+ {
+  "id": "496201e9",
+  "key": "Pizza starts with P!",
+  "text": "Pizza starts with P!"
+ },
+ {
+  "id": "838ad057",
+  "key": "Penguin starts with P!",
+  "text": "Penguin starts with P!"
+ },
+ {
+  "id": "306aa3a1",
+  "key": "This is R.",
+  "text": "This is R."
+ },
+ {
+  "id": "a52832a0",
+  "key": "lettersound:R",
+  "text": "rrr",
+  "style": "This is a phonics letter sound for the letter R. Say only the short, crisp sound \"rrr\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "998fe557",
+  "key": "Rabbit starts with R!",
+  "text": "Rabbit starts with R!"
+ },
+ {
+  "id": "7beb27c3",
+  "key": "Rainbow starts with R!",
+  "text": "Rainbow starts with R!"
+ },
+ {
+  "id": "048f20a7",
+  "key": "Rocket starts with R!",
+  "text": "Rocket starts with R!"
+ },
+ {
+  "id": "0e682f84",
+  "key": "This is S.",
+  "text": "This is S."
+ },
+ {
+  "id": "a6283433",
+  "key": "lettersound:S",
+  "text": "sss",
+  "style": "This is a phonics letter sound for the letter S. Say only the short, crisp sound \"sss\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "df24986e",
+  "key": "Sun starts with S!",
+  "text": "Sun starts with S!"
+ },
+ {
+  "id": "3f91bb80",
+  "key": "Snake starts with S!",
+  "text": "Snake starts with S!"
+ },
+ {
+  "id": "01e4afde",
+  "key": "Star starts with S!",
+  "text": "Star starts with S!"
+ },
+ {
+  "id": "105b66b7",
+  "key": "This is T.",
+  "text": "This is T."
+ },
+ {
+  "id": "ab283c12",
+  "key": "lettersound:T",
+  "text": "tuh",
+  "style": "This is a phonics letter sound for the letter T. Say only the short, crisp sound \"tuh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "ee7ae7a6",
+  "key": "Tiger starts with T!",
+  "text": "Tiger starts with T!"
+ },
+ {
+  "id": "cf9c2cf9",
+  "key": "Train starts with T!",
+  "text": "Train starts with T!"
+ },
+ {
+  "id": "2336ba15",
+  "key": "Tree starts with T!",
+  "text": "Tree starts with T!"
+ },
+ {
+  "id": "2e5dd488",
+  "key": "This is W.",
+  "text": "This is W."
+ },
+ {
+  "id": "aa283a7f",
+  "key": "lettersound:W",
+  "text": "wuh",
+  "style": "This is a phonics letter sound for the letter W. Say only the short, crisp sound \"wuh\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "8d355c9b",
+  "key": "Whale starts with W!",
+  "text": "Whale starts with W!"
+ },
+ {
+  "id": "eb20f470",
+  "key": "Watermelon starts with W!",
+  "text": "Watermelon starts with W!"
+ },
+ {
+  "id": "eccba587",
+  "key": "Worm starts with W!",
+  "text": "Worm starts with W!"
+ },
+ {
+  "id": "107df8f9",
+  "key": "This is Z.",
+  "text": "This is Z."
+ },
+ {
+  "id": "ad283f38",
+  "key": "lettersound:Z",
+  "text": "zzz",
+  "style": "This is a phonics letter sound for the letter Z. Say only the short, crisp sound \"zzz\" the way a preschool teacher models it, not the letter name."
+ },
+ {
+  "id": "454ee921",
+  "key": "Zebra starts with Z!",
+  "text": "Zebra starts with Z!"
+ },
+ {
+  "id": "ccaeead5",
+  "key": "Zipper starts with Z!",
+  "text": "Zipper starts with Z!"
+ },
+ {
+  "id": "6859dd5d",
+  "key": "Zero starts with Z!",
+  "text": "Zero starts with Z!"
+ },
+ {
+  "id": "701bf932",
+  "key": "Which one starts with that sound?",
+  "text": "Which one starts with that sound?"
+ },
+ {
+  "id": "74a9aa28",
+  "key": "That's apple. Try again!",
+  "text": "That's apple. Try again!"
+ },
+ {
+  "id": "f5d2e411",
+  "key": "That's ant. Try again!",
+  "text": "That's ant. Try again!"
+ },
+ {
+  "id": "34f13603",
+  "key": "That's alligator. Try again!",
+  "text": "That's alligator. Try again!"
+ },
+ {
+  "id": "a1966831",
+  "key": "That's ball. Try again!",
+  "text": "That's ball. Try again!"
+ },
+ {
+  "id": "4ec28d12",
+  "key": "That's bear. Try again!",
+  "text": "That's bear. Try again!"
+ },
+ {
+  "id": "1210169d",
+  "key": "That's banana. Try again!",
+  "text": "That's banana. Try again!"
+ },
+ {
+  "id": "2dfbcc98",
+  "key": "That's cat. Try again!",
+  "text": "That's cat. Try again!"
+ },
+ {
+  "id": "d8a412d6",
+  "key": "That's car. Try again!",
+  "text": "That's car. Try again!"
+ },
+ {
+  "id": "9f334b98",
+  "key": "That's cake. Try again!",
+  "text": "That's cake. Try again!"
+ },
+ {
+  "id": "2027039a",
+  "key": "That's dog. Try again!",
+  "text": "That's dog. Try again!"
+ },
+ {
+  "id": "a1c1b899",
+  "key": "That's duck. Try again!",
+  "text": "That's duck. Try again!"
+ },
+ {
+  "id": "979f73d8",
+  "key": "That's drum. Try again!",
+  "text": "That's drum. Try again!"
+ },
+ {
+  "id": "6acc58ae",
+  "key": "That's fish. Try again!",
+  "text": "That's fish. Try again!"
+ },
+ {
+  "id": "c3c90612",
+  "key": "That's frog. Try again!",
+  "text": "That's frog. Try again!"
+ },
+ {
+  "id": "444ec5c7",
+  "key": "That's flower. Try again!",
+  "text": "That's flower. Try again!"
+ },
+ {
+  "id": "5ef74353",
+  "key": "That's goat. Try again!",
+  "text": "That's goat. Try again!"
+ },
+ {
+  "id": "1c194d20",
+  "key": "That's grapes. Try again!",
+  "text": "That's grapes. Try again!"
+ },
+ {
+  "id": "4d3effe2",
+  "key": "That's gift. Try again!",
+  "text": "That's gift. Try again!"
+ },
+ {
+  "id": "9b5e9d79",
+  "key": "That's hat. Try again!",
+  "text": "That's hat. Try again!"
+ },
+ {
+  "id": "f0089e04",
+  "key": "That's house. Try again!",
+  "text": "That's house. Try again!"
+ },
+ {
+  "id": "34c0599d",
+  "key": "That's horse. Try again!",
+  "text": "That's horse. Try again!"
+ },
+ {
+  "id": "4fdc4347",
+  "key": "That's kite. Try again!",
+  "text": "That's kite. Try again!"
+ },
+ {
+  "id": "9bd64267",
+  "key": "That's key. Try again!",
+  "text": "That's key. Try again!"
+ },
+ {
+  "id": "8a37c6ea",
+  "key": "That's kangaroo. Try again!",
+  "text": "That's kangaroo. Try again!"
+ },
+ {
+  "id": "026a082e",
+  "key": "That's lion. Try again!",
+  "text": "That's lion. Try again!"
+ },
+ {
+  "id": "73c21577",
+  "key": "That's lemon. Try again!",
+  "text": "That's lemon. Try again!"
+ },
+ {
+  "id": "2ad392c8",
+  "key": "That's leaf. Try again!",
+  "text": "That's leaf. Try again!"
+ },
+ {
+  "id": "661d401d",
+  "key": "That's moon. Try again!",
+  "text": "That's moon. Try again!"
+ },
+ {
+  "id": "01f61e1f",
+  "key": "That's mouse. Try again!",
+  "text": "That's mouse. Try again!"
+ },
+ {
+  "id": "44acd965",
+  "key": "That's monkey. Try again!",
+  "text": "That's monkey. Try again!"
+ },
+ {
+  "id": "0c4402e6",
+  "key": "That's nest. Try again!",
+  "text": "That's nest. Try again!"
+ },
+ {
+  "id": "bcc87ab7",
+  "key": "That's nose. Try again!",
+  "text": "That's nose. Try again!"
+ },
+ {
+  "id": "5d4b7bb3",
+  "key": "That's nut. Try again!",
+  "text": "That's nut. Try again!"
+ },
+ {
+  "id": "abe69db0",
+  "key": "That's pig. Try again!",
+  "text": "That's pig. Try again!"
+ },
+ {
+  "id": "2c9d473e",
+  "key": "That's pizza. Try again!",
+  "text": "That's pizza. Try again!"
+ },
+ {
+  "id": "13e63afc",
+  "key": "That's penguin. Try again!",
+  "text": "That's penguin. Try again!"
+ },
+ {
+  "id": "46545b90",
+  "key": "That's rabbit. Try again!",
+  "text": "That's rabbit. Try again!"
+ },
+ {
+  "id": "2a5f0f4e",
+  "key": "That's rainbow. Try again!",
+  "text": "That's rainbow. Try again!"
+ },
+ {
+  "id": "8c4e7c14",
+  "key": "That's rocket. Try again!",
+  "text": "That's rocket. Try again!"
+ },
+ {
+  "id": "7d2f560e",
+  "key": "That's sun. Try again!",
+  "text": "That's sun. Try again!"
+ },
+ {
+  "id": "50d5389c",
+  "key": "That's snake. Try again!",
+  "text": "That's snake. Try again!"
+ },
+ {
+  "id": "f6c4fafc",
+  "key": "That's star. Try again!",
+  "text": "That's star. Try again!"
+ },
+ {
+  "id": "a7b34ed3",
+  "key": "That's tiger. Try again!",
+  "text": "That's tiger. Try again!"
+ },
+ {
+  "id": "4a6c064a",
+  "key": "That's train. Try again!",
+  "text": "That's train. Try again!"
+ },
+ {
+  "id": "1c606350",
+  "key": "That's tree. Try again!",
+  "text": "That's tree. Try again!"
+ },
+ {
+  "id": "04b1c26d",
+  "key": "That's whale. Try again!",
+  "text": "That's whale. Try again!"
+ },
+ {
+  "id": "a2326fbe",
+  "key": "That's watermelon. Try again!",
+  "text": "That's watermelon. Try again!"
+ },
+ {
+  "id": "af047cdf",
+  "key": "That's worm. Try again!",
+  "text": "That's worm. Try again!"
+ },
+ {
+  "id": "85ac3504",
+  "key": "That's zebra. Try again!",
+  "text": "That's zebra. Try again!"
+ },
+ {
+  "id": "84d866e2",
+  "key": "That's zipper. Try again!",
+  "text": "That's zipper. Try again!"
+ },
+ {
+  "id": "95beb90a",
+  "key": "That's zero. Try again!",
+  "text": "That's zero. Try again!"
+ },
+ {
+  "id": "5226fecf",
+  "key": "Tap each one and let's count together!",
+  "text": "Tap each one and let's count together!"
+ },
+ {
+  "id": "2d96fd99",
+  "key": "How many do you see? Count them, then pick the number.",
+  "text": "How many do you see? Count them, then pick the number."
+ },
+ {
+  "id": "1ca56dc7",
+  "key": "Let's count again together.",
+  "text": "Let's count again together."
+ },
+ {
+  "id": "ba2719ef",
+  "key": "one",
+  "text": "one"
+ },
+ {
+  "id": "b9d15210",
+  "key": "one! There are one.",
+  "text": "one! There are one."
+ },
+ {
+  "id": "be248829",
+  "key": "two",
+  "text": "two"
+ },
+ {
+  "id": "8224b01c",
+  "key": "two! There are two.",
+  "text": "two! There are two."
+ },
+ {
+  "id": "888603c3",
+  "key": "three",
+  "text": "three"
+ },
+ {
+  "id": "0656d0fc",
+  "key": "three! There are three.",
+  "text": "three! There are three."
+ },
+ {
+  "id": "2f69f5a5",
+  "key": "four",
+  "text": "four"
+ },
+ {
+  "id": "a5f7258a",
+  "key": "four! There are four.",
+  "text": "four! There are four."
+ },
+ {
+  "id": "aeb44395",
+  "key": "five",
+  "text": "five"
+ },
+ {
+  "id": "2b538fee",
+  "key": "five! There are five.",
+  "text": "five! There are five."
+ },
+ {
+  "id": "ca3007ab",
+  "key": "six",
+  "text": "six"
+ },
+ {
+  "id": "2e9f1f04",
+  "key": "six! There are six.",
+  "text": "six! There are six."
+ },
+ {
+  "id": "3583acfe",
+  "key": "seven",
+  "text": "seven"
+ },
+ {
+  "id": "cfd1500a",
+  "key": "seven! There are seven.",
+  "text": "seven! There are seven."
+ },
+ {
+  "id": "d4fa8470",
+  "key": "eight",
+  "text": "eight"
+ },
+ {
+  "id": "3c9d8ec6",
+  "key": "eight! There are eight.",
+  "text": "eight! There are eight."
+ },
+ {
+  "id": "16266f55",
+  "key": "nine",
+  "text": "nine"
+ },
+ {
+  "id": "828ee9fe",
+  "key": "nine! There are nine.",
+  "text": "nine! There are nine."
+ },
+ {
+  "id": "bd01f454",
+  "key": "ten",
+  "text": "ten"
+ },
+ {
+  "id": "8d723ebe",
+  "key": "ten! There are ten.",
+  "text": "ten! There are ten."
+ },
+ {
+  "id": "8ff53680",
+  "key": "eleven",
+  "text": "eleven"
+ },
+ {
+  "id": "ddc2e786",
+  "key": "eleven! There are eleven.",
+  "text": "eleven! There are eleven."
+ },
+ {
+  "id": "f5352bb4",
+  "key": "twelve",
+  "text": "twelve"
+ },
+ {
+  "id": "2a64f91e",
+  "key": "twelve! There are twelve.",
+  "text": "twelve! There are twelve."
+ },
+ {
+  "id": "ca59a9cb",
+  "key": "Can you find red?",
+  "text": "Can you find red?"
+ },
+ {
+  "id": "04d9f9c0",
+  "key": "That's red!",
+  "text": "That's red!"
+ },
+ {
+  "id": "5c94df75",
+  "key": "That one is red. Try again!",
+  "text": "That one is red. Try again!"
+ },
+ {
+  "id": "defe709c",
+  "key": "Can you find blue?",
+  "text": "Can you find blue?"
+ },
+ {
+  "id": "e3301a99",
+  "key": "That's blue!",
+  "text": "That's blue!"
+ },
+ {
+  "id": "12df3ad6",
+  "key": "That one is blue. Try again!",
+  "text": "That one is blue. Try again!"
+ },
+ {
+  "id": "dc2be86c",
+  "key": "Can you find yellow?",
+  "text": "Can you find yellow?"
+ },
+ {
+  "id": "b414e2f9",
+  "key": "That's yellow!",
+  "text": "That's yellow!"
+ },
+ {
+  "id": "f926abe2",
+  "key": "That one is yellow. Try again!",
+  "text": "That one is yellow. Try again!"
+ },
+ {
+  "id": "7e0cef2b",
+  "key": "Can you find green?",
+  "text": "Can you find green?"
+ },
+ {
+  "id": "578f3d3c",
+  "key": "That's green!",
+  "text": "That's green!"
+ },
+ {
+  "id": "8d551ea1",
+  "key": "That one is green. Try again!",
+  "text": "That one is green. Try again!"
+ },
+ {
+  "id": "5922bbae",
+  "key": "Can you find orange?",
+  "text": "Can you find orange?"
+ },
+ {
+  "id": "23f87387",
+  "key": "That's orange!",
+  "text": "That's orange!"
+ },
+ {
+  "id": "4f8b4dec",
+  "key": "That one is orange. Try again!",
+  "text": "That one is orange. Try again!"
+ },
+ {
+  "id": "74981f7e",
+  "key": "Can you find purple?",
+  "text": "Can you find purple?"
+ },
+ {
+  "id": "b46ca10b",
+  "key": "That's purple!",
+  "text": "That's purple!"
+ },
+ {
+  "id": "68dd5bcc",
+  "key": "That one is purple. Try again!",
+  "text": "That one is purple. Try again!"
+ },
+ {
+  "id": "3b7602e8",
+  "key": "Can you find pink?",
+  "text": "Can you find pink?"
+ },
+ {
+  "id": "10272bc5",
+  "key": "That's pink!",
+  "text": "That's pink!"
+ },
+ {
+  "id": "9e524fa6",
+  "key": "That one is pink. Try again!",
+  "text": "That one is pink. Try again!"
+ },
+ {
+  "id": "206433fa",
+  "key": "Can you find brown?",
+  "text": "Can you find brown?"
+ },
+ {
+  "id": "6c7de31d",
+  "key": "That's brown!",
+  "text": "That's brown!"
+ },
+ {
+  "id": "f7c54ef6",
+  "key": "That one is brown. Try again!",
+  "text": "That one is brown. Try again!"
+ },
+ {
+  "id": "469b065b",
+  "key": "Can you find black?",
+  "text": "Can you find black?"
+ },
+ {
+  "id": "e2409254",
+  "key": "That's black!",
+  "text": "That's black!"
+ },
+ {
+  "id": "015a1ce1",
+  "key": "That one is black. Try again!",
+  "text": "That one is black. Try again!"
+ },
+ {
+  "id": "8b50d555",
+  "key": "Can you find white?",
+  "text": "Can you find white?"
+ },
+ {
+  "id": "c92d2e9a",
+  "key": "That's white!",
+  "text": "That's white!"
+ },
+ {
+  "id": "15cddddb",
+  "key": "That one is white. Try again!",
+  "text": "That one is white. Try again!"
+ },
+ {
+  "id": "4f2b1952",
+  "key": "This is happy. What makes you feel happy?",
+  "text": "This is happy. What makes you feel happy?"
+ },
+ {
+  "id": "a4b55213",
+  "key": "Show me your happy face!",
+  "text": "Show me your happy face!"
+ },
+ {
+  "id": "573b3123",
+  "key": "This is sad. Sad is okay. What helps when you feel sad?",
+  "text": "This is sad. Sad is okay. What helps when you feel sad?"
+ },
+ {
+  "id": "8d627f0d",
+  "key": "Show me your sad face!",
+  "text": "Show me your sad face!"
+ },
+ {
+  "id": "432c8258",
+  "key": "This is mad. Mad is okay. What can we do with mad feelings?",
+  "text": "This is mad. Mad is okay. What can we do with mad feelings?"
+ },
+ {
+  "id": "2e74a037",
+  "key": "Show me your mad face!",
+  "text": "Show me your mad face!"
+ },
+ {
+  "id": "a753d783",
+  "key": "This is scared. Who can you go to when you feel scared?",
+  "text": "This is scared. Who can you go to when you feel scared?"
+ },
+ {
+  "id": "2a682967",
+  "key": "Show me your scared face!",
+  "text": "Show me your scared face!"
+ },
+ {
+  "id": "21ea197a",
+  "key": "This is surprised. What surprised you today?",
+  "text": "This is surprised. What surprised you today?"
+ },
+ {
+  "id": "51157904",
+  "key": "Show me your surprised face!",
+  "text": "Show me your surprised face!"
+ },
+ {
+  "id": "a590cfd5",
+  "key": "This is tired. What does your body need when it's tired?",
+  "text": "This is tired. What does your body need when it's tired?"
+ },
+ {
+  "id": "f61ff67b",
+  "key": "Show me your tired face!",
+  "text": "Show me your tired face!"
+ },
+ {
+  "id": "22513369",
+  "key": "This is silly. Can you make a silly face?",
+  "text": "This is silly. Can you make a silly face?"
+ },
+ {
+  "id": "ac692096",
+  "key": "Show me your silly face!",
+  "text": "Show me your silly face!"
+ },
+ {
+  "id": "7076345a",
+  "key": "This is loved. Who makes you feel loved?",
+  "text": "This is loved. Who makes you feel loved?"
+ },
+ {
+  "id": "f01e95c9",
+  "key": "Show me your loved face!",
+  "text": "Show me your loved face!"
+ },
+ {
+  "id": "27cc3cfa",
+  "key": "This is worried. Worries are thoughts. What could we say to a worry?",
+  "text": "This is worried. Worries are thoughts. What could we say to a worry?"
+ },
+ {
+  "id": "db831d49",
+  "key": "Show me your worried face!",
+  "text": "Show me your worried face!"
+ },
+ {
+  "id": "fb7b888c",
+  "key": "This is excited. What are you excited about?",
+  "text": "This is excited. What are you excited about?"
+ },
+ {
+  "id": "07deb713",
+  "key": "Show me your excited face!",
+  "text": "Show me your excited face!"
+ },
+ {
+  "id": "d70421d6",
+  "key": "This is frustrated. Frustrated means it's hard. What can we try next?",
+  "text": "This is frustrated. Frustrated means it's hard. What can we try next?"
+ },
+ {
+  "id": "202b9e8d",
+  "key": "Show me your frustrated face!",
+  "text": "Show me your frustrated face!"
+ },
+ {
+  "id": "ac4c97a1",
+  "key": "This is calm. How does your body feel when it's calm?",
+  "text": "This is calm. How does your body feel when it's calm?"
+ },
+ {
+  "id": "75b69748",
+  "key": "Show me your calm face!",
+  "text": "Show me your calm face!"
+ },
+ {
+  "id": "a5458156",
+  "key": "This is embarrassed. Everybody feels embarrassed sometimes. What helps?",
+  "text": "This is embarrassed. Everybody feels embarrassed sometimes. What helps?"
+ },
+ {
+  "id": "04083608",
+  "key": "Show me your embarrassed face!",
+  "text": "Show me your embarrassed face!"
+ },
+ {
+  "id": "2247c9ef",
+  "key": "This is proud. What did you work hard on?",
+  "text": "This is proud. What did you work hard on?"
+ },
+ {
+  "id": "3447edc3",
+  "key": "Show me your proud face!",
+  "text": "Show me your proud face!"
+ },
+ {
+  "id": "fc9c1b0b",
+  "key": "Let's breathe together. Smell the flower, then blow out the candle.",
+  "text": "Let's breathe together. Smell the flower, then blow out the candle.",
+  "style": "Slow, soft and soothing, like a calm bedtime voice."
+ },
+ {
+  "id": "a75dd6ba",
+  "key": "Smell the flower",
+  "text": "Smell the flower",
+  "style": "Slow, soft and soothing, like a calm bedtime voice."
+ },
+ {
+  "id": "0f28dfd3",
+  "key": "Blow out the candle",
+  "text": "Blow out the candle",
+  "style": "Slow, soft and soothing, like a calm bedtime voice."
+ },
+ {
+  "id": "b03dfc7b",
+  "key": "You did it. How does your body feel now?",
+  "text": "You did it. How does your body feel now?",
+  "style": "Slow, soft and soothing, like a calm bedtime voice."
+ },
+ {
+  "id": "2bd0a5e3",
+  "key": "Are you ready to be a helper? Pick a cleanup mission.",
+  "text": "Are you ready to be a helper? Pick a cleanup mission."
+ },
+ {
+  "id": "1f9af6f0",
+  "key": "Look at that! You are such a good helper!",
+  "text": "Look at that! You are such a good helper!"
+ },
+ {
+  "id": "02990876",
+  "key": "Pick how many minutes.",
+  "text": "Pick how many minutes."
+ },
+ {
+  "id": "e84eb694",
+  "key": "Ready, set, clean!",
+  "text": "Ready, set, clean!"
+ },
+ {
+  "id": "d7a0ea94",
+  "key": "Halfway! Keep going!",
+  "text": "Halfway! Keep going!"
+ },
+ {
+  "id": "053e1e80",
+  "key": "Ten seconds!",
+  "text": "Ten seconds!"
+ },
+ {
+  "id": "9fada73d",
+  "key": "Every color is put away. Rainbow helper!",
+  "text": "Every color is put away. Rainbow helper!"
+ },
+ {
+  "id": "547afeeb",
+  "key": "Let's count ten things. Put one thing away, then press the button.",
+  "text": "Let's count ten things. Put one thing away, then press the button."
+ },
+ {
+  "id": "66cc0554",
+  "key": "Ten things! You counted and cleaned at the same time!",
+  "text": "Ten things! You counted and cleaned at the same time!"
+ },
+ {
+  "id": "5ca27bf0",
+  "key": "Silliest helpers ever! The room looks great!",
+  "text": "Silliest helpers ever! The room looks great!"
+ },
+ {
+  "id": "dbc2d5d1",
+  "key": "Clean up while the music plays. When it stops, freeze like a statue!",
+  "text": "Clean up while the music plays. When it stops, freeze like a statue!"
+ },
+ {
+  "id": "4c50d339",
+  "key": "Freeze!",
+  "text": "Freeze!"
+ },
+ {
+  "id": "93058358",
+  "key": "Great freezing and great cleaning!",
+  "text": "Great freezing and great cleaning!"
+ },
+ {
+  "id": "399da968",
+  "key": "Find everything red on the floor and put it away!",
+  "text": "Find everything red on the floor and put it away!"
+ },
+ {
+  "id": "bf2a614d",
+  "key": "Find everything blue on the floor and put it away!",
+  "text": "Find everything blue on the floor and put it away!"
+ },
+ {
+  "id": "5151d8e9",
+  "key": "Find everything yellow on the floor and put it away!",
+  "text": "Find everything yellow on the floor and put it away!"
+ },
+ {
+  "id": "eafcb048",
+  "key": "Find everything green on the floor and put it away!",
+  "text": "Find everything green on the floor and put it away!"
+ },
+ {
+  "id": "2413c5ed",
+  "key": "Find everything pink on the floor and put it away!",
+  "text": "Find everything pink on the floor and put it away!"
+ },
+ {
+  "id": "48ac7683",
+  "key": "Find everything orange on the floor and put it away!",
+  "text": "Find everything orange on the floor and put it away!"
+ },
+ {
+  "id": "fe705b07",
+  "key": "Find everything purple on the floor and put it away!",
+  "text": "Find everything purple on the floor and put it away!"
+ },
+ {
+  "id": "29f3c64c",
+  "key": "Hop like a bunny and put away one toy.",
+  "text": "Hop like a bunny and put away one toy.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "cf496743",
+  "key": "Walk sideways like a crab and put away a book.",
+  "text": "Walk sideways like a crab and put away a book.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "ced3cbbf",
+  "key": "Stomp like an elephant and put clothes in the basket.",
+  "text": "Stomp like an elephant and put clothes in the basket.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "ca78c059",
+  "key": "Move like a robot and put away two things.",
+  "text": "Move like a robot and put away two things.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "22496fb9",
+  "key": "Jump like a frog to something on the floor and put it away.",
+  "text": "Jump like a frog to something on the floor and put it away.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "cc80b7fe",
+  "key": "Go slow like a turtle and put away the smallest thing you see.",
+  "text": "Go slow like a turtle and put away the smallest thing you see.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "b57c9593",
+  "key": "Stand on one foot like a flamingo, then put away one toy.",
+  "text": "Stand on one foot like a flamingo, then put away one toy.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "831f674d",
+  "key": "Zoom like a rocket and put away three things.",
+  "text": "Zoom like a rocket and put away three things.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "a4393c82",
+  "key": "Waddle like a penguin and put away something soft.",
+  "text": "Waddle like a penguin and put away something soft.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "00896fd4",
+  "key": "Tiptoe like a sneaky mouse and put away a shoe.",
+  "text": "Tiptoe like a sneaky mouse and put away a shoe.",
+  "style": "Extra silly and playful, with a giggle in your voice."
+ },
+ {
+  "id": "7653726b",
+  "key": "Which language do you want to learn today?",
+  "text": "Which language do you want to learn today?"
+ },
+ {
+  "id": "073ce1c8",
+  "key": "Your turn! Say it with me.",
+  "text": "Your turn! Say it with me."
+ },
+ {
+  "id": "b8e7d264",
+  "key": "Listen carefully!",
+  "text": "Listen carefully!"
+ },
+ {
+  "id": "843c317e",
+  "key": "In Yoruba, hello is",
+  "text": "In Yoruba, hello is"
+ },
+ {
+  "id": "2dbd67af",
+  "key": "word:yo:hello",
+  "text": "BAH-woh nee",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Báwo ni\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "7396609d",
+  "key": "In Yoruba, good morning is",
+  "text": "In Yoruba, good morning is"
+ },
+ {
+  "id": "e195492b",
+  "key": "word:yo:morning",
+  "text": "eh kah-AH-raw",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Ẹ káàárọ̀\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "f4f9d917",
+  "key": "In Yoruba, thank you is",
+  "text": "In Yoruba, thank you is"
+ },
+ {
+  "id": "bfceaa2c",
+  "key": "word:yo:thanks",
+  "text": "eh SHEH",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Ẹ ṣé\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "cfc7e5f3",
+  "key": "In Yoruba, goodbye is",
+  "text": "In Yoruba, goodbye is"
+ },
+ {
+  "id": "1437b23f",
+  "key": "word:yo:bye",
+  "text": "oh dah-BAW",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Ó dàbọ̀\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "f03ed3df",
+  "key": "In Yoruba, yes is",
+  "text": "In Yoruba, yes is"
+ },
+ {
+  "id": "18cfffac",
+  "key": "word:yo:yes",
+  "text": "BEH-eh-nee",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Bẹ́ẹ̀ni\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "7c2feffb",
+  "key": "In Yoruba, no is",
+  "text": "In Yoruba, no is"
+ },
+ {
+  "id": "c893dff6",
+  "key": "word:yo:no",
+  "text": "rah-RAH",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Rárá\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "23ebe2db",
+  "key": "In Yoruba, mom is",
+  "text": "In Yoruba, mom is"
+ },
+ {
+  "id": "0f6621f4",
+  "key": "word:yo:mom",
+  "text": "mah-MAH",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Màmá\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "6fb70a1f",
+  "key": "In Yoruba, water is",
+  "text": "In Yoruba, water is"
+ },
+ {
+  "id": "df37882c",
+  "key": "word:yo:water",
+  "text": "oh-MEE",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Omi\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "a2c6d396",
+  "key": "In Yoruba, one is",
+  "text": "In Yoruba, one is"
+ },
+ {
+  "id": "d2eea52b",
+  "key": "word:yo:one",
+  "text": "aw-KAHN",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Ọ̀kan\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "1170f03c",
+  "key": "In Yoruba, two is",
+  "text": "In Yoruba, two is"
+ },
+ {
+  "id": "c762bb85",
+  "key": "word:yo:two",
+  "text": "eh-JEE",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Èjì\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "7a60769e",
+  "key": "In Yoruba, three is",
+  "text": "In Yoruba, three is"
+ },
+ {
+  "id": "fb74fe4f",
+  "key": "word:yo:three",
+  "text": "eh-TAH",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Ẹ̀ta\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "b5cde4a8",
+  "key": "In Yoruba, I love you is",
+  "text": "In Yoruba, I love you is"
+ },
+ {
+  "id": "0fa75fed",
+  "key": "word:yo:love",
+  "text": "moh nee-FEH-eh reh",
+  "lang": "yo",
+  "style": "This is a sound-it-out spelling of the Yoruba word \"Mo nífẹ̀ẹ́ rẹ\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "f47361dd",
+  "key": "In Igbo, hello is",
+  "text": "In Igbo, hello is"
+ },
+ {
+  "id": "9c4b5bf7",
+  "key": "word:ig:hello",
+  "text": "n-DEH-woh",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Ndewo\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "3d9dbc74",
+  "key": "In Igbo, good morning is",
+  "text": "In Igbo, good morning is"
+ },
+ {
+  "id": "66d9b683",
+  "key": "word:ig:morning",
+  "text": "oo-too-too aw-MAH",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Ụtụtụ ọma\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "721e854c",
+  "key": "In Igbo, thank you is",
+  "text": "In Igbo, thank you is"
+ },
+ {
+  "id": "5479ccf4",
+  "key": "word:ig:thanks",
+  "text": "DAH-ah-loo",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Daalụ\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "f95e83ec",
+  "key": "In Igbo, goodbye is",
+  "text": "In Igbo, goodbye is"
+ },
+ {
+  "id": "88a24797",
+  "key": "word:ig:bye",
+  "text": "kah aw DEE",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Ka ọ dị\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "1e8162ec",
+  "key": "In Igbo, yes is",
+  "text": "In Igbo, yes is"
+ },
+ {
+  "id": "22209d84",
+  "key": "word:ig:yes",
+  "text": "eh-EH",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Ee\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "af142e26",
+  "key": "In Igbo, no is",
+  "text": "In Igbo, no is"
+ },
+ {
+  "id": "ce3f094e",
+  "key": "word:ig:no",
+  "text": "m-BAH",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Mba\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "3907b214",
+  "key": "In Igbo, mom is",
+  "text": "In Igbo, mom is"
+ },
+ {
+  "id": "86a29dec",
+  "key": "word:ig:mom",
+  "text": "n-NEH",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Nne\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "324b9a6c",
+  "key": "In Igbo, water is",
+  "text": "In Igbo, water is"
+ },
+ {
+  "id": "61428e14",
+  "key": "word:ig:water",
+  "text": "m-MEE-ree",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Mmiri\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "89ab6be1",
+  "key": "In Igbo, one is",
+  "text": "In Igbo, one is"
+ },
+ {
+  "id": "57611f73",
+  "key": "word:ig:one",
+  "text": "OH-too",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Otu\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "16f5ca63",
+  "key": "In Igbo, two is",
+  "text": "In Igbo, two is"
+ },
+ {
+  "id": "8e30bfdd",
+  "key": "word:ig:two",
+  "text": "ah-BWAW",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Abụọ\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "d84a53fd",
+  "key": "In Igbo, three is",
+  "text": "In Igbo, three is"
+ },
+ {
+  "id": "0081daa7",
+  "key": "word:ig:three",
+  "text": "ah-TAW",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"Atọ\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "9981a889",
+  "key": "In Igbo, I love you is",
+  "text": "In Igbo, I love you is"
+ },
+ {
+  "id": "611c26a5",
+  "key": "word:ig:love",
+  "text": "ah HOO-roo m gee n-AHN-yah",
+  "lang": "ig",
+  "style": "This is a sound-it-out spelling of the Igbo word \"A hụrụ m gị n'anya\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "c9f74a84",
+  "key": "In Hausa, hello is",
+  "text": "In Hausa, hello is"
+ },
+ {
+  "id": "8dc38750",
+  "key": "word:ha:hello",
+  "text": "SAHN-noo",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Sannu\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "c9f3b373",
+  "key": "In Hausa, good morning is",
+  "text": "In Hausa, good morning is"
+ },
+ {
+  "id": "c4c6cf50",
+  "key": "word:ha:morning",
+  "text": "ee-nah KWAH-nah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Ina kwana\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "3b3a3e05",
+  "key": "In Hausa, thank you is",
+  "text": "In Hausa, thank you is"
+ },
+ {
+  "id": "138821a1",
+  "key": "word:ha:thanks",
+  "text": "nah GOH-deh",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Na gode\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "d19789c5",
+  "key": "In Hausa, goodbye is",
+  "text": "In Hausa, goodbye is"
+ },
+ {
+  "id": "b33700a0",
+  "key": "word:ha:bye",
+  "text": "sigh ahn JEE-mah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Sai an jima\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "1d83f9ad",
+  "key": "In Hausa, yes is",
+  "text": "In Hausa, yes is"
+ },
+ {
+  "id": "bda21233",
+  "key": "word:ha:yes",
+  "text": "EH",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Ee\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "646f5f09",
+  "key": "In Hausa, no is",
+  "text": "In Hausa, no is"
+ },
+ {
+  "id": "a9eef5e7",
+  "key": "word:ha:no",
+  "text": "AH-ah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"A'a\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "286fe359",
+  "key": "In Hausa, mom is",
+  "text": "In Hausa, mom is"
+ },
+ {
+  "id": "bca47507",
+  "key": "word:ha:mom",
+  "text": "OO-wah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Uwa\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "de702e99",
+  "key": "In Hausa, water is",
+  "text": "In Hausa, water is"
+ },
+ {
+  "id": "22df9aa7",
+  "key": "word:ha:water",
+  "text": "ROO-wah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Ruwa\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "1a2627b0",
+  "key": "In Hausa, one is",
+  "text": "In Hausa, one is"
+ },
+ {
+  "id": "8d6906bc",
+  "key": "word:ha:one",
+  "text": "DAH-yah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Ɗaya\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "b265065e",
+  "key": "In Hausa, two is",
+  "text": "In Hausa, two is"
+ },
+ {
+  "id": "861d17c2",
+  "key": "word:ha:two",
+  "text": "BEE-yoo",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Biyu\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "a06730ac",
+  "key": "In Hausa, three is",
+  "text": "In Hausa, three is"
+ },
+ {
+  "id": "6645d5f0",
+  "key": "word:ha:three",
+  "text": "OO-koo",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Uku\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "6a7d043a",
+  "key": "In Hausa, I love you is",
+  "text": "In Hausa, I love you is"
+ },
+ {
+  "id": "57e69048",
+  "key": "word:ha:love",
+  "text": "ee-nah SOHN kah",
+  "lang": "ha",
+  "style": "This is a sound-it-out spelling of the Hausa word \"Ina son ka\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "e4affd4e",
+  "key": "In Spanish, hello is",
+  "text": "In Spanish, hello is"
+ },
+ {
+  "id": "c0950167",
+  "key": "word:es:hello",
+  "text": "Hola",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "1508002d",
+  "key": "In Spanish, good morning is",
+  "text": "In Spanish, good morning is"
+ },
+ {
+  "id": "90a6acd3",
+  "key": "word:es:morning",
+  "text": "Buenos días",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "627a2647",
+  "key": "In Spanish, thank you is",
+  "text": "In Spanish, thank you is"
+ },
+ {
+  "id": "99fd8084",
+  "key": "word:es:thanks",
+  "text": "Gracias",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "bd4c7de3",
+  "key": "In Spanish, goodbye is",
+  "text": "In Spanish, goodbye is"
+ },
+ {
+  "id": "50f485e7",
+  "key": "word:es:bye",
+  "text": "Adiós",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "586aa4ef",
+  "key": "In Spanish, yes is",
+  "text": "In Spanish, yes is"
+ },
+ {
+  "id": "65bd5ab4",
+  "key": "word:es:yes",
+  "text": "Sí",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "dd2242ab",
+  "key": "In Spanish, no is",
+  "text": "In Spanish, no is"
+ },
+ {
+  "id": "5957d19e",
+  "key": "word:es:no",
+  "text": "No",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "b108f96b",
+  "key": "In Spanish, mom is",
+  "text": "In Spanish, mom is"
+ },
+ {
+  "id": "4ea52a5c",
+  "key": "word:es:mom",
+  "text": "Mamá",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "b369b18f",
+  "key": "In Spanish, water is",
+  "text": "In Spanish, water is"
+ },
+ {
+  "id": "4a5208e4",
+  "key": "word:es:water",
+  "text": "Agua",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "6a2dc426",
+  "key": "In Spanish, one is",
+  "text": "In Spanish, one is"
+ },
+ {
+  "id": "20030fa3",
+  "key": "word:es:one",
+  "text": "Uno",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "b473524c",
+  "key": "In Spanish, two is",
+  "text": "In Spanish, two is"
+ },
+ {
+  "id": "f17dfd8d",
+  "key": "word:es:two",
+  "text": "Dos",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "73e8cbee",
+  "key": "In Spanish, three is",
+  "text": "In Spanish, three is"
+ },
+ {
+  "id": "b13dfd17",
+  "key": "word:es:three",
+  "text": "Tres",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "c799ecf8",
+  "key": "In Spanish, I love you is",
+  "text": "In Spanish, I love you is"
+ },
+ {
+  "id": "27b92b95",
+  "key": "word:es:love",
+  "text": "Te quiero",
+  "lang": "es",
+  "style": "Say this one Spanish word slowly and clearly with a native Spanish accent, so a child can copy it."
+ },
+ {
+  "id": "4615f4f6",
+  "key": "In French, hello is",
+  "text": "In French, hello is"
+ },
+ {
+  "id": "8467bdff",
+  "key": "word:fr:hello",
+  "text": "Bonjour",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "912ae535",
+  "key": "In French, good morning is",
+  "text": "In French, good morning is"
+ },
+ {
+  "id": "6388031b",
+  "key": "word:fr:morning",
+  "text": "Bonjour",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "5db4de3f",
+  "key": "In French, thank you is",
+  "text": "In French, thank you is"
+ },
+ {
+  "id": "5f913cdc",
+  "key": "word:fr:thanks",
+  "text": "Merci",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "edc100fb",
+  "key": "In French, goodbye is",
+  "text": "In French, goodbye is"
+ },
+ {
+  "id": "feec236f",
+  "key": "word:fr:bye",
+  "text": "Au revoir",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "7ef4ca87",
+  "key": "In French, yes is",
+  "text": "In French, yes is"
+ },
+ {
+  "id": "465e87fc",
+  "key": "word:fr:yes",
+  "text": "Oui",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "93d19403",
+  "key": "In French, no is",
+  "text": "In French, no is"
+ },
+ {
+  "id": "9b2362a6",
+  "key": "word:fr:no",
+  "text": "Non",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "9ceab5e3",
+  "key": "In French, mom is",
+  "text": "In French, mom is"
+ },
+ {
+  "id": "ba69e044",
+  "key": "word:fr:mom",
+  "text": "Maman",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "742dc517",
+  "key": "In French, water is",
+  "text": "In French, water is"
+ },
+ {
+  "id": "7396721c",
+  "key": "word:fr:water",
+  "text": "Eau",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "0bef4c8e",
+  "key": "In French, one is",
+  "text": "In French, one is"
+ },
+ {
+  "id": "bb785f3b",
+  "key": "word:fr:one",
+  "text": "Un",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "74d12ee4",
+  "key": "In French, two is",
+  "text": "In French, two is"
+ },
+ {
+  "id": "1228ee55",
+  "key": "word:fr:two",
+  "text": "Deux",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "ebcba506",
+  "key": "In French, three is",
+  "text": "In French, three is"
+ },
+ {
+  "id": "5cdfc6df",
+  "key": "word:fr:three",
+  "text": "Trois",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "bbd0f960",
+  "key": "In French, I love you is",
+  "text": "In French, I love you is"
+ },
+ {
+  "id": "9bf13dbd",
+  "key": "word:fr:love",
+  "text": "Je t'aime",
+  "lang": "fr",
+  "style": "Say this one French word slowly and clearly with a native French accent, so a child can copy it."
+ },
+ {
+  "id": "4210c63b",
+  "key": "In Swahili, hello is",
+  "text": "In Swahili, hello is"
+ },
+ {
+  "id": "f93b7e35",
+  "key": "word:sw:hello",
+  "text": "hah-BAH-ree",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Habari\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "c57a0732",
+  "key": "In Swahili, good morning is",
+  "text": "In Swahili, good morning is"
+ },
+ {
+  "id": "fb7ceaa9",
+  "key": "word:sw:morning",
+  "text": "hah-BAH-ree zah ah-soo-BOO-hee",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Habari za asubuhi\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "bcbab522",
+  "key": "In Swahili, thank you is",
+  "text": "In Swahili, thank you is"
+ },
+ {
+  "id": "44215ff6",
+  "key": "word:sw:thanks",
+  "text": "ah-SAHN-teh",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Asante\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "965a625e",
+  "key": "In Swahili, goodbye is",
+  "text": "In Swahili, goodbye is"
+ },
+ {
+  "id": "7b2eb0dd",
+  "key": "word:sw:bye",
+  "text": "kwah-HEH-ree",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Kwaheri\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "0ac84f82",
+  "key": "In Swahili, yes is",
+  "text": "In Swahili, yes is"
+ },
+ {
+  "id": "502fc522",
+  "key": "word:sw:yes",
+  "text": "n-DEE-yoh",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Ndiyo\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "ee4af04c",
+  "key": "In Swahili, no is",
+  "text": "In Swahili, no is"
+ },
+ {
+  "id": "8dcdc454",
+  "key": "word:sw:no",
+  "text": "hah-PAH-nah",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Hapana\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "14533992",
+  "key": "In Swahili, mom is",
+  "text": "In Swahili, mom is"
+ },
+ {
+  "id": "c425da12",
+  "key": "word:sw:mom",
+  "text": "MAH-mah",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Mama\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "73315ab6",
+  "key": "In Swahili, water is",
+  "text": "In Swahili, water is"
+ },
+ {
+  "id": "444b3cfe",
+  "key": "word:sw:water",
+  "text": "MAH-jee",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Maji\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "6a18f343",
+  "key": "In Swahili, one is",
+  "text": "In Swahili, one is"
+ },
+ {
+  "id": "f311967d",
+  "key": "word:sw:one",
+  "text": "MOH-jah",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Moja\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "17ae177d",
+  "key": "In Swahili, two is",
+  "text": "In Swahili, two is"
+ },
+ {
+  "id": "65777cf7",
+  "key": "word:sw:two",
+  "text": "m-BEE-lee",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Mbili\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "98db13e3",
+  "key": "In Swahili, three is",
+  "text": "In Swahili, three is"
+ },
+ {
+  "id": "f4ab9e6d",
+  "key": "word:sw:three",
+  "text": "TAH-too",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Tatu\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "e64a04ab",
+  "key": "In Swahili, I love you is",
+  "text": "In Swahili, I love you is"
+ },
+ {
+  "id": "7793e77b",
+  "key": "word:sw:love",
+  "text": "nah-koo-PEN-dah",
+  "lang": "sw",
+  "style": "This is a sound-it-out spelling of the Swahili word \"Nakupenda\". Read it slowly and clearly, stressing the capital-letter part."
+ },
+ {
+  "id": "1d823232",
+  "key": "In Mandarin, hello is",
+  "text": "In Mandarin, hello is"
+ },
+ {
+  "id": "abcaeb45",
+  "key": "word:zh:hello",
+  "text": "你好",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "a4ca6111",
+  "key": "In Mandarin, good morning is",
+  "text": "In Mandarin, good morning is"
+ },
+ {
+  "id": "07b9cd99",
+  "key": "word:zh:morning",
+  "text": "早上好",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "ec13432b",
+  "key": "In Mandarin, thank you is",
+  "text": "In Mandarin, thank you is"
+ },
+ {
+  "id": "00d4b326",
+  "key": "word:zh:thanks",
+  "text": "谢谢",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "c04eee8f",
+  "key": "In Mandarin, goodbye is",
+  "text": "In Mandarin, goodbye is"
+ },
+ {
+  "id": "c70c740d",
+  "key": "word:zh:bye",
+  "text": "再见",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "d549d2eb",
+  "key": "In Mandarin, yes is",
+  "text": "In Mandarin, yes is"
+ },
+ {
+  "id": "e1620872",
+  "key": "word:zh:yes",
+  "text": "是",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "1cd3bf17",
+  "key": "In Mandarin, no is",
+  "text": "In Mandarin, no is"
+ },
+ {
+  "id": "262d1304",
+  "key": "word:zh:no",
+  "text": "不",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "224f3b87",
+  "key": "In Mandarin, mom is",
+  "text": "In Mandarin, mom is"
+ },
+ {
+  "id": "12cc2522",
+  "key": "word:zh:mom",
+  "text": "妈妈",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "06b4db4b",
+  "key": "In Mandarin, water is",
+  "text": "In Mandarin, water is"
+ },
+ {
+  "id": "4b5ff6ae",
+  "key": "word:zh:water",
+  "text": "水",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "43271302",
+  "key": "In Mandarin, one is",
+  "text": "In Mandarin, one is"
+ },
+ {
+  "id": "3f3f0b8d",
+  "key": "word:zh:one",
+  "text": "一",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "59a40f48",
+  "key": "In Mandarin, two is",
+  "text": "In Mandarin, two is"
+ },
+ {
+  "id": "165bd3c7",
+  "key": "word:zh:two",
+  "text": "二",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "7261ed6a",
+  "key": "In Mandarin, three is",
+  "text": "In Mandarin, three is"
+ },
+ {
+  "id": "dd9b2afd",
+  "key": "word:zh:three",
+  "text": "三",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "7eb9fd14",
+  "key": "In Mandarin, I love you is",
+  "text": "In Mandarin, I love you is"
+ },
+ {
+  "id": "de9d264b",
+  "key": "word:zh:love",
+  "text": "我爱你",
+  "lang": "zh",
+  "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
+ },
+ {
+  "id": "396745d7",
+  "key": "All done! You earned a sticker! How was that?",
+  "text": "All done! You earned a sticker! How was that?"
+ },
+ {
+  "id": "efdf67c7",
+  "key": "Yay! Let's play again soon.",
+  "text": "Yay! Let's play again soon."
+ },
+ {
+  "id": "09aff04b",
+  "key": "Thanks for telling me!",
+  "text": "Thanks for telling me!"
+ },
+ {
+  "id": "b59ead1b",
+  "key": "Hi! I'm Sprout. Let's learn together!",
+  "text": "Hi! I'm Sprout. Let's learn together!"
+ },
+ {
+  "id": "37ce41ee",
+  "key": "This is how fast I talk.",
+  "text": "This is how fast I talk."
+ },
+ {
+  "id": "ca4325de",
+  "key": "Hi! I'm Sprout. B says b. Which one starts with b?",
+  "text": "Hi! I'm Sprout. B says b. Which one starts with b?"
+ }
+]
