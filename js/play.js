@@ -442,6 +442,198 @@
     }
   };
 
+  // ---------- division and number bonds ----------
+  // Young children understand division first as fair sharing, dealing out one
+  // at a time (Frydman & Bryant, 1988), and can solve sharing and grouping
+  // problems by acting them out long before they see "÷" (Carpenter et al.,
+  // 1993, Cognitively Guided Instruction). Each game adjusts its level to the
+  // child: three right first try moves up, a hard round moves back down.
+  const FRIENDS = [["🐻", "Bear"], ["🐰", "Bunny"], ["🐶", "Puppy"], ["🐱", "Kitty"], ["🐼", "Panda"], ["🦊", "Fox"]];
+  const TREATS = [["🍪", "cookies"], ["🍓", "strawberries"], ["🍇", "grapes"], ["🧁", "cupcakes"], ["🍎", "apples"]];
+  const PACK = [["🥚", "eggs"], ["🍎", "apples"], ["⚽", "balls"], ["🧦", "socks"]];
+  const SHARE_LEVELS = [null, { f: [2, 2], e: [1, 3] }, { f: [2, 3], e: [2, 4] }, { f: [2, 4], e: [2, 5] }, { f: [2, 4], e: [2, 4], left: true }];
+  const GROUP_LEVELS = [null, { k: [2, 2], b: [2, 3] }, { k: [2, 3], b: [2, 4] }, { k: [2, 5], b: [2, 5] }];
+  const between = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  function getLevel(kid, game, max) {
+    const all = window.Store.meta().levels || {};
+    const age = window.Store.ageYears(kid.birthdate) || 5;
+    const start = age >= 6.5 ? 3 : age >= 5.5 ? 2 : 1;
+    return Math.min(max, (all[kid.id] && all[kid.id][game]) || start);
+  }
+  function adjustLevel(kid, game, max, score, total) {
+    const all = Object.assign({}, window.Store.meta().levels || {});
+    const mine = Object.assign({}, all[kid.id] || {});
+    let lv = getLevel(kid, game, max);
+    if (score >= total - 1 && score >= 3) lv = Math.min(max, lv + 1);
+    else if (score <= Math.floor(total / 3)) lv = Math.max(1, lv - 1);
+    mine[game] = lv; all[kid.id] = mine;
+    window.Store.setMeta({ levels: all });
+  }
+  const eqCard = (words, sym, showSym) => `<div class="eq-card"><div class="eq-words">${words}</div>${showSym ? `<div class="eq-sym">${sym}</div>` : ""}</div>`;
+
+  Games.share = function (stage, kid, done) {
+    const lv = getLevel(kid, "share", 4), L = SHARE_LEVELS[lv];
+    const rounds = 4;
+    let round = 0, score = 0, toldDividing = false;
+    function next() {
+      if (round >= rounds) { adjustLevel(kid, "share", 4, score, rounds); return done(score, rounds); }
+      const nf = between(L.f[0], L.f[1]), each = between(L.e[0], L.e[1]);
+      const left = L.left && Math.random() < 0.5 ? 1 : 0;
+      const total = nf * each + left;
+      const [tEmoji, tName] = pick(TREATS);
+      const friends = shuffle(FRIENDS).slice(0, nf);
+      play(false);
+      function play(retry) {
+        let pile = total, tries = retry ? 1 : 0;
+        const plates = friends.map(() => 0);
+        render(stage, `<div class="play-title small">Share the ${tName} fairly!</div>
+          <div class="pile" aria-label="${total} ${tName}">${Array.from({ length: total }, () => `<span>${tEmoji}</span>`).join("")}</div>
+          <div class="choices plates">${friends.map(([e, n], i) => `<button class="choice plate" data-p="${i}" aria-label="Give one to ${n}"><span class="kbd">${i + 1}</span><span class="friend">${e}</span><span class="plate-food"></span><span class="plate-n">0</span></button>`).join("")}</div>
+          ${dots(rounds, round)}`);
+        say(retry ? "Try giving one to each friend, going around." : `Let's share the ${tName} fairly!`).then(() => { if (!retry && round === 0) say("Tap a friend to give them one."); });
+        let turn = 0;
+        const hint = () => { if (!retry) return; $$(".plate", stage).forEach((b, i) => b.classList.toggle("next-hint", i === turn % nf)); };
+        hint();
+        $$(".plate", stage).forEach((b) => b.onclick = () => {
+          if (stage._busy || pile <= 0 || b.classList.contains("locked")) return;
+          const i = +b.dataset.p;
+          pile--; plates[i]++; turn = i + 1;
+          const pileEl = $(".pile", stage); if (pileEl.lastElementChild) pileEl.lastElementChild.remove();
+          const food = document.createElement("span"); food.textContent = tEmoji; $(".plate-food", b).appendChild(food);
+          $(".plate-n", b).textContent = plates[i];
+          sfx.pop(); hint();
+          const equal = plates.every((p) => p === plates[0]);
+          if (pile === 0 || (pile < nf && equal)) finish(equal);
+        });
+        function finish(fair) {
+          busy(stage, async () => {
+            if (!fair) {
+              $$(".plate", stage).forEach((b) => oops(b));
+              await say("Uh oh, that's not fair! Some friends have more.");
+              await wait(400); return play(true);
+            }
+            sfx.right(); react("happy");
+            if (pile > 0) { await say("There aren't enough left for everyone. That one is left over!"); }
+            const opts = shuffle([...new Set([each, each + 1, Math.max(1, each - 1), each + 2])].slice(0, 3).concat(each).filter((v, i, a) => a.indexOf(v) === i)).slice(0, 3);
+            if (!opts.includes(each)) opts[0] = each;
+            const q = document.createElement("div");
+            q.className = "share-q";
+            q.innerHTML = `<div class="play-title small">How many does each friend get?</div>
+              <div class="choices nums">${shuffle(opts).map((o, i) => `<button class="choice num small-num" data-n="${o}"><span class="kbd">${i + 1}</span>${o}</button>`).join("")}</div>`;
+            stage.insertBefore(q, $(".dots", stage));
+            $$(".plate", stage).forEach((b) => b.classList.add("locked"));
+            const pl = $(".pile", stage); if (pl && !pl.children.length) pl.style.display = "none";
+            focusFirst();
+            await say("Everyone has the same! How many does each friend get?");
+            let wrong = 0;
+            $$(".share-q .choice", stage).forEach((c) => c.onclick = () => busy(stage, async () => {
+              if (+c.dataset.n !== each) { wrong++; oops(c); await say("Let's count again together."); return; }
+              c.classList.add("right");
+              if (!tries && !wrong) score++;
+              $(".plates", stage).classList.add("share-done");
+              await cheer(stage, c);
+              q.innerHTML = eqCard(`${total} ${tName} shared by ${nf} friends is <b>${each} each</b>${pile ? `, with ${pile} left over` : ""}`, `${total} ÷ ${nf} = ${each}${pile ? ` r ${pile}` : ""}`, lv >= 2);
+              await say(`${NUMBER_WORDS[each]} each!`);
+              if (lv >= 2 && !toldDividing) { toldDividing = true; await say("Sharing so everyone gets the same is called dividing!"); }
+              await wait(1200);
+              round++; next();
+            }));
+          });
+        }
+      }
+    }
+    next();
+  };
+
+  Games.groups = function (stage, kid, done) {
+    const lv = getLevel(kid, "groups", 3), L = GROUP_LEVELS[lv];
+    const rounds = 4;
+    let round = 0, score = 0;
+    function next() {
+      if (round >= rounds) { adjustLevel(kid, "groups", 3, score, rounds); return done(score, rounds); }
+      const k = between(L.k[0], L.k[1]), nb = between(L.b[0], L.b[1]), total = k * nb;
+      const [e, name] = pick(PACK);
+      let packed = 0;
+      render(stage, `<div class="play-title small">Each box holds ${k}. Pack the ${name}!</div>
+        <div class="count-field">${Array.from({ length: total }, (_, i) => `<button class="count-item" data-i="${i}" aria-label="Pack one">${e}</button>`).join("")}</div>
+        <div class="box-row"></div>${dots(rounds, round)}`);
+      say(`Let's pack the ${name}! Each box holds ${NUMBER_WORDS[k]}.`);
+      const row = $(".box-row", stage);
+      const newBox = () => { const b = document.createElement("div"); b.className = "box"; b.style.setProperty("--k", k); b.innerHTML = Array.from({ length: k }, () => `<span class="slot"></span>`).join(""); row.appendChild(b); return b; };
+      let box = newBox();
+      $$(".count-item", stage).forEach((it) => it.onclick = () => {
+        if (stage._busy || it.classList.contains("gone")) return;
+        it.classList.add("gone"); it.disabled = true;
+        const slot = $(".slot:not(.full)", box); slot.classList.add("full"); slot.textContent = e;
+        packed++; sfx.count(Math.min(packed, 12));
+        const nextItem = $$(".count-item:not(.gone)", stage)[0]; if (nextItem) nextItem.focus();
+        if (!$(".slot:not(.full)", box)) {
+          box.classList.add("done");
+          if (packed < total) { sfx.sparkle(); say("That box is full!"); box = newBox(); }
+          else ask();
+        }
+      });
+      function ask() {
+        busy(stage, async () => {
+          sfx.right(); react("happy");
+          const opts = shuffle([...new Set([nb, nb + 1, Math.max(1, nb - 1), nb + 2])]).slice(0, 3);
+          if (!opts.includes(nb)) opts[0] = nb;
+          const q = document.createElement("div"); q.className = "share-q";
+          q.innerHTML = `<div class="play-title small">How many boxes did we fill?</div>
+            <div class="choices nums">${shuffle(opts).map((o, i) => `<button class="choice num small-num" data-n="${o}"><span class="kbd">${i + 1}</span>${o}</button>`).join("")}</div>`;
+          stage.insertBefore(q, $(".dots", stage));
+          $(".count-field", stage).remove();
+          focusFirst();
+          await say("How many boxes did we fill?");
+          let wrong = 0;
+          $$(".share-q .choice", stage).forEach((c) => c.onclick = () => busy(stage, async () => {
+            if (+c.dataset.n !== nb) { wrong++; oops(c); await say("Let's count again together."); return; }
+            c.classList.add("right"); if (!wrong) score++;
+            await cheer(stage, c);
+            q.innerHTML = eqCard(`${total} ${name} in boxes of ${k} fill <b>${nb} boxes</b>`, `${total} ÷ ${k} = ${nb}`, lv >= 2);
+            await say(`${NUMBER_WORDS[nb]} boxes!`);
+            await wait(1200);
+            round++; next();
+          }));
+        });
+      }
+    }
+    next();
+  };
+
+  Games.maketen = function (stage, kid, done) {
+    const age = window.Store.ageYears(kid.birthdate) || 5;
+    const lv = getLevel(kid, "maketen", 2), target = lv === 1 && age < 5 ? 5 : 10;
+    const rounds = 5;
+    let round = 0, score = 0;
+    const word = target === 10 ? "ten" : "five";
+    function next() {
+      if (round >= rounds) { adjustLevel(kid, "maketen", 2, score, rounds); return done(score, rounds); }
+      const have = between(1, target - 1), need = target - have;
+      const thing = pick(["🔴", "🟣", "🟢", "🔵", "🟠"]);
+      const opts = shuffle([...new Set([need, Math.min(target, need + 1), Math.max(0, need - 1), Math.min(target, need + 2)])]).slice(0, 3);
+      if (!opts.includes(need)) opts[0] = need;
+      render(stage, `<div class="play-title small">How many more to make ${target}? <button class="hear" aria-label="Hear again">🔊</button></div>
+        <div class="tenframe" style="--cols:5">${Array.from({ length: target }, (_, i) => `<span class="cell">${i < have ? thing : ""}</span>`).join("")}</div>
+        <div class="choices nums">${shuffle(opts).map((o, i) => `<button class="choice num small-num" data-n="${o}"><span class="kbd">${i + 1}</span>${o}</button>`).join("")}</div>${dots(rounds, round)}`);
+      const prompt = () => say(`How many more to make ${word}?`);
+      prompt(); $(".hear", stage).onclick = prompt;
+      let wrong = 0;
+      bindChoices(stage, (c) => busy(stage, async () => {
+        if (+c.dataset.n !== need) { wrong++; oops(c); await say("Count the empty boxes."); return; }
+        c.classList.add("right"); if (!wrong) score++;
+        const cells = $$(".tenframe .cell", stage);
+        for (let i = have; i < target; i++) { cells[i].textContent = "⭐"; cells[i].classList.add("add"); sfx.count(i - have + 1); await wait(180); }
+        await cheer(stage, c);
+        $(".choices", stage).outerHTML = eqCard(`${have} and ${need} make ${target}`, `${have} + ${need} = ${target}`, true);
+        await say(`${NUMBER_WORDS[have]} and ${NUMBER_WORDS[need]} make ${word}!`);
+        await wait(900);
+        round++; next();
+      }));
+    }
+    next();
+  };
+
   // World Words: learn and hear everyday words in another language.
   function speakWord(lang, conceptId) {
     const w = lang.words[conceptId]; if (!w) return Promise.resolve();
@@ -497,6 +689,14 @@
       if (native) add(w[0].replace(/\s*\(.*\)$/, ""), { key: "word:" + lang.id + ":" + c.id, lang: lang.id, style: `Say this one ${native} word slowly and clearly with a native ${native} accent, so a child can copy it.` });
       else add(w[1], { key: "word:" + lang.id + ":" + c.id, lang: lang.id, style: `This is a sound-it-out spelling of the ${lang.name} word "${w[0]}". Read it slowly and clearly, stressing the capital-letter part.` });
     }));
+    // division and make ten
+    TREATS.forEach(([, t]) => add(`Let's share the ${t} fairly!`));
+    ["Tap a friend to give them one.", "Try giving one to each friend, going around.", "Uh oh, that's not fair! Some friends have more.",
+      "There aren't enough left for everyone. That one is left over!", "Everyone has the same! How many does each friend get?",
+      "Sharing so everyone gets the same is called dividing!", "That box is full!", "How many boxes did we fill?", "Count the empty boxes."].forEach((t) => add(t));
+    NUMBER_WORDS.slice(1, 11).forEach((n) => { add(`${n} each!`); add(`${n} boxes!`); });
+    PACK.forEach(([, p]) => [2, 3, 4, 5].forEach((k) => add(`Let's pack the ${p}! Each box holds ${NUMBER_WORDS[k]}.`)));
+    [["five", 5], ["ten", 10]].forEach(([w, t]) => { add(`How many more to make ${w}?`); for (let a = 1; a < t; a++) add(`${NUMBER_WORDS[a]} and ${NUMBER_WORDS[t - a]} make ${w}!`); });
     // end of game and settings
     ["All done! You earned a sticker! How was that?", "Yay! Let's play again soon.", "Thanks for telling me!", "Hi! I'm Sprout. Let's learn together!", "This is how fast I talk.", "Hi! I'm Sprout. B says b. Which one starts with b?"].forEach((t) => add(t));
     // lines the app tried to say that have no clip yet
@@ -579,7 +779,7 @@
 
   // ---------- keyboard and game controller navigation ----------
   const NAV_SEL = ".play-shell a.who, .play-shell a.tile, .play-shell .choice, .play-shell .pbtn, .play-shell .hear, .play-shell button.count-item, .play-shell .play-exit, .play-shell .tool-btn";
-  function navItems() { return $$(NAV_SEL).filter((el) => el.offsetParent !== null && !el.disabled); }
+  function navItems() { return $$(NAV_SEL).filter((el) => el.offsetParent !== null && !el.disabled && !el.classList.contains("locked")); }
   function focusFirst() {
     if (!document.body.classList.contains("is-play")) return;
     setTimeout(() => {

@@ -2379,6 +2379,331 @@
   "style": "Say this one Mandarin Chinese word slowly and clearly with a native Mandarin Chinese accent, so a child can copy it."
  },
  {
+  "id": "6bb8c24b",
+  "key": "Let's share the cookies fairly!",
+  "text": "Let's share the cookies fairly!"
+ },
+ {
+  "id": "183c7149",
+  "key": "Let's share the strawberries fairly!",
+  "text": "Let's share the strawberries fairly!"
+ },
+ {
+  "id": "cb32f228",
+  "key": "Let's share the grapes fairly!",
+  "text": "Let's share the grapes fairly!"
+ },
+ {
+  "id": "684ca15d",
+  "key": "Let's share the cupcakes fairly!",
+  "text": "Let's share the cupcakes fairly!"
+ },
+ {
+  "id": "e1c69855",
+  "key": "Let's share the apples fairly!",
+  "text": "Let's share the apples fairly!"
+ },
+ {
+  "id": "0ba2d7bd",
+  "key": "Tap a friend to give them one.",
+  "text": "Tap a friend to give them one."
+ },
+ {
+  "id": "43243251",
+  "key": "Try giving one to each friend, going around.",
+  "text": "Try giving one to each friend, going around."
+ },
+ {
+  "id": "dd32eed0",
+  "key": "Uh oh, that's not fair! Some friends have more.",
+  "text": "Uh oh, that's not fair! Some friends have more."
+ },
+ {
+  "id": "d80dcbc4",
+  "key": "There aren't enough left for everyone. That one is left over!",
+  "text": "There aren't enough left for everyone. That one is left over!"
+ },
+ {
+  "id": "b6ce62f8",
+  "key": "Everyone has the same! How many does each friend get?",
+  "text": "Everyone has the same! How many does each friend get?"
+ },
+ {
+  "id": "9e83c068",
+  "key": "Sharing so everyone gets the same is called dividing!",
+  "text": "Sharing so everyone gets the same is called dividing!"
+ },
+ {
+  "id": "6965fe9b",
+  "key": "That box is full!",
+  "text": "That box is full!"
+ },
+ {
+  "id": "762ef5d6",
+  "key": "How many boxes did we fill?",
+  "text": "How many boxes did we fill?"
+ },
+ {
+  "id": "874d3f6b",
+  "key": "Count the empty boxes.",
+  "text": "Count the empty boxes."
+ },
+ {
+  "id": "1dd38763",
+  "key": "one each!",
+  "text": "one each!"
+ },
+ {
+  "id": "dbfbef21",
+  "key": "one boxes!",
+  "text": "one boxes!"
+ },
+ {
+  "id": "d90837a1",
+  "key": "two each!",
+  "text": "two each!"
+ },
+ {
+  "id": "a3e6cafb",
+  "key": "two boxes!",
+  "text": "two boxes!"
+ },
+ {
+  "id": "80eb553f",
+  "key": "three each!",
+  "text": "three each!"
+ },
+ {
+  "id": "55d961dd",
+  "key": "three boxes!",
+  "text": "three boxes!"
+ },
+ {
+  "id": "39324415",
+  "key": "four each!",
+  "text": "four each!"
+ },
+ {
+  "id": "0a6cdd5f",
+  "key": "four boxes!",
+  "text": "four boxes!"
+ },
+ {
+  "id": "3e1c87c5",
+  "key": "five each!",
+  "text": "five each!"
+ },
+ {
+  "id": "9d7e6b2f",
+  "key": "five boxes!",
+  "text": "five boxes!"
+ },
+ {
+  "id": "28a44a97",
+  "key": "six each!",
+  "text": "six each!"
+ },
+ {
+  "id": "bc616415",
+  "key": "six boxes!",
+  "text": "six boxes!"
+ },
+ {
+  "id": "416c1ae2",
+  "key": "seven each!",
+  "text": "seven each!"
+ },
+ {
+  "id": "c191b9ea",
+  "key": "seven boxes!",
+  "text": "seven boxes!"
+ },
+ {
+  "id": "3ac68e48",
+  "key": "eight each!",
+  "text": "eight each!"
+ },
+ {
+  "id": "38989e4c",
+  "key": "eight boxes!",
+  "text": "eight boxes!"
+ },
+ {
+  "id": "540cd485",
+  "key": "nine each!",
+  "text": "nine each!"
+ },
+ {
+  "id": "b910dcef",
+  "key": "nine boxes!",
+  "text": "nine boxes!"
+ },
+ {
+  "id": "97040a84",
+  "key": "ten each!",
+  "text": "ten each!"
+ },
+ {
+  "id": "e514d448",
+  "key": "ten boxes!",
+  "text": "ten boxes!"
+ },
+ {
+  "id": "fb03cf81",
+  "key": "Let's pack the eggs! Each box holds two.",
+  "text": "Let's pack the eggs! Each box holds two."
+ },
+ {
+  "id": "92b2d043",
+  "key": "Let's pack the eggs! Each box holds three.",
+  "text": "Let's pack the eggs! Each box holds three."
+ },
+ {
+  "id": "39bebda5",
+  "key": "Let's pack the eggs! Each box holds four.",
+  "text": "Let's pack the eggs! Each box holds four."
+ },
+ {
+  "id": "6583dcd5",
+  "key": "Let's pack the eggs! Each box holds five.",
+  "text": "Let's pack the eggs! Each box holds five."
+ },
+ {
+  "id": "0ba6bc50",
+  "key": "Let's pack the apples! Each box holds two.",
+  "text": "Let's pack the apples! Each box holds two."
+ },
+ {
+  "id": "459027d6",
+  "key": "Let's pack the apples! Each box holds three.",
+  "text": "Let's pack the apples! Each box holds three."
+ },
+ {
+  "id": "c8118682",
+  "key": "Let's pack the apples! Each box holds four.",
+  "text": "Let's pack the apples! Each box holds four."
+ },
+ {
+  "id": "21a38316",
+  "key": "Let's pack the apples! Each box holds five.",
+  "text": "Let's pack the apples! Each box holds five."
+ },
+ {
+  "id": "26b65de1",
+  "key": "Let's pack the balls! Each box holds two.",
+  "text": "Let's pack the balls! Each box holds two."
+ },
+ {
+  "id": "87e8e3a3",
+  "key": "Let's pack the balls! Each box holds three.",
+  "text": "Let's pack the balls! Each box holds three."
+ },
+ {
+  "id": "23d47a05",
+  "key": "Let's pack the balls! Each box holds four.",
+  "text": "Let's pack the balls! Each box holds four."
+ },
+ {
+  "id": "4d1f3035",
+  "key": "Let's pack the balls! Each box holds five.",
+  "text": "Let's pack the balls! Each box holds five."
+ },
+ {
+  "id": "2147ed6c",
+  "key": "Let's pack the socks! Each box holds two.",
+  "text": "Let's pack the socks! Each box holds two."
+ },
+ {
+  "id": "06ff1ba2",
+  "key": "Let's pack the socks! Each box holds three.",
+  "text": "Let's pack the socks! Each box holds three."
+ },
+ {
+  "id": "66515c56",
+  "key": "Let's pack the socks! Each box holds four.",
+  "text": "Let's pack the socks! Each box holds four."
+ },
+ {
+  "id": "b823a56a",
+  "key": "Let's pack the socks! Each box holds five.",
+  "text": "Let's pack the socks! Each box holds five."
+ },
+ {
+  "id": "59d2526d",
+  "key": "How many more to make five?",
+  "text": "How many more to make five?"
+ },
+ {
+  "id": "d526660f",
+  "key": "one and four make five!",
+  "text": "one and four make five!"
+ },
+ {
+  "id": "9f9e4ba9",
+  "key": "two and three make five!",
+  "text": "two and three make five!"
+ },
+ {
+  "id": "7baba591",
+  "key": "three and two make five!",
+  "text": "three and two make five!"
+ },
+ {
+  "id": "a42765a9",
+  "key": "four and one make five!",
+  "text": "four and one make five!"
+ },
+ {
+  "id": "fa188e40",
+  "key": "How many more to make ten?",
+  "text": "How many more to make ten?"
+ },
+ {
+  "id": "965a80b6",
+  "key": "one and nine make ten!",
+  "text": "one and nine make ten!"
+ },
+ {
+  "id": "f6d7d477",
+  "key": "two and eight make ten!",
+  "text": "two and eight make ten!"
+ },
+ {
+  "id": "df4006f3",
+  "key": "three and seven make ten!",
+  "text": "three and seven make ten!"
+ },
+ {
+  "id": "e2e676e4",
+  "key": "four and six make ten!",
+  "text": "four and six make ten!"
+ },
+ {
+  "id": "14bd78ac",
+  "key": "five and five make ten!",
+  "text": "five and five make ten!"
+ },
+ {
+  "id": "1ddb0702",
+  "key": "six and four make ten!",
+  "text": "six and four make ten!"
+ },
+ {
+  "id": "0881e1ef",
+  "key": "seven and three make ten!",
+  "text": "seven and three make ten!"
+ },
+ {
+  "id": "8cf51aab",
+  "key": "eight and two make ten!",
+  "text": "eight and two make ten!"
+ },
+ {
+  "id": "c7f47568",
+  "key": "nine and one make ten!",
+  "text": "nine and one make ten!"
+ },
+ {
   "id": "396745d7",
   "key": "All done! You earned a sticker! How was that?",
   "text": "All done! You earned a sticker! How was that?"

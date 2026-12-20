@@ -8,7 +8,7 @@
 window.SB_SEED = {
   // Bump this when starter content changes. Devices update starter records
   // that haven't been edited, and never touch anything you changed.
-  version: 3,
+  version: 4,
   topics: [
     { id: "literacy", name: "Word Garden", label: "Reading, writing & spelling", icon: "🌱", color: "#6FA35B" },
     { id: "math", name: "Number Lab", label: "Math & numbers", icon: "🔢", color: "#E8913A" },
@@ -57,6 +57,9 @@ window.SB_SEED = {
     { id: "m-math-5", topicId: "math", band: "4-5", text: "Knows the last number counted tells 'how many'", source: "NAEYC/NCTM early math position" },
     { id: "m-math-6", topicId: "math", band: "4-5", text: "Compares groups: more, fewer, same", source: "Head Start ELOF" },
     { id: "m-math-7", topicId: "math", band: "4-5", text: "Names basic shapes and simple patterns (AB, ABB)", source: "Head Start ELOF" },
+    { id: "m-math-8", topicId: "math", band: "4-5", text: "Shares a group fairly by dealing out one at a time", source: "Frydman & Bryant (1988)" },
+    { id: "m-math-9", topicId: "math", band: "4-5", text: "Finds how many more make 10 (using fingers or a ten frame)", source: "Common Core K.OA.4" },
+    { id: "m-math-10", topicId: "math", band: "6-8", text: "Solves simple sharing and grouping problems with objects or drawings", source: "Cognitively Guided Instruction (Carpenter et al., 1993); Common Core 3.OA.2" },
 
     // World Words
     { id: "m-lang-1", topicId: "languages", band: "2-3", text: "Recognizes greetings and songs in a second language", source: "Early bilingual exposure research (Kuhl et al.)" },
@@ -301,6 +304,18 @@ window.SB_SEED = {
       why: "Regularly naming feelings and body signals builds emotional awareness and self-regulation.", source: "CASEL; interoception research in children" },
 
     // ---------- shared play extras ----------
+    { id: "a-math-4", topicId: "math", title: "Fair Share", ages: [4, 8], format: "Screen play", waysIn: ["Seeing", "Building"], play: "share",
+      description: "Deal treats out to animal friends one at a time, check that it's fair, then say how many each friend got. Gets harder as she goes, up to sharing with one left over.",
+      why: "Children understand division first as fair sharing, by dealing out one at a time, years before they meet the ÷ sign. Seeing 'shared by' next to '÷' links the idea to the symbol.", source: "Frydman & Bryant (1988); Squire & Bryant (2002); Cognitively Guided Instruction (Carpenter et al., 1993)" },
+    { id: "a-math-5", topicId: "math", title: "Pack the Boxes", ages: [4.5, 8], format: "Screen play", waysIn: ["Seeing", "Building"], play: "groups",
+      description: "Each box holds the same number. Pack them all, then count the boxes. This is the other half of division: how many groups?",
+      why: "Kids need both kinds of division, sharing out (how many each?) and grouping (how many groups?). Acting them out builds the idea before any written sums.", source: "Cognitively Guided Instruction (Carpenter et al., 1993); Common Core 3.OA.2 readiness" },
+    { id: "a-math-6", topicId: "math", title: "Make Ten", ages: [4, 7], format: "Screen play", waysIn: ["Seeing", "Hearing"], play: "maketen",
+      description: "A ten frame with some dots. How many more make ten? Starts with five for younger kids.",
+      why: "Knowing the pairs that make 10 is the base for adding, subtracting and later mental math. Ten frames help kids see numbers at a glance.", source: "Common Core K.OA.4; NCTM" },
+    { id: "a-math-7", topicId: "math", title: "Snack sharing for real", ages: [3.5, 8], format: "Hands-on", waysIn: ["Building", "Talking"],
+      description: "Give her a bowl of crackers and two or three plates (or stuffed animals). She deals them out. Ask: Is it fair? How many each? What if one more friend comes? What do we do with the one left over?",
+      why: "Real objects first, then pictures, then numbers. Sharing real snacks makes division concrete, and 'what if another friend comes?' starts her thinking about why more friends means fewer each.", source: "Concrete-pictorial-abstract approach; Frydman & Bryant (1988)" },
     { id: "a-color-1", topicId: "math", title: "Find the color", ages: [2, 4], format: "Screen play", waysIn: ["Seeing", "Hearing"], play: "colors",
       description: "The app asks for a color and your child taps it.",
       why: "Sorting and naming colors is early classification, a building block of math.", source: "Head Start ELOF" }

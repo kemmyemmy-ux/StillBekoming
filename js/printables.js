@@ -276,6 +276,51 @@
       return page("Ten frames", ctx.color, s, "Put one snack (or a counter) in each box. How many? How many more to make 10?");
     } });
 
+  add({ id: "share-mat", title: "Fair share mat", topicId: "math", ages: [3.5, 8], icon: "🍽️",
+    options: [{ k: "n", type: "select", choices: [["2", "2 friends"], ["3", "3 friends"], ["4", "4 friends"]], def: "2" }],
+    render(o, ctx) {
+      const n = +o.n || 2, friends = ["🐻", "🐰", "🐶", "🐱"].slice(0, n);
+      const cols = n <= 2 ? 1 : 2, rows = Math.ceil(n / cols), cw = (W - 2 * M) / cols, ch = (H - 260) / rows;
+      let s = "";
+      friends.forEach((f, i) => {
+        const cx = M + cw * (i % cols) + cw / 2, cy = 170 + ch * Math.floor(i / cols) + ch / 2, r = Math.min(cw, ch) / 2 - 30;
+        s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${GRAY}" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="${r - 26}" fill="none" stroke="${LIGHT}" stroke-width="2"/>`;
+        s += emoji(f, cx, cy - r - 6, 54);
+      });
+      s += label("Each friend gets ____", W / 2, H - 70, 26, { weight: 800 });
+      return page("Fair share mat", ctx.color, s, "Lay this flat. Deal snacks or counters one at a time to each plate. Is it fair?");
+    } });
+  add({ id: "share-sheet", title: "Share it fairly", topicId: "math", ages: [4.5, 8], icon: "🍪", fresh: true,
+    options: [{ k: "max", type: "select", choices: [["easy", "Easy (no leftovers)"], ["left", "With leftovers"]], def: "easy" }],
+    render(o, ctx) {
+      const treats = shuffle(["🍪", "🍓", "🍇", "🧁", "🍎", "🥕"]);
+      let s = "";
+      range(4).forEach((i) => {
+        const y = 135 + i * 225, nf = 2 + Math.floor(Math.random() * 2), each = 2 + Math.floor(Math.random() * (nf === 2 ? 4 : 3));
+        const left = o.max === "left" && Math.random() < 0.6 ? 1 : 0, total = nf * each + left;
+        s += box(M, y, W - 2 * M, 210);
+        range(total).forEach((k) => { s += emoji(treats[i], M + 40 + (k % 9) * 44, y + 40 + Math.floor(k / 9) * 46, 36); });
+        range(nf).forEach((k) => { const cx = M + 120 + k * 150, cy = y + 150; s += `<circle cx="${cx}" cy="${cy}" r="48" fill="none" stroke="${GRAY}" stroke-width="3"/>`; });
+        s += label(`${total} shared by ${nf} =`, W - M - 30, y + 120, 22, { anchor: "end", weight: 800 });
+        s += label(`____ each${left ? ", ___ left" : ""}`, W - M - 30, y + 165, 22, { anchor: "end", weight: 700 });
+      });
+      return page("Share it fairly", ctx.color, s, "Draw the snacks on the plates, one at a time, until they're shared fairly. How many each?");
+    } });
+  add({ id: "groups-sheet", title: "Circle the groups", topicId: "math", ages: [4.5, 8], icon: "⭕", fresh: true,
+    render(o, ctx) {
+      const things = shuffle(["🐟", "⭐", "🐞", "🌸", "🍓", "🦆"]);
+      let s = "";
+      range(4).forEach((i) => {
+        const y = 135 + i * 225, k = 2 + Math.floor(Math.random() * 3), g = 2 + Math.floor(Math.random() * 3), total = k * g;
+        s += box(M, y, W - 2 * M, 210);
+        s += label(`Circle groups of ${k}.`, M + 24, y + 38, 22, { anchor: "start", weight: 800 });
+        const pos = shuffle(range(18)).slice(0, total);
+        pos.forEach((p) => { s += emoji(things[i], M + 50 + (p % 6) * 64, y + 80 + Math.floor(p / 6) * 45 + ((p * 7) % 3) * 4, 36); });
+        s += label("How many groups? ____", W - M - 24, y + 120, 22, { anchor: "end", weight: 700 });
+      });
+      return page("Circle the groups", ctx.color, s, "Draw a circle around each group. Then count the circles.");
+    } });
+
   // ===== World Words =====
   add({ id: "word-cards", title: "Word cards with pronunciation", topicId: "languages", ages: [2, 12], icon: "🌍",
     options: [{ k: "lang", type: "lang", def: "yo" }],
@@ -587,7 +632,7 @@
   // Which printables go with which starter activity.
   const FOR_ACTIVITY = {
     "a-lit-1": ["trace-letter", "letter-color", "first-sounds"], "a-lit-2": ["story-map"], "a-lit-3": ["rhyme-cards"], "a-lit-4": ["trace-name", "letter-color"],
-    "a-math-1": ["count-circle", "number-trace"], "a-math-2": ["ten-frames"], "a-math-3": ["patterns"], "a-color-1": ["shapes-trace"],
+    "a-math-1": ["count-circle", "number-trace"], "a-math-2": ["ten-frames", "share-mat"], "a-math-4": ["share-mat", "share-sheet"], "a-math-5": ["groups-sheet"], "a-math-6": ["ten-frames"], "a-math-7": ["share-mat", "share-sheet"], "a-math-3": ["patterns"], "a-color-1": ["shapes-trace"],
     "a-lang-1": ["hello-chart", "word-cards"], "a-lang-2": ["word-cards"], "a-lang-3": ["word-cards", "hello-chart"],
     "a-sci-1": ["sink-float"], "a-sci-2": ["build-plan"], "a-sci-3": ["scavenger"],
     "a-tech-1": ["robot-cards", "robot-board"], "a-tech-3": ["sequence-cards"],

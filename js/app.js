@@ -725,7 +725,7 @@
         <a class="tile" href="#/stickers/${id}" style="--tc:#E5A823"><span class="tile-icon">📒</span><span>My stickers${nStickers ? " (" + nStickers + ")" : ""}</span></a>
       </div>${keysHint}</div>`;
   };
-  function playIcon(a) { return { letters: "🔤", count: "🔢", colors: "🎨", feelings: "😊", breathe: "🌸", cleanup: "🧹", words: "🌍" }[a.play] || "⭐"; }
+  function playIcon(a) { return { letters: "🔤", count: "🔢", colors: "🎨", feelings: "😊", breathe: "🌸", cleanup: "🧹", words: "🌍", share: "🍪", groups: "📦", maketen: "🔟" }[a.play] || "⭐"; }
   function mediaIcon(a) { return /show|video/i.test(a.format || "") ? "📺" : /book/i.test(a.format || "") ? "📖" : /song|music/i.test(a.format || "") ? "🎵" : "⭐"; }
 
   R.stickers = function (id) {
