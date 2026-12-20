@@ -598,6 +598,7 @@
   function recorderButtons(key, labelText, rec) {
     return `<span class="rec-wrap" data-key="${esc(key)}" data-label="${esc(labelText)}">
       <button class="icon-btn rec" data-rec title="${rec ? "Record again" : "Record"}">${rec ? "🔁" : "🎙️"}</button>
+      <label class="icon-btn up" title="Use a voice memo instead">📁<input type="file" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm" data-uprec hidden></label>
       ${rec ? `<button class="icon-btn" data-playrec title="Play my recording">▶</button><button class="icon-btn" data-delrec title="Delete recording">🗑</button><span class="tag ok">Mom's voice</span>` : ""}</span>`;
   }
 
@@ -609,6 +610,7 @@
       <div class="page-head"><h1>🎙️ Record my voice</h1></div>
       <section class="card">
         <p>Kids learn sounds best from a familiar voice, and your recordings are more accurate than any computer voice, especially for letter sounds and for tones in Yoruba, Igbo and Hausa. Tap 🎙️, say the sound or word clearly, and it saves by itself after a few seconds (or tap ⏹ to stop). The games use your voice wherever there's a recording.</p>
+        <p>Prefer your phone's voice memo app? Record one word per memo, then tap 📁 next to that word and pick the memo. On iPhone, share the memo to Files first so it shows up. Either way, the app trims the quiet bits, turns the volume up and keeps the first 4 seconds.</p>
         <p class="muted small">${nRec} recording${nRec === 1 ? "" : "s"} saved. They sync to your other devices along with everything else.</p>
       </section>
       <section class="card"><h2>Letter sounds (Letter Sound Safari)</h2>
@@ -912,6 +914,8 @@
       if (pb) pb.onclick = () => { const r = S.get("recordings", key); if (r) window.SBSound.playClip(r.data); };
       if (db) db.onclick = () => { if (confirm("Delete this recording?")) { S.save("recordings", { id: key, deleted: true, data: "" }); const y = scrollY; route(); scrollTo(0, y); } };
       rb.onclick = () => recordClip(rb, key, w.dataset.label);
+      const up = $("[data-uprec]", w);
+      if (up) up.onchange = () => { const f = up.files[0]; if (f) saveClip(f, key, w.dataset.label, rb); };
     });
     const ej = $("#exportjson"); if (ej) ej.onclick = () => download("stillbekoming-backup-" + today() + ".json", S.exportJSON(), "application/json");
     const ec = $("#exportcsv"); if (ec) ec.onclick = () => {
@@ -936,6 +940,59 @@
 
   // Record a short clip with the microphone and save it as a recording.
   let activeRec = null;
+  // Clean up a recording: trim the silence at both ends, make it louder,
+  // keep at most 4 seconds, and re-encode it small enough to sync.
+  async function polishClip(blobOrFile) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    try {
+      const raw = await ctx.decodeAudioData(await blobOrFile.arrayBuffer());
+      const sr = raw.sampleRate, len = raw.length, ch = raw.numberOfChannels;
+      const mono = new Float32Array(len);
+      for (let c = 0; c < ch; c++) { const d = raw.getChannelData(c); for (let i = 0; i < len; i++) mono[i] += d[i] / ch; }
+      const win = Math.max(1, Math.round(sr * 0.02)), rms = [];
+      for (let i = 0; i < len; i += win) { let s = 0; const e = Math.min(i + win, len); for (let j = i; j < e; j++) s += mono[j] * mono[j]; rms.push(Math.sqrt(s / (e - i))); }
+      let peak = 0; for (let i = 0; i < len; i++) peak = Math.max(peak, Math.abs(mono[i]));
+      if (peak < 0.004) return { silent: true };
+      const loud = Math.max(...rms), th = loud * 0.1;
+      let a = rms.findIndex((v) => v > th), b = rms.length - 1; while (b > a && rms[b] <= th) b--;
+      let start = Math.max(0, a * win - Math.round(sr * 0.12)), end = Math.min(len, (b + 1) * win + Math.round(sr * 0.2));
+      const long = end - start > sr * 4;
+      if (long) end = start + sr * 4;
+      const gain = Math.min(20, 0.9 / peak);
+      const out = ctx.createBuffer(1, end - start, sr), od = out.getChannelData(0);
+      for (let i = start; i < end; i++) od[i - start] = Math.max(-1, Math.min(1, mono[i] * gain));
+      // play it silently into a recorder to compress it
+      const dest = ctx.createMediaStreamDestination(), src = ctx.createBufferSource();
+      src.buffer = out; src.connect(dest);
+      const mime = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm", "audio/ogg;codecs=opus"].find((m) => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m)) || "";
+      const rec = new MediaRecorder(dest.stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined);
+      const chunks = [];
+      rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      const stopped = new Promise((r) => (rec.onstop = r));
+      if (ctx.state === "suspended") await ctx.resume();
+      rec.start(); src.start();
+      await new Promise((r) => (src.onended = r));
+      await new Promise((r) => setTimeout(r, 150));
+      rec.stop(); await stopped;
+      const blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
+      const data = await new Promise((r) => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(blob); });
+      return { data, mime: blob.type, long };
+    } finally { ctx.close && ctx.close(); }
+  }
+  async function saveClip(source, key, labelText, btn) {
+    if (btn) { btn.disabled = true; btn.textContent = "⏳"; }
+    let r;
+    try { r = await polishClip(source); }
+    catch (e) { if (btn) btn.disabled = false; alert("Couldn't open that recording. Try saving the memo as .m4a or .mp3 and pick it again."); const y0 = scrollY; route(); scrollTo(0, y0); return; }
+    if (r.silent) { alert("That recording seems to be silent. Check the microphone isn't muted or covered, and try again."); const y0 = scrollY; route(); scrollTo(0, y0); return; }
+    if (r.data.length > 45000) { alert("That clip is too big to sync. Try a shorter recording with just the one word."); const y0 = scrollY; route(); scrollTo(0, y0); return; }
+    S.save("recordings", { id: key, label: labelText, data: r.data, mime: r.mime, deleted: false });
+    toast(r.long ? "Saved the first 4 seconds" : "Saved your voice");
+    window.SBSound.playClip(r.data);
+    const y = scrollY; route(); scrollTo(0, y);
+  }
+
   async function recordClip(btn, key, labelText) {
     if (activeRec) { activeRec.stop(); return; }
     if (!navigator.mediaDevices || !window.MediaRecorder) { alert("This browser can't record audio. Try Chrome, Edge or Safari."); return; }
@@ -951,15 +1008,8 @@
     rec.onstop = () => {
       stream.getTracks().forEach((t) => t.stop());
       activeRec = null;
-      const blob = new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" });
-      const fr = new FileReader();
-      fr.onload = () => {
-        S.save("recordings", { id: key, label: labelText, data: fr.result, mime: blob.type, deleted: false });
-        toast("Saved your voice");
-        window.SBSound.playClip(fr.result);
-        const y = scrollY; route(); scrollTo(0, y);
-      };
-      fr.readAsDataURL(blob);
+      btn.classList.remove("recording");
+      saveClip(new Blob(chunks, { type: rec.mimeType || mime || "audio/webm" }), key, labelText, btn);
     };
     rec.start();
     setTimeout(() => { if (rec.state === "recording") rec.stop(); }, 4000);

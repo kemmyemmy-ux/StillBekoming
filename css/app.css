@@ -233,6 +233,8 @@ label.check { flex-direction: row !important; align-items: center; gap: .4rem !i
 .word-icon-sm { font-size: 1.5rem; width: 2.5rem; }
 .icon-btn { border: 0; cursor: pointer; font-size: 1.15rem; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--line); }
 .icon-btn:hover { background: var(--line); }
+.icon-btn.up { display: inline-grid; place-items: center; vertical-align: middle; }
+.icon-btn:disabled { opacity: .6; }
 .icon-btn.recording { background: #FFDADA; box-shadow: 0 0 0 4px rgba(217, 83, 79, .35); animation: pulse 1s infinite; }
 .rec-wrap { display: inline-flex; align-items: center; gap: .3rem; flex-wrap: wrap; }
 .letter-rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; }
