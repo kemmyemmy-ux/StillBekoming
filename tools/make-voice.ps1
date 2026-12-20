@@ -54,19 +54,51 @@ function Get-GrokText($l) {
 
 function Send-Request($key, $uri, $bodyObj, $outFile) {
   $bytes = [Text.Encoding]::UTF8.GetBytes(($bodyObj | ConvertTo-Json -Compress -Depth 5))
-  Invoke-WebRequest -Uri $uri -Method Post -Headers @{ Authorization = "Bearer $key" } `
-    -ContentType "application/json; charset=utf-8" -Body $bytes -OutFile $outFile -UseBasicParsing -TimeoutSec 60
+  try {
+    Invoke-WebRequest -Uri $uri -Method Post -Headers @{ Authorization = "Bearer $key" } `
+      -ContentType "application/json; charset=utf-8" -Body $bytes -OutFile $outFile -UseBasicParsing -TimeoutSec 60
+  } catch {
+    # Pull out the server's own explanation, which PowerShell hides.
+    $detail = ""
+    $resp = $_.Exception.Response
+    if ($resp) { try { $detail = (New-Object IO.StreamReader($resp.GetResponseStream())).ReadToEnd() } catch {} }
+    $code = 0; if ($resp) { $code = [int]$resp.StatusCode }
+    throw ("HTTP $code " + $detail)
+  }
+}
+
+# If Grok turns down a request, try simpler versions of it (fewer options,
+# then no voice tags) and stick with whatever works.
+$script:GrokLevel = 0
+function Get-GrokBody($l, $voiceName, $level) {
+  $lang = "en"; if ($l.lang -and $GrokLang[$l.lang]) { $lang = $GrokLang[$l.lang] }
+  $text = $(if ($level -ge 3) { $l.text } else { Get-GrokText $l })
+  $body = @{ text = $text; voice_id = $voiceName; language = $lang }
+  if ($level -lt 2) { $sp = $Speed; if ($l.style -match "soothing") { $sp = [math]::Max(0.7, $Speed - 0.12) }; $body.speed = [math]::Round($sp, 2) }
+  if ($level -lt 1) { $body.output_format = @{ codec = "mp3"; sample_rate = 24000; bit_rate = 64000 } }
+  return $body
+}
+function Send-Grok($key, $l, $voiceName, $outFile) {
+  while ($true) {
+    try { Send-Request $key "https://api.grok.com/v1/tts" (Get-GrokBody $l $voiceName $script:GrokLevel) $outFile; return }
+    catch {
+      $m = $_.Exception.Message
+      if ($m -match "^HTTP 400" -and $script:GrokLevel -lt 3) {
+        $script:GrokLevel++
+        Write-Host "  Grok said: $m" -ForegroundColor DarkYellow
+        Write-Host "  Trying a simpler request (step $($script:GrokLevel) of 3)..." -ForegroundColor DarkYellow
+        continue
+      }
+      throw
+    }
+  }
 }
 
 function New-Clip($key, $l, $voiceName, $outFile) {
   for ($attempt = 1; $attempt -le 3; $attempt++) {
     try {
       if ($Provider -eq "grok") {
-        $lang = "en"; if ($l.lang -and $GrokLang[$l.lang]) { $lang = $GrokLang[$l.lang] }
-        $sp = $Speed; if ($l.style -match "soothing") { $sp = [math]::Max(0.7, $Speed - 0.12) }
-        $body = @{ text = (Get-GrokText $l); voice_id = $voiceName; language = $lang; speed = $sp; output_format = @{ codec = "mp3"; sample_rate = 24000; bit_rate = 64000 } }
-        try { Send-Request $key "https://api.grok.com/v1/tts" $body $outFile }
-        catch { if ($_.Exception.Message -match "401|403|invalid|unauthor") { throw }; Send-Request $key "https://api.x.ai/v1/tts" $body $outFile }
+        Send-Grok $key $l $voiceName $outFile
       } else {
         $instr = $OpenAIStyle; if ($l.style) { $instr = $instr + " " + $l.style }
         Send-Request $key "https://api.openai.com/v1/audio/speech" @{ model = "gpt-4o-mini-tts"; voice = $voiceName; input = $l.text; instructions = $instr; response_format = "mp3" } $outFile
@@ -76,9 +108,10 @@ function New-Clip($key, $l, $voiceName, $outFile) {
     } catch {
       $msg = $_.Exception.Message
       if ($_.ErrorDetails -and $_.ErrorDetails.Message) { $msg = $_.ErrorDetails.Message }
-      if ($msg -match "401|invalid_api_key|Incorrect API key|unauthor") { Write-Host "$ProviderName says the API key isn't right. Check it and run again." -ForegroundColor Red; exit 1 }
-      if ($msg -match "402|insufficient|quota|billing|credit") { Write-Host "$ProviderName says the account needs API credit. Add some in its developer console and run again." -ForegroundColor Red; exit 1 }
-      if ($msg -match "404" -and $msg -match "voice") { Write-Host "$ProviderName doesn't know a voice called '$voiceName'. Run with -Try to see the voice names." -ForegroundColor Red; exit 1 }
+      if ($msg -match "HTTP 401|HTTP 403|invalid_api_key|Incorrect API key") { Write-Host "$ProviderName says the API key isn't right. Check it and run again." -ForegroundColor Red; exit 1 }
+      if ($msg -match "HTTP 402|HTTP 429.*(credit|quota)|insufficient|quota|billing|credits") { Write-Host "$ProviderName says the account needs API credit. Add some in its developer console and run again." -ForegroundColor Red; exit 1 }
+      if ($msg -match "HTTP 404" -and $script:TryMode) { Write-Host "  Skipping $voiceName (Grok doesn't have it)." -ForegroundColor DarkYellow; return $false }
+      if ($msg -match "HTTP 404") { Write-Host "$ProviderName doesn't know a voice called '$voiceName'. Run with -Try to see the voice names." -ForegroundColor Red; exit 1 }
       Write-Host "  Problem (try $attempt of 3): $msg" -ForegroundColor Yellow
       if (Test-Path $outFile) { Remove-Item $outFile -Force -ErrorAction SilentlyContinue }
       Start-Sleep -Seconds (2 * $attempt)
@@ -96,9 +129,22 @@ if ($Try) {
   $key = Get-Key
   $sample = [pscustomobject]@{ key = "try"; text = "Hi friends! I'm Sprout! Can you find something red? Yes! You got it! Woo hoo!" }
   $voices = $(if ($Provider -eq "grok") { @("eve", "ara", "luna", "celeste", "carina", "iris", "lux", "ursa") } else { @("coral", "shimmer", "nova", "sage", "ballad") })
+  if ($Provider -eq "grok") {
+    try {
+      $list = Invoke-RestMethod -Uri "https://api.grok.com/v1/tts/voices" -Headers @{ Authorization = "Bearer $key" } -UseBasicParsing -TimeoutSec 30
+      $items = $(if ($list.voices) { $list.voices } elseif ($list.data) { $list.data } else { $list })
+      $avail = @($items | ForEach-Object { $(if ($_.voice_id) { $_.voice_id } elseif ($_.id) { $_.id } else { $_ }) } | Where-Object { $_ -is [string] })
+      if ($avail.Count) {
+        Write-Host ("Grok voices on your account: " + ($avail -join ", "))
+        $pick = @($voices | Where-Object { $avail -contains $_ })
+        $voices = @($pick + @($avail | Where-Object { $pick -notcontains $_ })) | Select-Object -First 8
+      }
+    } catch { Write-Host "  (Couldn't list Grok's voices, trying the usual names.)" -ForegroundColor DarkYellow }
+  }
   foreach ($v in $voices) {
     Write-Host "Making a sample with $v..."
     if ($Provider -eq "grok") { $sample.text = "<sing-song>Hi friends!</sing-song> I'm Sprout! [giggle] Can you find something red? <higher-pitch>Yes! You got it!</higher-pitch> Woo hoo!" }
+    $script:TryMode = $true
     New-Clip $key $sample $v (Join-Path $tryDir "$v.mp3") | Out-Null
   }
   Write-Host ""
